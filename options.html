@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LogGPT Plus Settings</title>
+  <title data-message="popup_title">LogGPT Plus Settings</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -34,6 +34,17 @@
       align-items: flex-start;
       margin: 8px 0;
       line-height: 1.4;
+    }
+    #plus-settings input[type="checkbox"] {
+      flex: none;
+      width: 16px;
+      height: 16px;
+    }
+    .artifact-options {
+      margin-inline-start: 28px;
+    }
+    @media (max-width: 400px) {
+      .artifact-options { margin-inline-start: 12px; }
     }
     .muted {
       color: #555;
@@ -72,6 +83,12 @@
       width: 100%;
       cursor: pointer;
     }
+    #mobile-upgrade {
+      display: inline-block;
+      padding: 10px 12px;
+      font-size: 14px;
+      text-decoration: none;
+    }
     #download-status { margin: 8px 0; }
     [hidden] {
       display: none !important;
@@ -81,48 +98,55 @@
 <body>
   <div class="panel">
     <h1 id="product-heading">LogGPT</h1>
-    <button class="upgrade-button" type="button" id="download-current-conversation">Download current conversation</button>
-    <p class="muted">Export the ChatGPT conversation or Dot in the current tab, even if its in-page download button is missing.</p>
+    <button class="upgrade-button" type="button" id="download-current-conversation" data-message="download_current">Download current conversation</button>
+    <p class="muted" data-message="download_help">Export the ChatGPT conversation or Dot in the current tab, even if its in-page download button is missing.</p>
     <p class="muted" id="download-status" role="status" aria-live="polite"></p>
+    <div id="mobile-basic" class="locked" hidden>
+      <p class="muted" data-message="mobile_upgrade_help">Archive images, charts, and files with a one-time upgrade. Open LogGPT to upgrade or restore a purchase.</p>
+      <a class="upgrade-button" id="mobile-upgrade" href="loggpt://open" data-message="get_plus">Get LogGPT Plus</a>
+    </div>
     <div id="locked" class="locked" hidden>
-      <strong>Keep the whole conversation with LogGPT Plus</strong>
+      <strong data-message="plus_headline">Keep the whole conversation with LogGPT Plus</strong>
       <ul class="benefits">
-        <li>Generated images, charts, and files</li>
-        <li>Files you uploaded to the conversation</li>
-        <li>JSON and an artifact manifest in one portable LogGPT Plus file (.lgpt)</li>
+        <li data-message="generated_benefit">Generated images, charts, and files</li>
+        <li data-message="uploaded_benefit">Files you uploaded to the conversation</li>
+        <li data-message="archive_benefit">JSON and an artifact manifest in one portable LogGPT Plus file (.lgpt)</li>
       </ul>
-      <p class="muted">One-time in-app purchase. Basic JSON downloads always remain available.</p>
-      <button class="upgrade-button" type="button" id="open-loggpt">Get LogGPT Plus…</button>
-      <button type="button" id="refresh-entitlement">Check Again</button>
+      <p class="muted" data-message="plus_benefit">One-time in-app purchase. Basic JSON downloads always remain available.</p>
+      <button class="upgrade-button" type="button" id="open-loggpt" data-message="get_plus_ellipsis">Get LogGPT Plus…</button>
+      <button type="button" id="refresh-entitlement" data-message="check_again">Check Again</button>
     </div>
     <div id="plus-settings" hidden>
-      <p><strong>Plus is unlocked</strong></p>
-      <p class="muted">Choose which artifacts LogGPT Plus includes in the ZIP-based .lgpt archive. Uploaded content takes precedence when an artifact is referenced by both categories.</p>
+      <p><strong data-message="plus_unlocked">Plus is unlocked</strong></p>
+      <p class="muted" data-message="plus_settings_help">Choose which artifacts LogGPT Plus includes in the ZIP-based .lgpt archive. Uploaded content takes precedence when an artifact is referenced by both categories.</p>
       <label>
         <input type="checkbox" id="download-artifacts">
-        <span><strong>Download Artifacts</strong><br><span class="muted">When off, downloads contain JSON only.</span></span>
+        <span><strong data-message="download_artifacts">Download Artifacts</strong><br><span class="muted" data-message="download_artifacts_help">When off, downloads contain JSON only.</span></span>
       </label>
-      <label>
-        <input type="checkbox" id="include-generated">
-        <span>Generated Content</span>
-      </label>
-      <label>
-        <input type="checkbox" id="include-uploaded">
-        <span>Uploaded Content</span>
-      </label>
-      <div style="display:flex;gap:8px;margin-top:14px;">
-        <button type="button" id="select-all">Select All</button>
-        <button type="button" id="select-none">Select None</button>
+      <div class="artifact-options">
+        <label>
+          <input type="checkbox" id="include-generated">
+          <span data-message="generated_content">Generated Content</span>
+        </label>
+        <label>
+          <input type="checkbox" id="include-uploaded">
+          <span data-message="uploaded_content">Uploaded Content</span>
+        </label>
+        <label>
+          <input type="checkbox" id="include-thumbnails">
+          <span data-message="offline_thumbnails">Save web thumbnails for offline viewing<br><span class="muted" data-message="offline_thumbnails_help">Saves copies of image-search thumbnails in this archive. Only saved thumbnail URLs are contacted; searches are not rerun.</span></span>
+        </label>
       </div>
       <label>
         <input type="checkbox" id="ask-every-time">
-        <span>Ask for download choices every time</span>
+        <span data-message="ask_every_time">Ask for download choices every time</span>
       </label>
-      <button type="button" id="reset-defaults">Reset to Defaults</button>
-      <p class="muted">Reset enables artifact downloads, both content types, and the per-download question. It also restores informational notices dismissed with “Don't show this again.”</p>
+      <button type="button" id="reset-defaults" data-message="reset_defaults">Reset to Defaults</button>
+      <p class="muted" data-message="reset_defaults_help">Reset enables all artifact categories and restores the per-download question and dismissed notices.</p>
     </div>
     <div class="saved" id="saved-message"></div>
   </div>
+  <script src="localization.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

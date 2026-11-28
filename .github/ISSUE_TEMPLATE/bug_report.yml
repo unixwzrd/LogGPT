@@ -1,0 +1,108 @@
+name: Bug report
+description: Report a LogGPT problem on Mac, iPhone, or iPad with the details needed to investigate.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GitHub is our LogGPT support tracking system. Search existing issues first, then describe the problem here so we can follow it through to a resolution.
+        This report is public. Do not include passwords, tokens, complete conversation exports, private documents, payment receipts, serial numbers, or unredacted logs. For billing, account details, or security concerns, contact us privately at https://unixwzrd.ai/contact/#private-inquiries.
+        Setup and saving instructions: https://unixwzrd.ai/projects/LogGPT/ios-guide/. Nothing from your device or conversation is attached automatically.
+  - type: input
+    id: version
+    attributes:
+      label: LogGPT version and build
+      description: Include the app version and build number if shown. Write Unknown if you cannot find them; do not guess.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Machine or device model
+      description: Give the Mac, iPhone, or iPad model. For a Mac, include Intel or Apple silicon if known. Do not include serial numbers or device identifiers.
+      placeholder: "For example: MacBook Pro with Apple silicon, iPad A16, or iPhone model"
+    validations:
+      required: true
+  - type: input
+    id: os_version
+    attributes:
+      label: Operating system and version
+      description: Give the exact macOS, iOS, or iPadOS version. Write Unknown if you cannot find it.
+    validations:
+      required: true
+  - type: input
+    id: safari_version
+    attributes:
+      label: Safari version, if known
+      description: Optional. If Safari does not show a separate version, the operating-system version above is enough.
+    validations:
+      required: false
+  - type: dropdown
+    id: edition
+    attributes:
+      label: LogGPT edition
+      options:
+        - LogGPT Basic
+        - LogGPT Plus
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: conversation_source
+    attributes:
+      label: Conversation type
+      description: Choose the service or view where the problem occurs, not the conversation title. Do not paste a private conversation link.
+      options:
+        - ChatGPT
+        - ChatGPT Work
+        - Dots
+        - Not conversation-specific
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Installation source, if known
+      options:
+        - App Store
+        - TestFlight
+        - Local development build
+        - Not sure
+    validations:
+      required: false
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Describe the smallest sequence that shows the problem and whether it happens every time. Say whether you used the in-page button, Safari toolbar popup, Share menu, Files picker, or LogGPT app. Remove private values from filenames and examples.
+      placeholder: "1. Open…\n2. Choose…\n3. Observe…"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the exact error text if it can be shared safely.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Sanitized diagnostics or screenshots
+      description: Optional. Review screenshots for names, addresses, conversation content, tokens, and other private information before attaching them. Do not upload a complete conversation or secrets archive.
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public report check
+      options:
+        - label: I have removed credentials and private information from this report and any attachments.
+          required: true

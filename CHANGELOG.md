@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+- Add LogGPT for iPhone and iPad on iOS and iPadOS 16 or later, with Basic JSON exports and the same optional StoreKit Plus upgrade as the Mac app.
+- Localize LogGPT Basic and Plus in French, Spanish, German, Italian, Japanese, and Portuguese across the Mac, iPhone, and iPad apps and their Safari interfaces.
+- Preserve transparent corners on the LogGPT Plus app and extension icons.
+- Save available web thumbnails in LogGPT Plus `.lgpt` archives by default for offline viewing with Extract Chat. Conversation JSON and original image links are preserved.
+- Use **Download Artifacts** to select or clear all three categories. Individual categories can still be cleared when artifact downloads are on.
+- Batch mobile attachment writes and report stalled attachment downloads so other files can still be archived.
+- Save JSON and LogGPT Plus archives from Safari’s Share menu on iPhone and iPad. Choose a local or iCloud Drive folder in Files and retry a cancelled save without capturing the conversation again.
+- Show the filename and remembered Files location on separate lines, identify iCloud Drive when the folder’s metadata identifies it, and use a fixed status area while saving.
+- Bound mobile conversation reads and Safari messaging waits. Cancel returns to Safari immediately, and **Discard Export** can clear an interrupted export before retrying.
+- Open the Files Save picker with an editable filename when choosing or changing a mobile export location. Grant reusable access separately with **Set Default Folder**.
+- Reset a mobile export when leaving its conversation, bound waits on the native staging lock, and show which check is running before collection.
+- Let Plus users choose the Plus Home Screen icon on iPhone and iPad and switch back to the standard icon.
+- Add **Get LogGPT Plus** to Safari’s toolbar popup on iPhone and iPad for Basic users, with upgrade and restore in the LogGPT app.
+- Reuse a pending export’s status when opening the mobile save dialog, keep it open on repeat download commands, and show progress when discarding an export.
+- Keep repeat download commands from starting a second Mac export and let Cancel release an export during a stalled Safari reply or network read.
+- Add an illustrated [iPhone and iPad user guide](docs/user-guide/LogGPT-User-Guide.md) and GitHub forms for bug reports, feature requests, and support questions.
+
 ## 2026/11/18 v1.3.5
 
 - Download artifact bundles as ZIP-based `.lgpt` files with MIME type `application/vnd.loggpt.archive`, ready for Extract Chat's registered Finder document type, LogGPT Plus file for Extract Chat. Standalone JSON downloads remain `.json`; the contained JSON, artifact bytes, manifest and archive layout are unchanged.

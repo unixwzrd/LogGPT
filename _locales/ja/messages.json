@@ -1,0 +1,347 @@
+{
+  "adding_file": {
+    "message": "ファイルを追加中：{1} / {2}"
+  },
+  "allow_reload": {
+    "message": "ChatGPTの会話またはDotを開き、chatgpt.comでLogGPTを許可してください。拡張機能の更新後はページを再読み込みしてください。"
+  },
+  "archive_benefit": {
+    "message": "JSONと添付ファイルの一覧を1つのLogGPT Plusファイル（.lgpt）に保存"
+  },
+  "artifact_counts": {
+    "message": "添付ファイル：合計{1}件（生成{2}件、アップロード{3}件）"
+  },
+  "artifact_progress": {
+    "message": "添付ファイルを収集済み：{1} / {2}"
+  },
+  "ask_every_time": {
+    "message": "ダウンロードのたびに選択肢を表示"
+  },
+  "attachment_stalled": {
+    "message": "添付ファイルのダウンロードが応答しません。"
+  },
+  "basic_headline": {
+    "message": "LogGPT Plusで会話全体を保存"
+  },
+  "basic_purchase_help": {
+    "message": "JSONのダウンロードはそのまま続きます。一度のアプリ内購入で、画像、グラフ、アップロードしたファイルもポータブルなLogGPT Plusファイル（.lgpt）に保存できます。"
+  },
+  "basic_purchase_price": {
+    "message": "JSONのダウンロードはそのまま続きます。{1}のアプリ内購入で、画像、グラフ、アップロードしたファイルもポータブルなLogGPT Plusファイル（.lgpt）に保存できます。"
+  },
+  "basic_upgrade_help": {
+    "message": "ツールバーのLogGPTアイコンから「LogGPT Plusを入手」を選ぶか、Safariの「設定」→「機能拡張」→「LogGPT」→「設定」を開いてください。"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "change_location": {
+    "message": "保存先を変更"
+  },
+  "chat_stalled": {
+    "message": "ChatGPTからの会話の送信が止まりました。もう一度エクスポートしてください。"
+  },
+  "check_again": {
+    "message": "もう一度確認"
+  },
+  "checking_location": {
+    "message": "エクスポートの保存先を確認しています…"
+  },
+  "checking_loggpt_plus": {
+    "message": "LogGPT Plusへのアクセスを確認しています…"
+  },
+  "checking_pending": {
+    "message": "保留中のエクスポートを確認しています…"
+  },
+  "checking_plus": {
+    "message": "Plusへのアクセスを確認しています…"
+  },
+  "choose_location": {
+    "message": "保存先を選択"
+  },
+  "choose_save_prompt": {
+    "message": "このファイルの保存先を選択してください。"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "collecting_artifacts": {
+    "message": "添付ファイルを収集しています…"
+  },
+  "collecting_chat": {
+    "message": "会話履歴を収集しています…"
+  },
+  "confirm_discard": {
+    "message": "このエクスポートを破棄しますか？"
+  },
+  "creating_archive": {
+    "message": "LogGPT Plusのアーカイブを作成しています…"
+  },
+  "desktop_timeout": {
+    "message": "Safariが応答しません。もう一度エクスポートしてください。"
+  },
+  "discard_export": {
+    "message": "エクスポートを破棄"
+  },
+  "discard_unfinished": {
+    "message": "未完了のエクスポートを破棄"
+  },
+  "discarding": {
+    "message": "破棄しています…"
+  },
+  "done": {
+    "message": "完了"
+  },
+  "dont_ask_again": {
+    "message": "次回から確認しない"
+  },
+  "dont_show_again": {
+    "message": "今後表示しない"
+  },
+  "download": {
+    "message": "ダウンロード"
+  },
+  "download_artifacts": {
+    "message": "添付ファイルをダウンロード"
+  },
+  "download_artifacts_help": {
+    "message": "オフにするとJSONのみダウンロードします。"
+  },
+  "download_as_json": {
+    "message": "会話をJSONでダウンロード"
+  },
+  "download_conversation": {
+    "message": "会話をダウンロード"
+  },
+  "download_current": {
+    "message": "現在の会話をダウンロード"
+  },
+  "download_help": {
+    "message": "ページにダウンロードボタンがなくても、現在のタブのChatGPT会話やDotをエクスポートできます。"
+  },
+  "download_json": {
+    "message": "JSONをダウンロード"
+  },
+  "download_json_or_artifacts": {
+    "message": "会話をJSONのみ、または添付ファイル付きでダウンロード"
+  },
+  "download_stalled": {
+    "message": "ダウンロードが応答しません。"
+  },
+  "download_timeout": {
+    "message": "ダウンロードが応答しません。もう一度エクスポートしてください。"
+  },
+  "export_artifacts_help": {
+    "message": "単独のJSONファイルの代わりに.lgptアーカイブを作成します。"
+  },
+  "export_busy": {
+    "message": "エクスポートは既に進行中です。ページ内の進行状況を確認してください。"
+  },
+  "export_download_artifacts": {
+    "message": "添付ファイルをダウンロード"
+  },
+  "export_failed": {
+    "message": "会話をエクスポートできませんでした。詳細はブラウザのコンソールを確認してください。"
+  },
+  "export_pending": {
+    "message": "保留中のエクスポートがあります"
+  },
+  "export_ready": {
+    "message": "エクスポートの準備が完了しました"
+  },
+  "export_saved": {
+    "message": "エクスポートを保存しました"
+  },
+  "extension_description": {
+    "message": "ChatGPTの会話をJSONでエクスポートします。オプションのPlus購入で生成またはアップロードされた添付ファイルを保存できます。"
+  },
+  "generated_benefit": {
+    "message": "生成された画像、グラフ、ファイル"
+  },
+  "generated_content": {
+    "message": "生成コンテンツ"
+  },
+  "generated_count": {
+    "message": "生成コンテンツ（{1}件）"
+  },
+  "generated_examples": {
+    "message": "（画像、グラフ、ツールで作成したファイル）"
+  },
+  "get_plus": {
+    "message": "LogGPT Plusを入手"
+  },
+  "get_plus_ellipsis": {
+    "message": "LogGPT Plusを入手…"
+  },
+  "history_progress": {
+    "message": "{2}ページの履歴から{1}件のメッセージを収集しました。"
+  },
+  "locale_identifier": {
+    "message": "ja"
+  },
+  "manage_export": {
+    "message": "エクスポートを管理"
+  },
+  "mobile_connection_lost": {
+    "message": "LogGPTとSafariの接続が切れました。ページを再読み込みして、もう一度お試しください。"
+  },
+  "mobile_export_unconfirmed": {
+    "message": "Safariでエクスポートを確認できませんでした。タブを再読み込みして、もう一度お試しください。"
+  },
+  "mobile_safari_timeout": {
+    "message": "Safariが応答しません。タブを再読み込みしてもう一度エクスポートしてください。"
+  },
+  "mobile_save_timeout": {
+    "message": "Safariで保存を確認できませんでした。やり直す前に「ファイル」で保存先を確認してください。"
+  },
+  "mobile_too_large": {
+    "message": "この会話はモバイルでのエクスポートには大きすぎます。履歴全体のエクスポートはMacで行ってください。"
+  },
+  "mobile_upgrade_help": {
+    "message": "一度の購入で画像、グラフ、ファイルをアーカイブできます。購入または購入の復元はLogGPTアプリで行います。"
+  },
+  "mobile_write_unconfirmed": {
+    "message": "LogGPTで最後の書き込みを確認できませんでした。もう一度エクスポートしてください。"
+  },
+  "no_artifacts": {
+    "message": "選択された添付ファイルが見つかりません。会話のJSONと一覧を含むアーカイブを作成します。"
+  },
+  "no_conversation": {
+    "message": "会話が見つかりませんでした。"
+  },
+  "no_tab_access": {
+    "message": "現在のタブと通信できません。ページ内のダウンロードボタンを使用してください。"
+  },
+  "no_thumbnails": {
+    "message": "この会話に保存済みのウェブサムネイルがありません。"
+  },
+  "offline_thumbnails": {
+    "message": "ウェブのサムネイルをオフライン表示用に保存"
+  },
+  "offline_thumbnails_help": {
+    "message": "画像検索のサムネイルのコピーを保存します。保存済みのサムネイルURLのみにアクセスし、検索は再実行しません。"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "open_conversation": {
+    "message": "先にChatGPTの会話またはDotを開いてください。"
+  },
+  "open_loggpt": {
+    "message": "LogGPTを開く"
+  },
+  "opening_export": {
+    "message": "現在のタブでエクスポートを開いています…"
+  },
+  "plus_benefit": {
+    "message": "一度限りのアプリ内購入です。通常のJSONダウンロードは引き続き利用できます。"
+  },
+  "plus_export": {
+    "message": "LogGPT Plusエクスポート"
+  },
+  "plus_export_help": {
+    "message": "JSONだけをダウンロードするか、JSONと選択した添付ファイルを含むZIP形式のLogGPT Plusファイル（.lgpt）を作成します。"
+  },
+  "plus_extension_description": {
+    "message": "ChatGPTの会話と、生成またはアップロードされた添付ファイルを保存します。"
+  },
+  "plus_headline": {
+    "message": "LogGPT Plusで会話全体を保存"
+  },
+  "plus_settings_help": {
+    "message": "ZIP形式の.lgptアーカイブに含める添付ファイルを選びます。両方のカテゴリに該当するファイルはアップロード済みとして扱います。"
+  },
+  "plus_unlocked": {
+    "message": "Plusは有効です"
+  },
+  "popup_title": {
+    "message": "LogGPT Plusの設定"
+  },
+  "preparing_download": {
+    "message": "LogGPTがダウンロードを準備しています。"
+  },
+  "read_failed": {
+    "message": "LogGPTがこの会話を読み込めませんでした。ChatGPTにログインしていることを確認して、もう一度お試しください。"
+  },
+  "reading_chat": {
+    "message": "ChatGPTの会話を読み込んでいます…"
+  },
+  "reconnect": {
+    "message": "ページを再読み込みしてLogGPTを再接続してから、もう一度お試しください。"
+  },
+  "reload_conversation": {
+    "message": "会話を再読み込みしてLogGPTを再接続してから、もう一度お試しください。"
+  },
+  "remember_options": {
+    "message": "（今後のダウンロードにこの設定を使用）"
+  },
+  "reset_defaults": {
+    "message": "初期設定に戻す"
+  },
+  "reset_defaults_help": {
+    "message": "すべてのカテゴリが有効になり、ダウンロード時の選択肢と非表示にした案内が再表示されます。"
+  },
+  "reset_done": {
+    "message": "初期設定に戻しました"
+  },
+  "result_summary": {
+    "message": "収集済み：{1}件、取得不可：{2}件"
+  },
+  "retry_options": {
+    "message": "{1} エクスポートの設定を変更してやり直しますか？"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "saving": {
+    "message": "保存しています…"
+  },
+  "saving_thumbnails": {
+    "message": "ウェブのサムネイルを保存しています…"
+  },
+  "set_default_folder": {
+    "message": "既定のフォルダを設定"
+  },
+  "settings_saved": {
+    "message": "保存済み"
+  },
+  "share_save_instruction": {
+    "message": "Safariの共有メニューで「LogGPTをファイルに保存」をタップしてください。"
+  },
+  "share_save_open": {
+    "message": "Safariの共有メニューを開き、「LogGPTをファイルに保存」をタップしてください。"
+  },
+  "share_save_tap": {
+    "message": "Safariの共有メニューで「LogGPTをファイルに保存」をタップしてください。"
+  },
+  "start_failed": {
+    "message": "エクスポートを開始できませんでした。ページを再読み込みして、もう一度お試しください。"
+  },
+  "still_collecting": {
+    "message": "エクスポートするデータを収集中です。"
+  },
+  "thumbnail_count": {
+    "message": "ウェブのサムネイルをオフライン表示用に保存（{1}件）"
+  },
+  "thumbnail_progress": {
+    "message": "サムネイルを処理済み：{1} / {2}"
+  },
+  "unusable_folder": {
+    "message": "このフォルダは使用できません。準備済みのエクスポートを保存する場所を選択してください。"
+  },
+  "upgrade_price": {
+    "message": "LogGPT Plusを入手 — {1}"
+  },
+  "uploaded_benefit": {
+    "message": "会話にアップロードしたファイル"
+  },
+  "uploaded_content": {
+    "message": "アップロード済みコンテンツ"
+  },
+  "uploaded_count": {
+    "message": "アップロード済みコンテンツ（{1}件）"
+  },
+  "uploaded_examples": {
+    "message": "（ユーザーが添付したファイル）"
+  }
+}

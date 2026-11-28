@@ -27,7 +27,30 @@
     return extensionAPI.runtime.sendNativeMessage("application.id", message);
   }
 
-  extensionAPI.runtime.onMessage.addListener(message => {
+  extensionAPI.runtime.onMessage.addListener((message, sender) => {
+    if (message?.type === "loggpt.checkConnection") {
+      return Promise.resolve(true);
+    }
+
+    if (message?.type === "loggpt.fetchThumbnail" || message?.type === "loggpt.cancelThumbnail") {
+      if ((sender?.frameId != null && sender.frameId !== 0)
+        || !/^https:\/\/chatgpt\.com\//.test(sender?.url || sender?.tab?.url || "")) {
+        return Promise.resolve({ ok: false, reason: "unavailable" });
+      }
+      if (message.type === "loggpt.cancelThumbnail") {
+        return sendNative({ command: "cancelThumbnail", id: message.id });
+      }
+      return sendNative({ command: "fetchThumbnail", id: message.id, url: message.url });
+    }
+
+    if (message?.type === "loggpt.mobileExport") {
+      if ((sender?.frameId ?? 0) !== 0 || !/^https:\/\/chatgpt\.com\//.test(sender?.url || sender?.tab?.url || "")) {
+        return Promise.resolve({ ok: false, code: "invalid", message: "Open a conversation on chatgpt.com first." });
+      }
+      const { type, ...fields } = message;
+      return sendNative({ ...fields, command: "mobileExport" });
+    }
+
     if (message?.type === "loggpt.getPlusEntitlement") {
       if (manifestIncludesPlus()) {
         setPlusToolbarIcon(true).catch(() => {});

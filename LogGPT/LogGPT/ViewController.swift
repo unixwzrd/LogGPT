@@ -28,6 +28,8 @@ class ViewController: NSViewController, WKNavigationDelegate, WKScriptMessageHan
 
         self.webView.configuration.userContentController.add(self, name: "controller")
 
+        installInterfaceLocalization()
+
         StoreKitManager.shared.onChange = { [weak self] snapshot in
             self?.showPlusPurchase(snapshot)
         }
@@ -37,6 +39,47 @@ class ViewController: NSViewController, WKNavigationDelegate, WKScriptMessageHan
         StoreKitManager.shared.start()
 
         self.webView.loadFileURL(Bundle.main.url(forResource: "Main", withExtension: "html")!, allowingReadAccessTo: Bundle.main.resourceURL!)
+    }
+
+    private func installInterfaceLocalization() {
+        let keys = [
+            "icon_alt",
+            "extension_hint",
+            "preferences_active",
+            "preferences_hint",
+            "open_preferences",
+            "settings_active",
+            "settings_inactive",
+            "settings_hint",
+            "open_settings",
+            "one_time",
+            "get_plus",
+            "archive_benefit",
+            "checking_plus",
+            "upgrade",
+            "upgrade_price",
+            "restore",
+            "debug_button",
+            "debug_help",
+            "privacy",
+            "plus_active",
+            "plus_unlocked",
+            "entitlement_status"
+        ]
+        let messages = Dictionary(uniqueKeysWithValues: keys.map { key in
+            (key, Bundle.main.localizedString(forKey: key, value: nil, table: "MacInterface"))
+        })
+        let payload: [String: Any] = [
+            "language": Bundle.main.preferredLocalizations.first ?? "en",
+            "messages": messages,
+        ]
+        guard let data = try? JSONSerialization.data(withJSONObject: payload),
+              let json = String(data: data, encoding: .utf8) else { return }
+        webView.configuration.userContentController.addUserScript(WKUserScript(
+            source: "window.LogGPTMacText = \(json)",
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true
+        ))
     }
 
     override func viewDidAppear() {
@@ -118,9 +161,9 @@ class ViewController: NSViewController, WKNavigationDelegate, WKScriptMessageHan
     private func showPurchaseConfirmationAndQuit() {
         let alert = NSAlert()
         alert.alertStyle = .informational
-        alert.messageText = "LogGPT Plus is ready"
-        alert.informativeText = "Generated and uploaded artifact downloads are enabled. No additional Safari configuration is required."
-        alert.addButton(withTitle: "Done")
+        alert.messageText = String(localized: "LogGPT Plus is ready")
+        alert.informativeText = String(localized: "Generated and uploaded artifact downloads are enabled. No additional Safari configuration is required.")
+        alert.addButton(withTitle: String(localized: "Done"))
         if let window = view.window {
             alert.beginSheetModal(for: window) { _ in
                 NSApplication.shared.terminate(nil)

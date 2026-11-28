@@ -2,7 +2,11 @@ import Foundation
 
 enum PlusEntitlement {
     static let productIdentifier = "ai.unixwzrd.LogGPT.plus.upgrade"
+    #if os(iOS)
+    static let appGroupIdentifier = "group.ai.unixwzrd.LogGPT.shared"
+    #else
     static let appGroupIdentifier = "69H57JTW3S.ai.unixwzrd.LogGPT.shared"
+    #endif
     static let cacheKey = "LogGPT.hasVerifiedPlusEntitlement"
     static let cacheVerifiedAtKey = "LogGPT.plusEntitlementVerifiedAt"
     static let cachedDisplayPriceKey = "LogGPT.plusDisplayPrice"

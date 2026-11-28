@@ -24,9 +24,9 @@ class FakeElement {
 
 (async () => {
   const ids = [
-    "include-generated", "include-uploaded", "download-artifacts", "ask-every-time",
-    "saved-message", "product-heading", "locked", "plus-settings", "open-loggpt",
-    "refresh-entitlement", "select-all", "select-none", "reset-defaults",
+    "include-generated", "include-uploaded", "include-thumbnails", "download-artifacts", "ask-every-time",
+    "saved-message", "product-heading", "locked", "mobile-basic", "plus-settings", "open-loggpt",
+    "refresh-entitlement", "reset-defaults",
     "download-current-conversation", "download-status",
   ];
   const elements = Object.fromEntries(ids.map(id => [id, new FakeElement()]));
@@ -44,7 +44,7 @@ class FakeElement {
   };
   const context = {
     console,
-    document: { getElementById: id => elements[id] },
+    document: { documentElement: {}, querySelectorAll: () => [], getElementById: id => elements[id] },
     localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
     window: { close: () => { closeCount += 1; }, setTimeout: () => {} },
     browser: {
@@ -79,6 +79,7 @@ class FakeElement {
     },
   };
   vm.createContext(context);
+  vm.runInContext(fs.readFileSync("localization.js", "utf8"), context);
   vm.runInContext(fs.readFileSync("options.js", "utf8"), context);
   await new Promise(resolve => setImmediate(resolve));
 
@@ -116,17 +117,50 @@ class FakeElement {
   await elements["refresh-entitlement"].trigger("click");
   assert.equal(elements["plus-settings"].hidden, false);
   assert.equal(elements["download-artifacts"].checked, true);
+  const master = elements["download-artifacts"];
+  const thumbnails = elements["include-thumbnails"];
+  const categories = [elements["include-generated"], elements["include-uploaded"], thumbnails];
+  assert(categories.every(checkbox => checkbox.checked && !checkbox.disabled));
+  thumbnails.checked = false;
+  await thumbnails.trigger("change");
+  await elements["refresh-entitlement"].trigger("click");
+  assert.equal(thumbnails.checked, false);
 
-  elements["download-artifacts"].checked = false;
-  elements["include-generated"].checked = false;
-  elements["include-uploaded"].checked = false;
-  await elements["select-all"].trigger("click");
-  assert.equal(elements["download-artifacts"].checked, true);
-  assert.equal(elements["include-generated"].checked, true);
-  assert.equal(elements["include-uploaded"].checked, true);
+  master.checked = false;
+  await master.trigger("change");
+  assert(categories.every(checkbox => !checkbox.checked && checkbox.disabled));
+  assert.equal(stored["loggpt.includeThumbnails"], false);
+  master.checked = true;
+  await master.trigger("change");
+  assert(categories.every(checkbox => checkbox.checked && !checkbox.disabled));
+  assert.equal(stored["loggpt.includeThumbnails"], true);
+
+  master.checked = false;
+  await master.trigger("change");
+  await elements["reset-defaults"].trigger("click");
+  assert.equal(master.checked, true);
+  assert(categories.every(checkbox => checkbox.checked && !checkbox.disabled));
+  assert.equal(stored["loggpt.includeThumbnails"], true);
 
   await elements["open-loggpt"].trigger("click");
   assert.equal(closeCount, 2);
+
+  assert.equal(elements["mobile-basic"].hidden, true);
+  context.browser.runtime.getManifest = () => ({
+    content_scripts: [{ js: ["mobile-export.js"] }],
+  });
+  hasPlus = false;
+  vm.runInContext(fs.readFileSync("options.js", "utf8"), context);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(elements["mobile-basic"].hidden, false);
+  assert.equal(elements["locked"].hidden, true);
+  assert.equal(elements["plus-settings"].hidden, true);
+  assert.match(fs.readFileSync("options.html", "utf8"),
+    /id="mobile-upgrade" href="loggpt:\/\/open" data-message="get_plus">Get LogGPT Plus/);
+  hasPlus = true;
+  await elements["refresh-entitlement"].trigger("click");
+  assert.equal(elements["mobile-basic"].hidden, true);
+  assert.equal(elements["plus-settings"].hidden, false);
   console.log("LogGPT options tests passed");
 })().catch(error => {
   console.error(error);

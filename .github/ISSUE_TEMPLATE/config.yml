@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: LogGPT user guide for iPhone and iPad
+    url: https://unixwzrd.ai/projects/LogGPT/ios-guide/
+    about: Read illustrated Safari setup, export, and Files-saving instructions.
+  - name: Private billing, account, or security concerns
+    url: https://unixwzrd.ai/contact/#private-inquiries
+    about: Ordinary product support belongs in a GitHub issue. Keep sensitive details private.

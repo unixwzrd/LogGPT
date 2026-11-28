@@ -1,9 +1,11 @@
 (function() {
+  const { text: t, language } = globalThis.LogGPTText;
   const STORAGE_KEYS = {
     promptOnDownload: "loggpt.promptOnDownload",
     includeMediaByDefault: "loggpt.includeMediaByDefault",
     includeGenerated: "loggpt.includeGenerated",
     includeUploaded: "loggpt.includeUploaded",
+    includeThumbnails: "loggpt.includeThumbnails",
     basicUpgradeNoticeDismissed: "loggpt.basicUpgradeNoticeDismissed",
   };
 
@@ -53,6 +55,7 @@
         includeMediaByDefault: localStorage.getItem(STORAGE_KEYS.includeMediaByDefault) !== "false",
         includeGenerated: localStorage.getItem(STORAGE_KEYS.includeGenerated) !== "false",
         includeUploaded: localStorage.getItem(STORAGE_KEYS.includeUploaded) !== "false",
+        includeThumbnails: localStorage.getItem(STORAGE_KEYS.includeThumbnails) !== "false",
       };
     }
 
@@ -62,6 +65,7 @@
       includeMediaByDefault: values[STORAGE_KEYS.includeMediaByDefault] !== false,
       includeGenerated: values[STORAGE_KEYS.includeGenerated] !== false,
       includeUploaded: values[STORAGE_KEYS.includeUploaded] !== false,
+      includeThumbnails: values[STORAGE_KEYS.includeThumbnails] !== false,
     };
   }
 
@@ -72,6 +76,7 @@
       localStorage.setItem(STORAGE_KEYS.includeMediaByDefault, String(settings.includeMediaByDefault));
       localStorage.setItem(STORAGE_KEYS.includeGenerated, String(settings.includeGenerated));
       localStorage.setItem(STORAGE_KEYS.includeUploaded, String(settings.includeUploaded));
+      localStorage.setItem(STORAGE_KEYS.includeThumbnails, String(settings.includeThumbnails));
       return;
     }
     await storage.set({
@@ -79,12 +84,20 @@
       [STORAGE_KEYS.includeMediaByDefault]: settings.includeMediaByDefault,
       [STORAGE_KEYS.includeGenerated]: settings.includeGenerated,
       [STORAGE_KEYS.includeUploaded]: settings.includeUploaded,
+      [STORAGE_KEYS.includeThumbnails]: settings.includeThumbnails,
     });
   }
 
   async function initialize() {
+    document.documentElement.lang = language();
+    for (const element of document.querySelectorAll("[data-message]")) {
+      element.textContent = t(element.dataset.message, element.textContent);
+    }
+
     const generatedCheckbox = document.getElementById("include-generated");
     const uploadedCheckbox = document.getElementById("include-uploaded");
+    const thumbnailsCheckbox = document.getElementById("include-thumbnails");
+    const artifactCheckboxes = [generatedCheckbox, uploadedCheckbox, thumbnailsCheckbox];
     const downloadArtifactsCheckbox = document.getElementById("download-artifacts");
     const askEveryTimeCheckbox = document.getElementById("ask-every-time");
     const savedMessage = document.getElementById("saved-message");
@@ -94,41 +107,45 @@
     downloadButton.addEventListener("click", async () => {
       if (downloadButton.disabled) return;
       downloadButton.disabled = true;
-      downloadStatus.textContent = "Opening export in the current tab…";
+      downloadStatus.textContent = t("opening_export", "Opening export in the current tab…");
       try {
         const tabs = getTabs();
         if (!tabs?.query || !tabs?.sendMessage) {
-          downloadStatus.textContent = "This browser cannot contact the current tab. Use the in-page download button.";
+          downloadStatus.textContent = t("no_tab_access", "This browser cannot contact the current tab. Use the in-page download button.");
           return;
         }
         const [tab] = await tabs.query({ active: true, currentWindow: true });
         if (tab?.id == null) {
-          downloadStatus.textContent = "Open a ChatGPT conversation or Dot first.";
+          downloadStatus.textContent = t("open_conversation", "Open a ChatGPT conversation or Dot first.");
           return;
         }
         const response = await tabs.sendMessage(tab.id, { type: "loggpt.downloadCurrentConversation" }, { frameId: 0 });
         if (response?.started) {
           window.close();
         } else {
-          downloadStatus.textContent = response?.error || "Reload the conversation page to reconnect LogGPT, then try again.";
+          downloadStatus.textContent = response?.error || t("reload_conversation", "Reload the conversation page to reconnect LogGPT, then try again.");
         }
       } catch (error) {
-        downloadStatus.textContent = "Open a ChatGPT conversation or Dot, allow LogGPT on chatgpt.com, and reload the page after updating the extension.";
+        downloadStatus.textContent = t("allow_reload", "Open a ChatGPT conversation or Dot, allow LogGPT on chatgpt.com, and reload the page after updating the extension.");
       } finally {
         downloadButton.disabled = false;
       }
     });
 
-    function updateArtifactControls() {
-      generatedCheckbox.disabled = !downloadArtifactsCheckbox.checked;
-      uploadedCheckbox.disabled = !downloadArtifactsCheckbox.checked;
+    function updateArtifactControls(resetSelection = false) {
+      const enabled = downloadArtifactsCheckbox.checked;
+      for (const checkbox of artifactCheckboxes) {
+        checkbox.disabled = !enabled;
+        if (resetSelection) checkbox.checked = enabled;
+      }
     }
 
     async function loadSettings() {
       const settings = await readSettings();
-      generatedCheckbox.checked = settings.includeGenerated;
-      uploadedCheckbox.checked = settings.includeUploaded;
       downloadArtifactsCheckbox.checked = settings.includeMediaByDefault;
+      generatedCheckbox.checked = downloadArtifactsCheckbox.checked && settings.includeGenerated;
+      uploadedCheckbox.checked = downloadArtifactsCheckbox.checked && settings.includeUploaded;
+      thumbnailsCheckbox.checked = downloadArtifactsCheckbox.checked && settings.includeThumbnails;
       askEveryTimeCheckbox.checked = settings.promptOnDownload;
       updateArtifactControls();
     }
@@ -139,27 +156,33 @@
         includeMediaByDefault: downloadArtifactsCheckbox.checked,
         includeGenerated: generatedCheckbox.checked,
         includeUploaded: uploadedCheckbox.checked,
+        includeThumbnails: thumbnailsCheckbox.checked,
       };
       await writeSettings(nextSettings);
-      savedMessage.textContent = "Saved";
+      savedMessage.textContent = t("settings_saved", "Saved");
       window.setTimeout(() => {
-        if (savedMessage.textContent === "Saved") {
+        if (savedMessage.textContent === t("settings_saved", "Saved")) {
           savedMessage.textContent = "";
         }
       }, 1200);
     }
 
+    const usesFiles = getRuntime()?.getManifest?.()?.content_scripts?.some(
+      script => script.js?.includes("mobile-export.js")
+    );
+
     async function showEntitlement() {
-      savedMessage.textContent = "Checking Plus access…";
+      savedMessage.textContent = t("checking_plus", "Checking Plus access…");
       const entitlement = await requestEntitlement();
       const hasPlus = entitlement.hasPlus;
       document.getElementById("product-heading").textContent = hasPlus ? "LogGPT Plus" : "LogGPT";
-      document.getElementById("locked").hidden = hasPlus;
+      document.getElementById("locked").hidden = hasPlus || Boolean(usesFiles);
+      document.getElementById("mobile-basic").hidden = hasPlus || !usesFiles;
       document.getElementById("plus-settings").hidden = !hasPlus;
       const upgradeButton = document.getElementById("open-loggpt");
       upgradeButton.textContent = entitlement.displayPrice
-        ? `Upgrade to LogGPT Plus — ${entitlement.displayPrice}`
-        : "Get LogGPT Plus…";
+        ? t("upgrade_price", "Upgrade to LogGPT Plus — {1}", entitlement.displayPrice)
+        : t("get_plus_ellipsis", "Get LogGPT Plus…");
       if (hasPlus) {
         await loadSettings();
       }
@@ -172,30 +195,24 @@
       const response = await runtime?.sendMessage?.({ type: "loggpt.openContainingApp" });
       if (response?.opened !== false) {
         window.close();
+      } else if (response.message) {
+        savedMessage.textContent = response.message;
       }
     });
     document.getElementById("refresh-entitlement").addEventListener("click", showEntitlement);
 
     generatedCheckbox.addEventListener("change", persist);
     uploadedCheckbox.addEventListener("change", persist);
+    thumbnailsCheckbox.addEventListener("change", persist);
     askEveryTimeCheckbox.addEventListener("change", persist);
     downloadArtifactsCheckbox.addEventListener("change", () => {
-      updateArtifactControls();
-      persist();
-    });
-    document.getElementById("select-all").addEventListener("click", () => {
-      downloadArtifactsCheckbox.checked = true;
-      generatedCheckbox.checked = true;
-      uploadedCheckbox.checked = true;
-      updateArtifactControls();
-      persist();
+      updateArtifactControls(true);
+      return persist();
     });
     document.getElementById("reset-defaults").addEventListener("click", async () => {
       downloadArtifactsCheckbox.checked = true;
-      generatedCheckbox.checked = true;
-      uploadedCheckbox.checked = true;
       askEveryTimeCheckbox.checked = true;
-      updateArtifactControls();
+      updateArtifactControls(true);
       await persist();
       const storage = getStorageArea();
       if (storage) {
@@ -203,16 +220,8 @@
       } else {
         localStorage.removeItem(STORAGE_KEYS.basicUpgradeNoticeDismissed);
       }
-      savedMessage.textContent = "Defaults restored";
+      savedMessage.textContent = t("reset_done", "Defaults restored");
     });
-    document.getElementById("select-none").addEventListener("click", () => {
-      downloadArtifactsCheckbox.checked = false;
-      generatedCheckbox.checked = false;
-      uploadedCheckbox.checked = false;
-      updateArtifactControls();
-      persist();
-    });
-
     await showEntitlement();
   }
 

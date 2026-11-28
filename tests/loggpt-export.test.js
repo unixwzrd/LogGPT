@@ -12,6 +12,9 @@ const context = {
   __LOGGPT_TEST_MODE__: true,
   console,
   Blob,
+  AbortController,
+  setTimeout,
+  clearTimeout,
   TextEncoder,
   TextDecoder,
   URL,
@@ -82,6 +85,7 @@ const context = {
 };
 context.globalThis = context;
 vm.createContext(context);
+vm.runInContext(fs.readFileSync("localization.js", "utf8"), context);
 vm.runInContext(fs.readFileSync("conversation-sources.js", "utf8"), context);
 vm.runInContext(fs.readFileSync("LogGPT-conv-export.js", "utf8"), context);
 const api = context.__LOGGPT_TEST_API__;
@@ -102,6 +106,33 @@ assert.equal(api.handleToolbarDownload({ type: "loggpt.downloadCurrentConversati
 assert.equal(toolbarReply.started, false);
 assert.match(toolbarReply.error, /Open a ChatGPT conversation or Dot/);
 context.location.pathname = "/c/thread";
+
+// A different LogGPT variant may already own the shared page button.
+// This runtime still needs a listener for its own Safari toolbar.
+const toolbarListeners = [];
+const toolbarContext = {
+  console,
+  document: {
+    addEventListener() {},
+    getElementById(id) {
+      return id === "loggpt-download-btn" || id === "loggpt-export-dialog-backdrop" ? {} : null;
+    },
+  },
+  location: { hostname: "chatgpt.com", pathname: "/c/thread" },
+  MutationObserver: class { observe() {} },
+  window: { addEventListener() {}, setInterval() {} },
+  browser: { runtime: { onMessage: { addListener: callback => toolbarListeners.push(callback) } } },
+};
+vm.createContext(toolbarContext);
+vm.runInContext(fs.readFileSync("localization.js", "utf8"), toolbarContext);
+vm.runInContext(fs.readFileSync("conversation-sources.js", "utf8"), toolbarContext);
+const exporterSource = fs.readFileSync("LogGPT-conv-export.js", "utf8");
+vm.runInContext(exporterSource, toolbarContext);
+vm.runInContext(exporterSource, toolbarContext);
+assert.equal(toolbarListeners.length, 1);
+toolbarListeners[0]({ type: "loggpt.downloadCurrentConversation" }, {}, response => { toolbarReply = response; });
+assert.equal(toolbarReply.started, false);
+assert.match(toolbarReply.error, /An export is already running/);
 
 assert.equal(
   api.buildExportStem("thread", { title: "A / Test", create_time: 1700000000, update_time: 1700086400 }),
@@ -171,13 +202,13 @@ assert.deepEqual(
   { container: currentToolbar, before: shareButton }
 );
 
-const staleButton = { parentElement: {}, nextSibling: null };
+const staleButton = { parentElement: {}, nextSibling: null, style: {} };
 currentHeaderDocument.getElementById = id => id === "loggpt-download-btn" ? staleButton : null;
 assert.equal(api.injectDownloadButton(currentHeaderDocument), true);
 assert.equal(staleButton.parentElement, currentToolbar);
 assert.equal(staleButton.nextSibling, shareButton);
 
-const onlyLogGPTButton = { id: "loggpt-download-btn", parentElement: currentToolbar };
+const onlyLogGPTButton = { id: "loggpt-download-btn", parentElement: currentToolbar, style: {} };
 const transitioningTitlebar = {
   querySelector(selector) {
     return selector === "button[aria-label='Share']" ? null : onlyLogGPTButton;
@@ -244,7 +275,7 @@ const renamedDotTitlebar = {
 };
 const renamedDotDocument = { querySelectorAll() { return [renamedDotTitlebar]; } };
 assert.deepEqual({ ...api.findDownloadButtonHost(renamedDotDocument) }, { container: dotActionStrip, before: stripFirstChild }, "The marked Dot action strip does not depend on menu labels");
-const ownedDotButton = { parentElement: dotActionStrip };
+const ownedDotButton = { parentElement: dotActionStrip, style: {} };
 dotActionStrip.firstChild = ownedDotButton;
 renamedDotDocument.getElementById = () => ownedDotButton;
 assert.equal(api.injectDownloadButton(renamedDotDocument), true, "An already anchored button must not be reinserted on every observer pass");
@@ -252,6 +283,53 @@ const hiddenDotTitlebar = { ...updatedDotTitlebar, getClientRects() { return [];
 assert.equal(api.findDownloadButtonHost({ querySelectorAll() { return [hiddenDotTitlebar]; } }), null);
 assert.deepEqual({ ...api.findDownloadButtonHost({ querySelectorAll() { return [hiddenDotTitlebar, updatedDotTitlebar]; } }) }, { container: currentToolbar, before: currentDotActions });
 assert.equal(api.findDownloadButtonHost({ querySelectorAll() { return []; } }), null);
+
+// The live Dot profile view leaves its main titlebar empty while sidebar
+// rows still expose "Chat actions". Insert only in the owning app-shell header.
+let fallbackInsertions = 0;
+const emptyDotTitlebar = {
+  matches: selector => selector === "[data-app-shell-main-titlebar]",
+  parentElement: { matches: selector => selector === "header[data-app-shell-titlebar]" },
+  firstElementChild: null,
+  getClientRects: () => [{}],
+  querySelector: () => null,
+  insertBefore(button, before) {
+    assert.equal(before, null);
+    fallbackInsertions += 1;
+    this.firstElementChild = button;
+    button.parentElement = this;
+    button.nextSibling = null;
+  },
+};
+const fallbackDotButton = { id: "loggpt-download-btn", style: {}, parentElement: null, nextSibling: null };
+const emptyDotDocument = {
+  querySelectorAll: () => [hiddenDotTitlebar, emptyDotTitlebar],
+  querySelector() { throw new Error("Do not fall back to the sidebar"); },
+  getElementById: () => fallbackDotButton,
+};
+assert.deepEqual({ ...api.findDownloadButtonHost(emptyDotDocument) }, {
+  container: emptyDotTitlebar, before: null, alignEnd: true,
+});
+assert.equal(api.findDownloadButtonHost({
+  querySelectorAll: () => [{ ...emptyDotTitlebar, parentElement: { matches: () => false } }],
+}), null, "An unowned empty surface does not get a Dot button");
+assert.equal(api.injectDownloadButton(emptyDotDocument), true);
+assert.equal(fallbackDotButton.style.marginInlineStart, "auto");
+assert.equal(fallbackDotButton.style.marginRight, "0px");
+assert.equal(api.injectDownloadButton(emptyDotDocument), true);
+assert.equal(fallbackInsertions, 1, "An empty Dot titlebar settles after a single insertion");
+
+dotActionStrip.firstChild = stripFirstChild;
+stripFirstChild.parentElement = dotActionStrip;
+dotActionStrip.insertBefore = function (button, before) {
+  assert.equal(before, stripFirstChild);
+  button.parentElement = this;
+};
+emptyDotDocument.querySelectorAll = () => [emptyDotTitlebar, renamedDotTitlebar];
+assert.equal(api.injectDownloadButton(emptyDotDocument), true);
+assert.equal(fallbackDotButton.parentElement, dotActionStrip, "Prefer the native action strip when it reappears");
+assert.equal(fallbackDotButton.style.marginInlineStart, "");
+assert.equal(fallbackDotButton.style.marginRight, "-2px");
 context.location.pathname = "/c/thread";
 
 // A retained old conversation header must not capture the new conversation's button.
@@ -450,7 +528,7 @@ api.buildArchiveZipBlob(
     assert(!fetchCalls.some(call => call.url.startsWith("https://example.test/")));
     assert(progressEvents.some(event => event.phase === "artifacts" && event.completed === entries.length && event.total === entries.length));
     assert(progressEvents.some(event => event.phase === "packaging" && event.completed === event.total));
-    assert(fetchCalls.filter(call => call.url.includes("backend-api")).every(call => call.options.signal === exportController.signal));
+    assert(fetchCalls.filter(call => call.url.includes("backend-api")).every(call => call.options.signal && !call.options.signal.aborted));
 
     const cancelledController = new AbortController();
     const cancelledProgress = [];
@@ -488,6 +566,33 @@ api.buildArchiveZipBlob(
     assert([...workFiles.keys()].some(name => name.endsWith("Friendly_Robot_Organizes_a_Digital_Archive.png")));
     assert([...workFiles.keys()].some(name => name.endsWith("loggpt-artifact-test-chart.png")));
     assert([...workFiles.keys()].some(name => name.endsWith("uploaded-one.png")));
+
+    let headerSignal;
+    let streamCancelled = false;
+    context.setTimeout = (callback, delay) => setTimeout(callback, Math.min(delay, 20));
+    context.fetch = (url, options) => {
+      if (url.endsWith("id=stall-headers")) {
+        headerSignal = options.signal;
+        return new Promise(() => {});
+      }
+      if (url.endsWith("id=stall-body")) {
+        const body = new ReadableStream({ cancel() { streamCancelled = true; } });
+        return Promise.resolve(new Response(body));
+      }
+      return Promise.resolve(new Response(new Uint8Array([1, 2, 3])));
+    };
+    const stalledEntries = ["stall-headers", "stall-body", "available"].map(id => ({
+      sourceUrl: `https://chatgpt.com/backend-api/estuary/content?id=${id}`,
+      savedFilename: `${id}.bin`,
+      origin: "generated",
+    }));
+    const stalledArchive = await api.buildArchiveZipBlob("stalled", conversation, stalledEntries, "token",
+      { includeGenerated: true, includeUploaded: false });
+    const stalledFiles = storedZipEntries(Buffer.from(await stalledArchive.arrayBuffer()));
+    const stalledManifest = JSON.parse(stalledFiles.get("stalled/artifact-manifest.json").toString("utf8"));
+    assert.deepEqual(stalledManifest.artifacts.map(item => item.download_status), ["failed", "failed", "downloaded"]);
+    assert(headerSignal.aborted, "A header timeout must abort the underlying fetch");
+    assert(streamCancelled, "A body timeout must cancel the underlying reader");
     console.log("LogGPT exporter tests passed");
   })
   .catch(error => { console.error(error); process.exitCode = 1; });

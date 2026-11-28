@@ -71,8 +71,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             .applicationVersion: version,
             .version: build,
             .credits: NSAttributedString(string: hasPlus
-                ? "Plus artifact archiving is unlocked. No analytics or personal information is collected."
-                : "Basic JSON export. Upgrade to Plus for generated and uploaded artifact archiving."),
+                ? String(localized: "Plus artifact archiving is unlocked. No analytics or personal information is collected.")
+                : String(localized: "Basic JSON export. Upgrade to Plus for generated and uploaded artifact archiving.")),
         ])
     }
 
@@ -82,15 +82,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         NSApplication.shared.mainMenu?.items.first?.title = applicationName
         appMenu.title = applicationName
         if let about = appMenu.items.first {
-            about.title = hasPlus ? "About LogGPT Plus" : "About LogGPT Basic"
+            about.title = hasPlus ? String(localized: "About LogGPT Plus") : String(localized: "About LogGPT Basic")
             about.target = self
             about.action = #selector(showAboutPanel)
         }
         for item in appMenu.items {
             if item.action == #selector(NSApplication.hide(_:)) {
-                item.title = "Hide \(applicationName)"
+                item.title = String(localized: "Hide \(applicationName)")
             } else if item.action == #selector(NSApplication.terminate(_:)) {
-                item.title = "Quit \(applicationName)"
+                item.title = String(localized: "Quit \(applicationName)")
             }
         }
         let identifier = NSUserInterfaceItemIdentifier("LogGPT.PlusMenuItem")
@@ -103,7 +103,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             plusItem.target = self
             appMenu.insertItem(plusItem, at: min(2, appMenu.items.count))
         }
-        plusItem.title = hasPlus ? "LogGPT Plus Settings…" : "Get LogGPT Plus…"
+        plusItem.title = hasPlus ? String(localized: "LogGPT Plus Settings…") : String(localized: "Get LogGPT Plus…")
     }
 
     private func updateApplicationIcon(hasPlus: Bool) {

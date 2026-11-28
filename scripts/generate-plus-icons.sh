@@ -12,7 +12,7 @@ plus_resource_dir="$repo_dir/LogGPT/LogGPT Plus Resources"
 work_dir=$(mktemp -d)
 trap 'rm -rf "$work_dir"' EXIT
 
-for tool in base64 qlmanage sips; do
+for tool in base64 sips; do
   if ! command -v "$tool" >/dev/null 2>&1; then
     echo "Required macOS tool not found: $tool" >&2
     exit 1
@@ -33,11 +33,12 @@ while IFS= read -r line || [[ -n "$line" ]]; do
 done < "$source_svg"
 mv "$work_dir/LogGPT-Plus.svg" "$output_svg"
 
-# Quick Look renders SVG natively; sips then creates every exact pixel size.
-qlmanage -t -s 1024 -o "$work_dir" "$output_svg" >/dev/null
-master_png="$work_dir/LogGPT-Plus.svg.png"
-if [[ ! -f "$master_png" ]]; then
-  echo "Quick Look did not produce the expected master PNG." >&2
+# Render the SVG directly. Quick Look thumbnails fill its transparent corners
+# with white even when the thumbnail PNG advertises an alpha channel.
+master_png="$work_dir/LogGPT-Plus.png"
+sips -s format png "$output_svg" --out "$master_png" >/dev/null
+if [[ "$(sips -g hasAlpha "$master_png")" != *"hasAlpha: yes"* ]]; then
+  echo "The Plus icon master must have an alpha channel." >&2
   exit 1
 fi
 

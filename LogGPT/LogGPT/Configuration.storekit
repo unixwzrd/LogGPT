@@ -13,6 +13,36 @@
           "description" : "Archive generated and uploaded ChatGPT artifacts in a portable ZIP.",
           "displayName" : "LogGPT Plus Upgrade",
           "locale" : "en_US"
+        },
+        {
+          "description" : "Archivez les pièces jointes générées et ajoutées dans un ZIP portable.",
+          "displayName" : "LogGPT Plus",
+          "locale" : "fr_FR"
+        },
+        {
+          "description" : "Archiva adjuntos generados y subidos en un ZIP portátil.",
+          "displayName" : "LogGPT Plus",
+          "locale" : "es_ES"
+        },
+        {
+          "description" : "Generierte und hochgeladene Dateien als portables ZIP archivieren.",
+          "displayName" : "LogGPT Plus",
+          "locale" : "de_DE"
+        },
+        {
+          "description" : "Archivia gli allegati generati e caricati in uno ZIP portatile.",
+          "displayName" : "LogGPT Plus",
+          "locale" : "it_IT"
+        },
+        {
+          "description" : "生成またはアップロードされた添付ファイルをZIPにまとめます。",
+          "displayName" : "LogGPT Plus",
+          "locale" : "ja_JP"
+        },
+        {
+          "description" : "Arquive anexos gerados e enviados em um ZIP portátil.",
+          "displayName" : "LogGPT Plus",
+          "locale" : "pt_BR"
         }
       ],
       "productID" : "ai.unixwzrd.LogGPT.plus.upgrade",

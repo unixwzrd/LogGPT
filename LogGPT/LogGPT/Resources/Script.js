@@ -1,14 +1,28 @@
+const interfaceText = window.LogGPTMacText;
+document.documentElement.lang = interfaceText.language;
+
+function text(key, value = "") {
+    return interfaceText.messages[key].replace(/\$1/g, () => value);
+}
+
+for (const element of document.querySelectorAll("[data-message]")) {
+    element.textContent = text(element.dataset.message);
+}
+for (const element of document.querySelectorAll("[data-alt-message]")) {
+    element.setAttribute("alt", text(element.dataset.altMessage));
+}
+
 function show(enabled, useSettingsInsteadOfPreferences) {
     if (useSettingsInsteadOfPreferences) {
-        document.getElementsByClassName('state-on')[0].innerText = "LogGPT’s extension is on. If the download icon is missing, allow chatgpt.com in Safari Extensions Settings, then refresh ChatGPT.";
-        document.getElementsByClassName('state-off')[0].innerText = "LogGPT’s extension is currently off. You can turn it on in the Extensions section of Safari Settings.";
-        document.getElementsByClassName('state-unknown')[0].innerText = "You can turn on LogGPT’s extension in the Extensions section of Safari Settings.";
-        document.getElementsByClassName('open-preferences')[0].innerText = "Quit and Open Safari Settings…";
+        document.getElementsByClassName('state-on')[0].innerText = text("settings_active");
+        document.getElementsByClassName('state-off')[0].innerText = text("settings_inactive");
+        document.getElementsByClassName('state-unknown')[0].innerText = text("settings_hint");
+        document.getElementsByClassName('open-preferences')[0].innerText = text("open_settings");
     } else {
-        document.getElementsByClassName('state-on')[0].innerText = "LogGPT’s extension is on. If the download icon is missing, allow chatgpt.com in Safari Extensions Preferences, then refresh ChatGPT.";
-        document.getElementsByClassName('state-off')[0].innerText = "Turn on LogGPT in Safari Extensions Preferences to start downloading conversations.";
-        document.getElementsByClassName('state-unknown')[0].innerText = "Turn on LogGPT in Safari Extensions Preferences to start downloading conversations.";
-        document.getElementsByClassName('open-preferences')[0].innerText = "Quit then Activate in Safari Extensions Preferences…";
+        document.getElementsByClassName('state-on')[0].innerText = text("preferences_active");
+        document.getElementsByClassName('state-off')[0].innerText = text("preferences_hint");
+        document.getElementsByClassName('state-unknown')[0].innerText = text("preferences_hint");
+        document.getElementsByClassName('open-preferences')[0].innerText = text("open_preferences");
     }
 
     if (typeof enabled === "boolean") {
@@ -39,12 +53,12 @@ function updatePlusPurchase(status) {
     restoreButton.disabled = Boolean(status.isLoading);
     purchaseButton.hidden = Boolean(status.hasPlus);
     restoreButton.hidden = Boolean(status.hasPlus);
-    heading.innerText = status.hasPlus ? "LogGPT Plus is active" : "Get LogGPT Plus";
-    eyebrow.innerText = status.hasPlus ? "PLUS UNLOCKED" : "ONE-TIME UPGRADE";
-    sourceText.innerText = status.entitlementSource ? `Status: ${status.entitlementSource}` : "";
+    heading.innerText = status.hasPlus ? text("plus_active") : text("get_plus");
+    eyebrow.innerText = status.hasPlus ? text("plus_unlocked") : text("one_time");
+    sourceText.innerText = status.entitlementSource ? text("entitlement_status", status.entitlementSource) : "";
     debugControls.hidden = !status.showDebugControls;
     if (status.displayPrice) {
-        purchaseButton.innerText = `Upgrade to Plus — ${status.displayPrice}`;
+        purchaseButton.innerText = text("upgrade_price", status.displayPrice);
     }
 }
 

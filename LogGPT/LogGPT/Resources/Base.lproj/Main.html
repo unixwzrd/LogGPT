@@ -10,26 +10,26 @@
     <script src="../Script.js" defer></script>
 </head>
 <body>
-    <img class="app-icon" src="../Icon.png" width="56" height="56" alt="LogGPT Icon">
-    <p class="extension-state state-unknown">Turn on LogGPT in Safari Extensions to start downloading conversations.</p>
+    <img class="app-icon" src="../Icon.png" width="56" height="56" alt="LogGPT Icon" data-alt-message="icon_alt">
+    <p class="extension-state state-unknown" data-message="extension_hint">Turn on LogGPT in Safari Extensions to start downloading conversations.</p>
     <p class="extension-state state-on">LogGPT is active in Safari.</p>
-    <p class="extension-state state-off">Turn on LogGPT in Safari Extensions to start downloading conversations.</p>
-    <button class="open-preferences">Quit then Activate in Safari Extensions Preferences…</button>
+    <p class="extension-state state-off" data-message="extension_hint">Turn on LogGPT in Safari Extensions to start downloading conversations.</p>
+    <button class="open-preferences" data-message="open_preferences">Quit then Activate in Safari Extensions Preferences…</button>
     <section class="plus-upgrade" aria-labelledby="plus-heading">
-        <p class="plus-eyebrow" id="plus-eyebrow">ONE-TIME UPGRADE</p>
-        <h2 id="plus-heading">Get LogGPT Plus</h2>
-        <p class="plus-summary">Add generated images, charts, and uploaded files to one portable conversation ZIP.</p>
-        <p id="plus-status" role="status">Checking your Plus upgrade…</p>
+        <p class="plus-eyebrow" id="plus-eyebrow" data-message="one_time">ONE-TIME UPGRADE</p>
+        <h2 id="plus-heading" data-message="get_plus">Get LogGPT Plus</h2>
+        <p class="plus-summary" data-message="archive_benefit">Add generated images, charts, and uploaded files to one portable conversation ZIP.</p>
+        <p id="plus-status" role="status" data-message="checking_plus">Checking your Plus upgrade…</p>
         <p id="plus-source" class="privacy-note"></p>
         <div class="plus-actions">
-            <button type="button" id="purchase-plus" disabled>Upgrade to Plus</button>
-            <button type="button" id="restore-purchases">Restore Purchases</button>
+            <button type="button" id="purchase-plus" disabled data-message="upgrade">Upgrade to Plus</button>
+            <button type="button" id="restore-purchases" data-message="restore">Restore Purchases</button>
         </div>
         <div id="debug-plus-controls" hidden>
-            <button type="button" id="reset-plus-development-cache">Force Basic Mode (Debug)</button>
-            <p class="privacy-note">For Basic-mode testing only. This forces Basic until Upgrade or Restore is selected.</p>
+            <button type="button" id="reset-plus-development-cache" data-message="debug_button">Force Basic Mode (Debug)</button>
+            <p class="privacy-note" data-message="debug_help">For Basic-mode testing only. This forces Basic until Upgrade or Restore is selected.</p>
         </div>
-        <p class="privacy-note">Private by design · StoreKit purchase · No tracking</p>
+        <p class="privacy-note" data-message="privacy">Private by design · StoreKit purchase · No tracking</p>
     </section>
 </body>
 </html>

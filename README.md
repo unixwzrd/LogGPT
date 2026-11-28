@@ -1,6 +1,6 @@
 # LogGPT and LogGPT Plus
 
-It appears the security policy changes with Apple and I have managed to get the app submitted to the App Store [link LogGPT](https://apps.apple.com/us/app/loggpt/id6743342693?mt=12). There are also no time restrictions on having to reset the Allow Unsigned extensions anymore, though I could be wrong, in fact it seems to install and stay installed and function now without having to allow for unsigned extensions. I have not been able to try this out, but am adding a signed binary compile using my valid Apple Developer Certificate to the repo.
+LogGPT is a Safari extension that saves ChatGPT conversations as JSON. The optional LogGPT Plus upgrade can also archive available attachments and web thumbnails in a single `.lgpt` file.
 
 <p align="center">
   <img src="./LogGPT/LogGPT%20Extension/icons/Icon-512.png" alt="LogGPT Icon" />
@@ -19,7 +19,7 @@ It appears the security policy changes with Apple and I have managed to get the 
     - [Using the Extension](#using-the-extension)
     - [Uninstalling the Extension](#uninstalling-the-extension)
   - [Build It Yourself](#build-it-yourself)
-    - [If You Build It Yourself](#if-you-build-it-yourself)
+    - [Localization](#localization)
   - [Support](#support)
   - [Changelog](#changelog)
     - [2026-11-18  v1.3.5](#2026-11-18--v135)
@@ -35,13 +35,12 @@ It appears the security policy changes with Apple and I have managed to get the 
   
 ## Project Update
 
-This project is a utility designed to make exporting ChatGPT conversation history in JSON format simple and efficient. It's a straightforward tool that I hoped to share freely for anyone to use and improve upon, while also showcasing my work to potential employers or clients. The extension has been submitted to Apple for review and after being rejected last week because it looked too much like ChatGPT and a few other reasons, I have changed the Application Icons and a few other things to help it pass the App Store review process.
+The [Mac App Store release](https://apps.apple.com/us/app/loggpt/id6743342693?mt=12) supports macOS 14 or later. The unreleased work in this repository also contains the iPhone and iPad app for iOS and iPadOS 16 or later. See the [release history](CHANGELOG.md) and the [iPhone and iPad user guide](docs/user-guide/LogGPT-User-Guide.md).
 
 **Recent UI Update:**
 
-- Has an option to activate LogGPT Plus to capture more content, including generated content, uploaded content, and selected content.
-- The LogGPT and LogGPT Plus button is now visually integrated as the left-most button in the ChatGPT conversation header action group (not fixed-positioned).
-- The export/save button when using LogGPT Plus will ask which artifacts you wish to download - generated, uploaded or both.
+- The LogGPT button sits beside Share in the ChatGPT conversation header when the header is visible.
+- The LogGPT Plus export dialog lets you choose generated files, uploaded files, and whether to save web thumbnails for offline viewing.
 - Export dialogs now show conversation preparation, artifact counts, collection progress, and ZIP creation progress. Long exports can be cancelled without producing a partial download.
 
 ## Export and preserve your ChatGPT conversation logs easily
@@ -56,7 +55,7 @@ This extension allows users to download complete conversation logs from OpenAI's
 - LogGPT will download chat history in JSON format.
 - LogGPT Plus will download chat history in JSON format, and optionally generated, uploaded or both in a ZIP-based `.lgpt` archive.
 - Full conversation export to JSON format
-- Save/export button is now seamlessly integrated into the ChatGPT conversation header bar as the left-most action button
+- Start an export from the ChatGPT conversation header or the Safari toolbar popup
 - Button size is 48x32px with a 32x32px icon, matching the style of other header actions
 - Robust injection logic ensures the button remains visible even if the page content changes dynamically
 - **NEW**: Consistent download icon display across all page states and navigation
@@ -80,12 +79,13 @@ The shared export contract with `extract-chat` is:
 - `<stem>/artifacts/generated/`
 - `<stem>/artifacts/uploaded/`
 - `<stem>/artifacts/derived/`
+- `<stem>/artifacts/cached-images/` (optional)
 
 The version-2 manifest records detected and declared MIME types, hashes, sizes, stable file IDs, and sanitized source URLs. Artifact capture is format-agnostic: images, vector graphics, audio, video, documents, tabular files, archives, and unknown binary data are preserved byte-for-byte. `extract-chat` consumes this package offline and prefers local artifact links in rendered Markdown/HTML.
 
 Current status:
 
-- The Xcode project contains distinct `LogGPT` and `LogGPT Plus` app/extension targets backed by shared Swift and JavaScript sources.
+- The Xcode project contains the `LogGPT` Mac app and the `LogGPT iOS` app for iPhone and iPad, backed by shared Swift and JavaScript sources. The mobile app embeds Safari and Files Share extensions.
 - The Basic and Plus products share extension sources; StoreKit entitlement or the standalone Plus bundle gates artifact capture.
 - Partial artifact failures still produce a usable ZIP and are recorded in the artifact manifest.
 - Basic and Plus exports provide immediate preparation feedback, while Plus displays artifact collection and ZIP creation progress even when saved preferences skip the selection dialog.
@@ -96,12 +96,7 @@ Current status:
 
 ## Safari Extension
 
-There are two ways to get this extension:
-
-1. Buy it on the App Store. *preferred* or if you install it manually, please consider [supporting](#support) my work.
-1. Download the LogGPT repository and build it yourself.
-
-Obviously the best way is to buy it on the App Store, which I would prefer as a lot of effort went into this very simple extension. But if you want to build it yourself, you can do that too.
+Install the [Mac app from the App Store](https://apps.apple.com/us/app/loggpt/id6743342693?mt=12) or [build from source](#build-it-yourself). Open the containing app once, then enable LogGPT in Safari and allow access to `chatgpt.com`.
 
 ### Why Use It?
 
@@ -109,23 +104,25 @@ Obviously the best way is to buy it on the App Store, which I would prefer as a 
 - Archive and convert conversations into formats like Markdown and HTML
 - Easily transfer conversations to a new ChatGPT instance for continuity
 
-A version may be added to the Apple App Store, with a small fee to cover Apple Developer Program costs. The binaries provided are signed with an Apple Developer Certificate for added security.
-
 ### Using the Extension
 
 1. Open a ChatGPT session in your browser.
-2. The export/save button ![download icon](./LogGPT/LogGPT/Assets.xcassets/AppIcon.appiconset/Icon-128-download.png) will appear as the **left-most button in the conversation header bar** (next to the other action buttons, not floating or fixed in the viewport).
-3. Click the export/save button to download the current conversation as a JSON file to your `Downloads` folder.
+2. Select the LogGPT download button beside Share in the conversation header.
+3. On Mac, Safari saves Basic exports as JSON in its configured download folder. On iPhone and iPad, **Export ready** lets you choose where to save the file.
 
 If the page button is missing, open LogGPT's browser toolbar popup and choose **Download current conversation**. This uses the same Basic/Plus settings and export flow, with progress, options and cancellation shown in the conversation page. It works without a page-header button, but the extension must still be enabled and allowed on chatgpt.com; reload the page after updating or re-enabling it. The Dot button uses the marked header action strip and is restored after header replacement rather than depending on the menu's wording.
+
+On iPhone and iPad, tap **Choose Location** or **Change Location**, then select **Save LogGPT to Files** in Safari’s Share menu. The Files picker lets you pick a folder, edit the filename, and tap **Save**. You can add the action to Favorites in Safari’s **Edit Actions**. To enable one-tap **Save**, use **Set Default Folder** once to grant access for future exports. **Discard Export** clears the staged copy after confirmation.
 
 After purchasing `LogGPT Plus`, click the Safari toolbar extension icon to configure:
 
 - `Generated Content`
 - `Uploaded Content`
-- `Select All` / `Select None`
+- `Save web thumbnails for offline viewing`
 
-With both categories off, the injected button downloads JSON only. Otherwise it downloads one ZIP-based `.lgpt` file containing the JSON, artifacts, hashes, provenance, failures, and user-skipped entries. Uploaded classification takes precedence when an item is referenced in both contexts. Double-clicking a `.lgpt` file opens Extract Chat's configuration queue when that app is installed; `.json` also offers Extract Chat under Open With without changing the user's existing JSON default.
+With **Download Artifacts** off, or with all three options off, the button downloads JSON only. Otherwise it downloads one ZIP-based `.lgpt` file containing the JSON and the selected artifacts. Uploaded classification takes precedence when an item is referenced in both contexts. Double-clicking a `.lgpt` file opens Extract Chat's configuration queue when that app is installed; `.json` also offers Extract Chat under Open With without changing the user's existing JSON default.
+
+Turn on **Download Artifacts** to select generated content, uploaded content, and web thumbnails. Clear any category you want to skip. Turning off **Download Artifacts** clears all three and exports JSON. **Reset to Defaults** enables all categories. LogGPT requests only the existing CDN thumbnail URLs recorded in the export. When a thumbnail can be saved, Extract Chat can display it inline in HTML and Markdown while keeping the original links. Expired or unavailable thumbnails do not prevent the rest of the archive from being saved.
 
 LogGPT reports conversation preparation immediately after the download button is selected. Plus displays the available artifact counts before export and then reports collection and ZIP creation progress. Saved choices can skip the selection dialog without hiding progress, and Cancel stops an unfinished export without creating a partial download.
 
@@ -135,37 +132,37 @@ LogGPT reports conversation preparation immediately after the download button is
 
 ### Uninstalling the Extension
 
-1. Open **Safari** -> **Settings** -> **Extensions**.
-2. Select the `LogGPT` extension and click **Uninstall**.
-3. Follow the instructions for removing the extension from your system.
+On Mac, open **Safari › Settings › Extensions** and select **LogGPT** to turn off or uninstall the extension. On iPhone or iPad, use Safari’s **Manage Extensions** to turn it off, or delete the LogGPT app to remove its extensions.
 
 ## Build It Yourself
 
 You will need Xcode from the Mac App Store. Clone the repository and open the included project:
 
 ```bash
-git clone https://github.com/unixwzrd/chatgpt-chatlog-export.git LogGPT
+git clone https://github.com/unixwzrd/LogGPT.git
 cd LogGPT
 open LogGPT/LogGPT.xcodeproj
 ```
 
-Select the `LogGPT` scheme and build it. The resulting Basic app embeds the Safari extension and exports conversation JSON.
+Select the **LogGPT** scheme for Mac, or **LogGPT iOS** for an iPhone or iPad simulator or device. For a signed device build, configure the signing team for the app and its embedded extensions. Run the containing app once, then enable the extension in Safari. The shared Run schemes use the local StoreKit catalog for test purchases when launched from Xcode.
 
-### If You Build It Yourself
+### Localization
 
-You will likely need to check the "Allow Unsigned Extensions" checkbox in Safari to run, unless you can sign it yourself.  I have uploaded a signed version, it is a package and would appreciate it if someone could test it out. So this step should no longer necessary and you will have to do is download the .pkg file and install it.
+The app and Safari extension support English, French, Spanish, German, Italian, Japanese, and Portuguese. The native apps follow their selected app or system language. Safari’s toolbar and export dialogs follow Safari’s language.
 
-Again, I would appreciate it if you could buy one on the App Store or if you are feeling generous, buy me a coffee.
-
-  ![Screenshot of Safari Extension menu item and downloaded JSON file](graphics/Screenshot%202024-11-06%20at%2012.46.30.png)
+To add a language, update the WebExtension message catalogs in `_locales` and the Xcode string catalogs for the native UI, Mac window, and Files Share action. Run `node --test tests/*.test.js` to check message coverage and substitutions. For manual testing, set **App Language** in the Xcode scheme’s Run options and use a simulator with the requested system language to check the Safari workflow.
 
 ## Support
+
+Use the [GitHub issue forms](https://github.com/unixwzrd/LogGPT/issues/new/choose) for reproducible bugs, feature requests, and usage questions. Include the app version, device, and Safari version if available. Use [private contact](https://unixwzrd.ai/contact/#private-inquiries) for billing, account, or security concerns.
 
 If you find this extension helpful, consider supporting my work on [Patreon](https://patreon.com/unixwzrd) or [Ko-fi](https://ko-fi.com/unixwzrd). My goal with this project and others is to bring awareness to issues like parental alienation and to advocate for a child's right to have both parents involved in their lives.
 
 Visit [Distributed Thinking Systems LLC](https://unixwzrd.ai/) for information about my other projects.
 
 ## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the unreleased changes and full release history.
 
 ### 2026-11-18  v1.3.5
 

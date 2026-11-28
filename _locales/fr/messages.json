@@ -1,0 +1,347 @@
+{
+  "adding_file": {
+    "message": "Ajout du fichier {1} sur {2}."
+  },
+  "allow_reload": {
+    "message": "Ouvrez une conversation ChatGPT ou un Dot, autorisez LogGPT sur chatgpt.com et rechargez après une mise à jour."
+  },
+  "archive_benefit": {
+    "message": "Le JSON et un manifeste des pièces jointes dans un fichier portable LogGPT Plus (.lgpt)"
+  },
+  "artifact_counts": {
+    "message": "Pièces jointes : {1} au total, {2} générées et {3} ajoutées."
+  },
+  "artifact_progress": {
+    "message": "Pièces jointes collectées : {1} sur {2}."
+  },
+  "ask_every_time": {
+    "message": "Demander les options à chaque téléchargement"
+  },
+  "attachment_stalled": {
+    "message": "Le téléchargement de la pièce jointe ne répond plus."
+  },
+  "basic_headline": {
+    "message": "Conservez toute la conversation avec LogGPT Plus"
+  },
+  "basic_purchase_help": {
+    "message": "Le téléchargement JSON se poursuit normalement. Un achat intégré unique permet aussi d’archiver images, graphiques et fichiers ajoutés dans un fichier portable LogGPT Plus (.lgpt)."
+  },
+  "basic_purchase_price": {
+    "message": "Le téléchargement JSON se poursuit normalement. Avec un achat intégré unique de {1}, archivez aussi images, graphiques et fichiers ajoutés dans un fichier portable LogGPT Plus (.lgpt)."
+  },
+  "basic_upgrade_help": {
+    "message": "Ouvrez LogGPT dans la barre d’outils et choisissez Obtenir LogGPT Plus, ou utilisez Réglages Safari → Extensions → LogGPT → Réglages."
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "change_location": {
+    "message": "Changer l’emplacement"
+  },
+  "chat_stalled": {
+    "message": "ChatGPT a cessé d’envoyer la conversation. Relancez l’export."
+  },
+  "check_again": {
+    "message": "Vérifier à nouveau"
+  },
+  "checking_location": {
+    "message": "Vérification de l’emplacement d’enregistrement…"
+  },
+  "checking_loggpt_plus": {
+    "message": "Vérification de l’accès à LogGPT Plus…"
+  },
+  "checking_pending": {
+    "message": "Recherche d’un export en attente…"
+  },
+  "checking_plus": {
+    "message": "Vérification de l’accès à Plus…"
+  },
+  "choose_location": {
+    "message": "Choisir l’emplacement"
+  },
+  "choose_save_prompt": {
+    "message": "Choisissez où enregistrer ce fichier."
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "collecting_artifacts": {
+    "message": "Collecte des pièces jointes…"
+  },
+  "collecting_chat": {
+    "message": "Collecte de l’historique de la conversation…"
+  },
+  "confirm_discard": {
+    "message": "Supprimer cet export ?"
+  },
+  "creating_archive": {
+    "message": "Création de l’archive LogGPT Plus…"
+  },
+  "desktop_timeout": {
+    "message": "Safari a cessé de répondre. Relancez l’export."
+  },
+  "discard_export": {
+    "message": "Supprimer l’export"
+  },
+  "discard_unfinished": {
+    "message": "Supprimer l’export inachevé"
+  },
+  "discarding": {
+    "message": "Suppression…"
+  },
+  "done": {
+    "message": "Terminé"
+  },
+  "dont_ask_again": {
+    "message": "Ne plus demander"
+  },
+  "dont_show_again": {
+    "message": "Ne plus afficher"
+  },
+  "download": {
+    "message": "Télécharger"
+  },
+  "download_artifacts": {
+    "message": "Télécharger les pièces jointes"
+  },
+  "download_artifacts_help": {
+    "message": "Si cette option est désactivée, seul le JSON est téléchargé."
+  },
+  "download_as_json": {
+    "message": "Télécharger la conversation en JSON"
+  },
+  "download_conversation": {
+    "message": "Télécharger la conversation"
+  },
+  "download_current": {
+    "message": "Télécharger la conversation actuelle"
+  },
+  "download_help": {
+    "message": "Exportez la conversation ChatGPT ou le Dot de cet onglet, même si le bouton de téléchargement manque sur la page."
+  },
+  "download_json": {
+    "message": "Télécharger le JSON"
+  },
+  "download_json_or_artifacts": {
+    "message": "Télécharger la conversation en JSON avec ou sans pièces jointes"
+  },
+  "download_stalled": {
+    "message": "Le téléchargement ne répond plus."
+  },
+  "download_timeout": {
+    "message": "Le téléchargement ne répond plus. Relancez l’export."
+  },
+  "export_artifacts_help": {
+    "message": "Crée une archive .lgpt au lieu d’un fichier JSON seul."
+  },
+  "export_busy": {
+    "message": "Un export est déjà en cours. Consultez sa progression sur la page."
+  },
+  "export_download_artifacts": {
+    "message": "Télécharger les pièces jointes"
+  },
+  "export_failed": {
+    "message": "Impossible d’exporter la conversation. Consultez la console du navigateur pour les détails."
+  },
+  "export_pending": {
+    "message": "Un export est déjà en attente"
+  },
+  "export_ready": {
+    "message": "Export prêt"
+  },
+  "export_saved": {
+    "message": "Export enregistré"
+  },
+  "extension_description": {
+    "message": "Exportez les conversations ChatGPT en JSON. L’achat de Plus permet d’archiver les pièces jointes générées et ajoutées."
+  },
+  "generated_benefit": {
+    "message": "Images, graphiques et fichiers générés"
+  },
+  "generated_content": {
+    "message": "Contenu généré"
+  },
+  "generated_count": {
+    "message": "Contenu généré ({1})"
+  },
+  "generated_examples": {
+    "message": "(images, graphiques et fichiers créés par les outils)"
+  },
+  "get_plus": {
+    "message": "Obtenir LogGPT Plus"
+  },
+  "get_plus_ellipsis": {
+    "message": "Obtenir LogGPT Plus…"
+  },
+  "history_progress": {
+    "message": "Messages collectés : {1}. Pages d’historique : {2}."
+  },
+  "locale_identifier": {
+    "message": "fr"
+  },
+  "manage_export": {
+    "message": "Gérer l’export"
+  },
+  "mobile_connection_lost": {
+    "message": "LogGPT a perdu la connexion avec Safari. Rechargez la page, puis réessayez."
+  },
+  "mobile_export_unconfirmed": {
+    "message": "Safari n’a pas confirmé l’export. Rechargez l’onglet, puis réessayez."
+  },
+  "mobile_safari_timeout": {
+    "message": "Safari a cessé de répondre. Rechargez cet onglet, puis relancez l’export."
+  },
+  "mobile_save_timeout": {
+    "message": "Safari n’a pas confirmé l’enregistrement. Vérifiez l’emplacement dans Fichiers avant de réessayer."
+  },
+  "mobile_too_large": {
+    "message": "Cette conversation est trop volumineuse pour être exportée sur mobile. Ouvrez-la sur Mac pour exporter tout l’historique."
+  },
+  "mobile_upgrade_help": {
+    "message": "Archivez vos fichiers, images et graphiques avec un achat unique. Ouvrez LogGPT pour acheter Plus ou restaurer un achat."
+  },
+  "mobile_write_unconfirmed": {
+    "message": "LogGPT n’a pas pu confirmer la dernière écriture. Relancez l’export."
+  },
+  "no_artifacts": {
+    "message": "Aucune pièce jointe sélectionnée n’a été trouvée. L’archive contiendra le JSON de la conversation et le manifeste."
+  },
+  "no_conversation": {
+    "message": "Aucune conversation détectée."
+  },
+  "no_tab_access": {
+    "message": "Impossible de communiquer avec l’onglet actuel. Utilisez le bouton de la page."
+  },
+  "no_thumbnails": {
+    "message": "Aucune miniature web enregistrée dans cette conversation."
+  },
+  "offline_thumbnails": {
+    "message": "Enregistrer les miniatures web pour les voir hors ligne"
+  },
+  "offline_thumbnails_help": {
+    "message": "L’archive contient des copies des miniatures des recherches d’images. Seules leurs URL sont contactées, sans relancer les recherches."
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "open_conversation": {
+    "message": "Ouvrez d’abord une conversation ChatGPT ou un Dot."
+  },
+  "open_loggpt": {
+    "message": "Ouvrir LogGPT"
+  },
+  "opening_export": {
+    "message": "Ouverture de l’export dans l’onglet actuel…"
+  },
+  "plus_benefit": {
+    "message": "Achat intégré unique. Le téléchargement JSON de base reste disponible."
+  },
+  "plus_export": {
+    "message": "Export LogGPT Plus"
+  },
+  "plus_export_help": {
+    "message": "Téléchargez le JSON seul ou créez un fichier LogGPT Plus (.lgpt) au format ZIP qui inclut le JSON et les pièces jointes sélectionnées."
+  },
+  "plus_extension_description": {
+    "message": "Archivez les conversations ChatGPT et leurs pièces jointes générées et ajoutées."
+  },
+  "plus_headline": {
+    "message": "Conservez toute la conversation avec LogGPT Plus"
+  },
+  "plus_settings_help": {
+    "message": "Choisissez les pièces jointes à inclure dans l’archive .lgpt au format ZIP. Si un élément figure dans les deux catégories, il est traité comme un fichier ajouté."
+  },
+  "plus_unlocked": {
+    "message": "Plus est activé"
+  },
+  "popup_title": {
+    "message": "Réglages de LogGPT Plus"
+  },
+  "preparing_download": {
+    "message": "LogGPT prépare le téléchargement."
+  },
+  "read_failed": {
+    "message": "LogGPT n’a pas pu lire cette conversation. Vérifiez que vous êtes connecté à ChatGPT, puis réessayez."
+  },
+  "reading_chat": {
+    "message": "Lecture de la conversation ChatGPT…"
+  },
+  "reconnect": {
+    "message": "Rechargez la page pour reconnecter LogGPT, puis réessayez."
+  },
+  "reload_conversation": {
+    "message": "Rechargez la conversation pour reconnecter LogGPT, puis réessayez."
+  },
+  "remember_options": {
+    "message": "(utiliser ces options pour les prochains téléchargements)"
+  },
+  "reset_defaults": {
+    "message": "Rétablir les valeurs par défaut"
+  },
+  "reset_defaults_help": {
+    "message": "Réactive toutes les catégories et affiche de nouveau les options de téléchargement et les avis masqués."
+  },
+  "reset_done": {
+    "message": "Valeurs par défaut rétablies"
+  },
+  "result_summary": {
+    "message": "Collectés : {1}. Indisponibles : {2}."
+  },
+  "retry_options": {
+    "message": "{1} Modifier les options d’export et réessayer ?"
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "saving": {
+    "message": "Enregistrement…"
+  },
+  "saving_thumbnails": {
+    "message": "Enregistrement des miniatures web…"
+  },
+  "set_default_folder": {
+    "message": "Choisir le dossier par défaut"
+  },
+  "settings_saved": {
+    "message": "Enregistré"
+  },
+  "share_save_instruction": {
+    "message": "Dans le menu Partager de Safari, touchez Enregistrer LogGPT dans Fichiers."
+  },
+  "share_save_open": {
+    "message": "Ouvrez le menu Partager de Safari et touchez Enregistrer LogGPT dans Fichiers."
+  },
+  "share_save_tap": {
+    "message": "Touchez Enregistrer LogGPT dans Fichiers dans le menu Partager de Safari."
+  },
+  "start_failed": {
+    "message": "Impossible de démarrer l’export. Rechargez la page, puis réessayez."
+  },
+  "still_collecting": {
+    "message": "L’export est toujours en cours de préparation."
+  },
+  "thumbnail_count": {
+    "message": "Enregistrer les miniatures web pour les voir hors ligne ({1})"
+  },
+  "thumbnail_progress": {
+    "message": "Miniatures traitées : {1} sur {2}."
+  },
+  "unusable_folder": {
+    "message": "Ce dossier est indisponible. Choisissez un autre emplacement pour enregistrer l’export préparé."
+  },
+  "upgrade_price": {
+    "message": "Obtenir LogGPT Plus — {1}"
+  },
+  "uploaded_benefit": {
+    "message": "Fichiers ajoutés à la conversation"
+  },
+  "uploaded_content": {
+    "message": "Contenu ajouté"
+  },
+  "uploaded_count": {
+    "message": "Contenu ajouté ({1})"
+  },
+  "uploaded_examples": {
+    "message": "(fichiers joints par l’utilisateur)"
+  }
+}
