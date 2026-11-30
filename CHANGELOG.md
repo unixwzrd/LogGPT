@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## 2026/11/30 v1.4.0
+
+Apple approved the macOS build. The iPhone and iPad build is awaiting App Store approval as of November 30, 2026.
 
 - Add LogGPT for iPhone and iPad on iOS and iPadOS 16 or later, with Basic JSON exports and the same optional StoreKit Plus upgrade as the Mac app.
 - Localize LogGPT Basic and Plus in French, Spanish, German, Italian, Japanese, and Portuguese across the Mac, iPhone, and iPad apps and their Safari interfaces.
-- Preserve transparent corners on the LogGPT Plus app and extension icons.
+- Preserve transparent corners on the LogGPT Plus Mac app and Safari extension icons.
 - Save available web thumbnails in LogGPT Plus `.lgpt` archives by default for offline viewing with Extract Chat. Conversation JSON and original image links are preserved.
 - Use **Download Artifacts** to select or clear all three categories. Individual categories can still be cleared when artifact downloads are on.
 - Batch mobile attachment writes and report stalled attachment downloads so other files can still be archived.
@@ -17,7 +19,13 @@
 - Add **Get LogGPT Plus** to Safari’s toolbar popup on iPhone and iPad for Basic users, with upgrade and restore in the LogGPT app.
 - Reuse a pending export’s status when opening the mobile save dialog, keep it open on repeat download commands, and show progress when discarding an export.
 - Keep repeat download commands from starting a second Mac export and let Cancel release an export during a stalled Safari reply or network read.
+- Continue Mac Plus exports when an artifact’s data cannot be read for the archive, and record the failure in the artifact manifest.
+- Show a summary after preparing a Mac Plus archive when one or more selected artifacts were unavailable.
+- Link to the iPhone and iPad user guide and privacy policy from the LogGPT app on Mac, iPhone, and iPad.
 - Add an illustrated [iPhone and iPad user guide](docs/user-guide/LogGPT-User-Guide.md) and GitHub forms for bug reports, feature requests, and support questions.
+- Set the Mac, iPhone, and iPad apps and their extensions to version 1.4.0, build 17, using shared Xcode version settings.
+- Shorten the French, German, and Italian Safari extension descriptions to meet App Store validation.
+- Use opaque Basic and Plus iOS app icons to meet App Store validation.
 
 ## 2026/11/18 v1.3.5
 

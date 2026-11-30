@@ -153,7 +153,7 @@
     "message": "Esportazione salvata"
   },
   "extension_description": {
-    "message": "Esporta le conversazioni ChatGPT in JSON. Con l’acquisto di Plus puoi archiviare gli allegati generati e caricati."
+    "message": "Esporta le chat di ChatGPT in JSON. Con Plus, archivia anche i file generati e caricati."
   },
   "generated_benefit": {
     "message": "Immagini, grafici e file generati"
@@ -283,6 +283,9 @@
   },
   "reset_done": {
     "message": "Impostazioni predefinite ripristinate"
+  },
+  "partial_archive_summary": {
+    "message": "Archivio preparato. File inclusi: {1}. Non disponibili: {2}. Consulta il manifesto dell’archivio per i dettagli."
   },
   "result_summary": {
     "message": "Raccolti: {1}. Non disponibili: {2}."

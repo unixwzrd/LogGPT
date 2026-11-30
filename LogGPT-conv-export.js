@@ -1342,10 +1342,25 @@
             usedNames.add(`${result.origin}/${savedFilename}`);
             const category = ["generated", "uploaded"].includes(result.origin) ? result.origin : "derived";
             const relativePath = `${stem}/artifacts/${category}/${savedFilename}`;
+            let { downloadStatus, failureReason } = result;
             let bytes = null;
             let hash = null;
-            if (result.downloadStatus === "downloaded" && result.blob) {
-                bytes = new Uint8Array(await result.blob.arrayBuffer());
+            if (downloadStatus === "downloaded" && result.blob) {
+                // A Blob can survive MIME sniffing but fail when its full data is read for the ZIP.
+                try {
+                    const data = await waitForExportTask(() => result.blob.arrayBuffer(), signal,
+                        DESKTOP_DOWNLOAD_IDLE_TIMEOUT, "Reading artifact data timed out.");
+                    bytes = new Uint8Array(data);
+                } catch (error) {
+                    throwIfAborted(signal);
+                    if (isAbortError(error)) throw error;
+                    downloadStatus = "failed";
+                    failureReason = error?.name === "TimeoutError" ? "Reading artifact data timed out."
+                        : error?.name === "NotReadableError" ? "Could not read artifact data (NotReadableError)."
+                        : "Could not read artifact data.";
+                }
+            }
+            if (bytes) {
                 throwIfAborted(signal);
                 hash = await sha256Hex(bytes);
                 throwIfAborted(signal);
@@ -1356,7 +1371,7 @@
                 source_url: sanitizedSourceUrl(result.sourceUrl),
                 original_filename: result.originalFilename,
                 saved_filename: savedFilename,
-                relative_path: relativePath,
+                relative_path: downloadStatus === "downloaded" ? relativePath : null,
                 origin: category,
                 declared_mime_type: result.declaredMimeType || null,
                 detected_mime_type: result.detectedMimeType || result.mimeType || null,
@@ -1364,13 +1379,13 @@
                 width: result.width,
                 height: result.height,
                 duration: result.duration,
-                size: result.size,
+                size: downloadStatus === "downloaded" ? result.size : null,
                 turn_id: result.turnId,
                 message_id: result.messageId,
                 role: result.role,
                 content_type: result.contentType,
-                download_status: result.downloadStatus,
-                failure_reason: result.failureReason || null,
+                download_status: downloadStatus,
+                failure_reason: failureReason || null,
                 sha256: hash,
             });
             if (bytes) {
@@ -1381,7 +1396,7 @@
                 });
             }
             completed += 1;
-            if (result.downloadStatus === "downloaded") successful += 1;
+            if (downloadStatus === "downloaded") successful += 1;
             else failed += 1;
             onProgress?.({
                 phase: "artifacts",
@@ -2047,6 +2062,7 @@
                 return;
             }
 
+            let artifactProgress;
             const zipBlob = await buildArchiveZipBlob(
                 stem,
                 conversation,
@@ -2055,7 +2071,10 @@
                 decision,
                 {
                     signal: controller.signal,
-                    onProgress: status => progressDialog?.update(status),
+                    onProgress: status => {
+                        if (status.phase === "artifacts") artifactProgress = status;
+                        progressDialog?.update(status);
+                    },
                     thumbnails,
                 }
             );
@@ -2063,6 +2082,13 @@
             progressDialog.setCancelable(false);
             triggerDownload(zipBlob, `${stem}.lgpt`);
             clog("Downloaded conversation archive", stem, { mediaEntries: mediaEntries.length });
+            if (artifactProgress?.failed) {
+                progressDialog.close();
+                progressDialog = null;
+                window.alert(t("partial_archive_summary",
+                    "Archive prepared. Artifacts included: {1}. Unavailable: {2}. See the artifact manifest for details.",
+                    artifactProgress.successful, artifactProgress.failed));
+            }
         } catch (error) {
             if (isAbortError(error) || controller.signal.aborted) {
                 clog("Export cancelled");

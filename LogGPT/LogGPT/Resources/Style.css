@@ -120,3 +120,16 @@ button:disabled {
     font-size: 0.8em;
     opacity: 0.8;
 }
+
+.help-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+    font-size: 0.85em;
+}
+
+.help-links a {
+    color: #e0efff;
+    cursor: pointer;
+}

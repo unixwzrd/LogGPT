@@ -153,7 +153,7 @@
     "message": "Export enregistré"
   },
   "extension_description": {
-    "message": "Exportez les conversations ChatGPT en JSON. L’achat de Plus permet d’archiver les pièces jointes générées et ajoutées."
+    "message": "Exportez les conversations ChatGPT en JSON. Avec Plus, archivez les fichiers générés et importés."
   },
   "generated_benefit": {
     "message": "Images, graphiques et fichiers générés"
@@ -283,6 +283,9 @@
   },
   "reset_done": {
     "message": "Valeurs par défaut rétablies"
+  },
+  "partial_archive_summary": {
+    "message": "Archive prête. Éléments inclus : {1}. Indisponibles : {2}. Consultez le manifeste pour en savoir plus."
   },
   "result_summary": {
     "message": "Collectés : {1}. Indisponibles : {2}."

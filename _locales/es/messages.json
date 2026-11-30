@@ -284,6 +284,9 @@
   "reset_done": {
     "message": "Valores predeterminados restablecidos"
   },
+  "partial_archive_summary": {
+    "message": "Archivo preparado. Elementos incluidos: {1}. No disponibles: {2}. Consulta el manifiesto para ver los detalles."
+  },
   "result_summary": {
     "message": "Recopilados: {1}. No disponibles: {2}."
   },

@@ -11,6 +11,9 @@ for (const element of document.querySelectorAll("[data-message]")) {
 for (const element of document.querySelectorAll("[data-alt-message]")) {
     element.setAttribute("alt", text(element.dataset.altMessage));
 }
+for (const element of document.querySelectorAll("[data-label-message]")) {
+    element.setAttribute("aria-label", text(element.dataset.labelMessage));
+}
 
 function show(enabled, useSettingsInsteadOfPreferences) {
     if (useSettingsInsteadOfPreferences) {

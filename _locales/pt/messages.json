@@ -284,6 +284,9 @@
   "reset_done": {
     "message": "Padrões restaurados"
   },
+  "partial_archive_summary": {
+    "message": "Arquivo preparado. Itens incluídos: {1}. Indisponíveis: {2}. Consulte o manifesto para ver os detalhes."
+  },
   "result_summary": {
     "message": "Coletados: {1}. Indisponíveis: {2}."
   },

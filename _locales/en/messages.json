@@ -284,6 +284,9 @@
   "reset_done": {
     "message": "Defaults restored"
   },
+  "partial_archive_summary": {
+    "message": "Archive prepared. Artifacts included: {1}. Unavailable: {2}. See the artifact manifest for details."
+  },
   "result_summary": {
     "message": "{1} collected, {2} unavailable"
   },

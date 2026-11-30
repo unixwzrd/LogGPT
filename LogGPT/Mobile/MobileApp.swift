@@ -198,6 +198,15 @@ private struct MobileAppView: View {
                     }
                 }
 
+                Section(String(localized: "Help & Privacy")) {
+                    Link(destination: URL(string: "https://unixwzrd.ai/projects/LogGPT/ios-guide/")!) {
+                        Label(String(localized: "iPhone and iPad User Guide"), systemImage: "book")
+                    }
+                    Link(destination: URL(string: "https://unixwzrd.ai/Policies/Privacy_LogGPT_for_Safari/")!) {
+                        Label(String(localized: "Privacy Policy"), systemImage: "hand.raised")
+                    }
+                }
+
                 if let error = model.errorMessage {
                     Section {
                         Text(error).foregroundStyle(.red)

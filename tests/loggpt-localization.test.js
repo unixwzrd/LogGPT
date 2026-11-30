@@ -11,9 +11,9 @@ const placeholders = message => (message.match(/\{\d+\}|\$\d+|%@/g) || []).sort(
 const catalog = locale => readJSON(`_locales/${locale}/messages.json`);
 
 test("all translated extension catalogs cover the English messages and their substitutions", () => {
-  const english = catalog("en");
-  for (const locale of locales) {
-    const messages = catalog(locale);
+  const catalogs = Object.fromEntries(locales.map(locale => [locale, catalog(locale)]));
+  const english = catalogs.en;
+  for (const [locale, messages] of Object.entries(catalogs)) {
     assert.deepEqual(Object.keys(messages).sort(), Object.keys(english).sort(), locale);
     assert.equal(messages.locale_identifier.message, locale);
     for (const [key, { message }] of Object.entries(messages)) {
@@ -31,7 +31,14 @@ test("all translated extension catalogs cover the English messages and their sub
     assert.equal(manifest.default_locale, "en", path);
     const scripts = manifest.content_scripts[0].js;
     assert.equal(scripts[0], "localization.js", path);
-    assert(english[manifest.description.slice(6, -2)], path);
+    const descriptionKey = manifest.description.match(/^__MSG_(\w+)__$/)?.[1];
+    assert(descriptionKey, `${path}: expected a localized description`);
+    for (const [locale, messages] of Object.entries(catalogs)) {
+      const description = messages[descriptionKey]?.message;
+      assert.equal(typeof description, "string", `${path}: ${locale} description`);
+      assert(description.trim(), `${path}: ${locale} description is empty`);
+      assert(description.length <= 112, `${path}: ${locale} description is ${description.length} characters (maximum 112)`);
+    }
   }
 });
 
@@ -43,7 +50,9 @@ test("native app, Mac window, and Files action catalogs include all supported la
   ]) {
     const { strings, sourceLanguage } = readJSON(path);
     assert.equal(sourceLanguage, "en");
-    for (const [key, { localizations }] of Object.entries(strings)) {
+    for (const [key, { extractionState, localizations }] of Object.entries(strings)) {
+      // Xcode can add the internal bundle name when archiving the Files action.
+      if (key === "CFBundleName" && extractionState === "extracted_with_value") continue;
       const english = localizations.en?.stringUnit?.value ?? key;
       for (const language of locales.filter(locale => locale !== "en")) {
         const translation = localizations[language]?.stringUnit?.value;

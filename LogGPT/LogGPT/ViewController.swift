@@ -62,6 +62,9 @@ class ViewController: NSViewController, WKNavigationDelegate, WKScriptMessageHan
             "debug_button",
             "debug_help",
             "privacy",
+            "help_privacy",
+            "mobile_guide",
+            "privacy_policy",
             "plus_active",
             "plus_unlocked",
             "entitlement_status"
@@ -85,6 +88,19 @@ class ViewController: NSViewController, WKNavigationDelegate, WKScriptMessageHan
     override func viewDidAppear() {
         super.viewDidAppear()
         view.window?.title = PlusEntitlement.cachedValue ? "LogGPT Plus" : "LogGPT"
+    }
+
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        guard navigationAction.navigationType == .linkActivated else {
+            decisionHandler(.allow)
+            return
+        }
+        decisionHandler(.cancel)
+        if let url = navigationAction.request.url,
+           url.scheme == "https", url.host == "unixwzrd.ai" {
+            NSWorkspace.shared.open(url)
+        }
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {

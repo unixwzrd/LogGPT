@@ -1,6 +1,6 @@
 # LogGPT Mobile Help and Publishing Notes
 
-Use the illustrated iPhone and iPad guide as the reference you can update as Safari and LogGPT change. Keep a short **Quick Start** in the mobile app so setup and recovery instructions are available offline. The [published guide](https://unixwzrd.ai/projects/LogGPT/ios-guide/) is the destination for future **User Guide** links in the app and Safari popup.
+Use the illustrated iPhone and iPad guide as the reference you can update as Safari and LogGPT change. The mobile app’s Safari section provides setup instructions offline. The app’s **Help & Privacy** links open the [published guide](https://unixwzrd.ai/projects/LogGPT/ios-guide/) and [Privacy Policy](https://unixwzrd.ai/Policies/Privacy_LogGPT_for_Safari/).
 
 ## Suggested offline Quick Start
 

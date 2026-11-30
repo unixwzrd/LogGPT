@@ -7,7 +7,10 @@ const vm = require("vm");
 // Validate every packaged variant, not just the manifest selected by the root symlink.
 const releaseVersion = fs.readFileSync("VERSION.mk", "utf8").match(/^VERSION\s*=\s*v([\d.]+)\s*$/m)?.[1];
 assert(releaseVersion, "VERSION.mk must declare the release version");
-for (const path of ["manifest-v2.json", "manifest-v2-plus.json", "manifest-v3.json", "manifest-v3-plus.json", "LogGPT/LogGPT Plus Extension/Resources/manifest.json"]) {
+for (const path of [
+    "manifest-v2.json", "manifest-v2-plus.json", "manifest-v3.json", "manifest-v3-plus.json",
+    "LogGPT/LogGPT Plus Extension/Resources/manifest.json", "LogGPT/Mobile/Resources/manifest.json",
+]) {
     const manifest = JSON.parse(fs.readFileSync(path, "utf8"));
     assert.equal(manifest.version, releaseVersion, `${path}: release version mismatch`);
     const scripts = manifest.content_scripts.flatMap(script => script.js || []);

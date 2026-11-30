@@ -153,7 +153,7 @@
     "message": "Export gespeichert"
   },
   "extension_description": {
-    "message": "ChatGPT-Unterhaltungen als JSON exportieren. Mit dem optionalen Plus-Kauf lassen sich generierte und hochgeladene Dateien archivieren."
+    "message": "ChatGPT-Chats als JSON exportieren. Mit Plus auch generierte und hochgeladene Dateien archivieren."
   },
   "generated_benefit": {
     "message": "Generierte Bilder, Diagramme und Dateien"
@@ -283,6 +283,9 @@
   },
   "reset_done": {
     "message": "Standardeinstellungen wiederhergestellt"
+  },
+  "partial_archive_summary": {
+    "message": "Archiv erstellt. Enthaltene Dateien: {1}. Nicht verfügbar: {2}. Details stehen im Archivmanifest."
   },
   "result_summary": {
     "message": "Gesammelt: {1}. Nicht verfügbar: {2}."

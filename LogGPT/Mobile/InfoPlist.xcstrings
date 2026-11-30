@@ -1,53 +1,65 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "CFBundleDisplayName": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save LogGPT to Files"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LogGPT in Dateien sichern"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guardar LogGPT en Archivos"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save LogGPT to Files"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enregistrer LogGPT dans Fichiers"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar LogGPT en Archivos"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "LogGPT in Dateien sichern"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer LogGPT dans Fichiers"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salva LogGPT in File"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva LogGPT in File"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "LogGPTをファイルに保存"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LogGPTをファイルに保存"
           }
         },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salvar LogGPT em Arquivos"
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar LogGPT em Arquivos"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Save LogGPT Export"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

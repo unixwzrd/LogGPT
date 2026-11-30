@@ -22,6 +22,7 @@ LogGPT is a Safari extension that saves ChatGPT conversations as JSON. The optio
     - [Localization](#localization)
   - [Support](#support)
   - [Changelog](#changelog)
+    - [2026-11-30 v1.4.0](#2026-11-30-v140)
     - [2026-11-18  v1.3.5](#2026-11-18--v135)
     - [2026-11-17  v1.3.4](#2026-11-17--v134)
     - [2026-11-16  v1.3.3](#2026-11-16--v133)
@@ -35,7 +36,7 @@ LogGPT is a Safari extension that saves ChatGPT conversations as JSON. The optio
   
 ## Project Update
 
-The [Mac App Store release](https://apps.apple.com/us/app/loggpt/id6743342693?mt=12) supports macOS 14 or later. The unreleased work in this repository also contains the iPhone and iPad app for iOS and iPadOS 16 or later. See the [release history](CHANGELOG.md) and the [iPhone and iPad user guide](docs/user-guide/LogGPT-User-Guide.md).
+LogGPT 1.4.0 (build 17) has been approved for macOS 14 or later. The same source release includes LogGPT for iPhone and iPad on iOS and iPadOS 16 or later. The mobile app is awaiting App Store approval as of November 30, 2026. [Mac App Store listing](https://apps.apple.com/us/app/loggpt/id6743342693?mt=12) · [Release history](CHANGELOG.md) · [iPhone and iPad user guide](docs/user-guide/LogGPT-User-Guide.md)
 
 **Recent UI Update:**
 
@@ -162,7 +163,14 @@ Visit [Distributed Thinking Systems LLC](https://unixwzrd.ai/) for information a
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the unreleased changes and full release history.
+See [CHANGELOG.md](CHANGELOG.md) for the full release history.
+
+### 2026-11-30 v1.4.0
+
+- Added the iPhone and iPad app with Safari exports, Files saving, and the optional LogGPT Plus upgrade. The mobile App Store submission is awaiting approval.
+- Localized Basic and Plus in English, French, Spanish, German, Italian, Japanese, and Portuguese across the native apps and Safari extension.
+- Added offline web thumbnails to Plus archives and improved cancellation and recovery when an artifact is unavailable.
+- Added Help & Privacy links in the app, an illustrated mobile guide, and GitHub issue forms for feedback and support.
 
 ### 2026-11-18  v1.3.5
 

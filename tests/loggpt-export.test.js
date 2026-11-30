@@ -593,6 +593,61 @@ api.buildArchiveZipBlob(
     assert.deepEqual(stalledManifest.artifacts.map(item => item.download_status), ["failed", "failed", "downloaded"]);
     assert(headerSignal.aborted, "A header timeout must abort the underlying fetch");
     assert(streamCancelled, "A body timeout must cancel the underlying reader");
+
+    class UnreadableArtifact extends Blob {
+      async arrayBuffer() {
+        throw new DOMException("The I/O read operation failed.", "NotReadableError");
+      }
+    }
+
+    let onStalledArtifactRead;
+    class StalledArtifact extends Blob {
+      arrayBuffer() {
+        onStalledArtifactRead?.();
+        return new Promise(() => {});
+      }
+    }
+
+    context.fetch = async url => {
+      const ArtifactBlob = url.endsWith("id=unreadable") ? UnreadableArtifact : StalledArtifact;
+      if (url.endsWith("id=available")) return new Response("%PDF-1.7\nfixture");
+      // The header slice can be read, but reading the entire artifact for the ZIP fails.
+      return {
+        ok: true,
+        headers: new Headers({ "content-type": "application/pdf" }),
+        blob: async () => new ArtifactBlob(["%PDF-1.7\nfixture"], { type: "application/pdf" }),
+      };
+    };
+    const readFailureEntries = ["unreadable", "stalled-read", "available"].map(id => ({
+      canonicalId: id,
+      sourceUrl: `https://chatgpt.com/backend-api/estuary/content?id=${id}`,
+      originalFilename: `${id}.pdf`,
+      origin: "generated",
+    }));
+    const readProgress = [];
+    const partialArchive = await api.buildArchiveZipBlob("partial", conversation, readFailureEntries, "token",
+      { includeGenerated: true, includeUploaded: false }, { onProgress: event => readProgress.push(event) });
+    const partialFiles = storedZipEntries(Buffer.from(await partialArchive.arrayBuffer()));
+    const partialManifest = JSON.parse(partialFiles.get("partial/artifact-manifest.json").toString("utf8"));
+    assert.deepEqual(partialManifest.artifacts.map(item => item.download_status), ["failed", "failed", "downloaded"]);
+    assert.match(partialManifest.artifacts[0].failure_reason, /NotReadableError/);
+    assert.match(partialManifest.artifacts[1].failure_reason, /timed out/i);
+    for (const artifact of partialManifest.artifacts.slice(0, 2)) {
+      assert.equal(artifact.relative_path, null);
+      assert.equal(artifact.sha256, null);
+    }
+    assert.deepEqual([...partialFiles.keys()], [
+      "partial.json", "partial/artifact-manifest.json", "partial/artifacts/generated/available.pdf",
+    ]);
+    assert(readProgress.some(event => event.phase === "artifacts"
+      && event.completed === 3 && event.successful === 1 && event.failed === 2));
+    const abortRead = new AbortController();
+    onStalledArtifactRead = () => abortRead.abort();
+    await assert.rejects(
+      api.buildArchiveZipBlob("aborted-read", conversation, readFailureEntries.slice(1), "token",
+        { includeGenerated: true }, { signal: abortRead.signal }),
+      { name: "AbortError" }
+    );
     console.log("LogGPT exporter tests passed");
   })
   .catch(error => { console.error(error); process.exitCode = 1; });
