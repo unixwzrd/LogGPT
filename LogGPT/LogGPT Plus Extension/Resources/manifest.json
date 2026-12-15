@@ -17,10 +17,10 @@
     "matches": ["<all_urls>"]
   }],
   "content_scripts": [{
-    "matches": ["*://chatgpt.com/*"],
+    "matches": ["*://chatgpt.com/*", "https://claude.ai/*"],
     "js": ["localization.js","icon.js", "conversation-sources.js", "LogGPT-conv-export.js"]
   }],
-  "host_permissions": ["*://chatgpt.com/*"],
+  "host_permissions": ["*://chatgpt.com/*", "https://claude.ai/*"],
   "permissions": ["downloads", "nativeMessaging", "storage"],
   "background": {
     "scripts": ["background.js"]

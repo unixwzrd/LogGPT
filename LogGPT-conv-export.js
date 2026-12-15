@@ -99,16 +99,12 @@
         return Promise.resolve();
     }
 
-    function isOnChatGPT() {
-        return location.hostname === "chatgpt.com" || location.hostname.endsWith(".chatgpt.com");
-    }
-
     function getThreadId() {
         return globalThis.LogGPTSources.resolve(location)?.id || null;
     }
 
     function isConversationPage() {
-        return isOnChatGPT() && Boolean(getThreadId());
+        return Boolean(getThreadId());
     }
 
     function getManifest() {
@@ -1984,6 +1980,14 @@
         try {
             progressDialog = createExportProgressDialog(controller);
             setButtonBusy(button, true);
+            if (source.kind === "claude") {
+                progressDialog.update({ phase: "collecting", detail: t("collecting_chat", "Collecting chat history information…") });
+                const conversation = await globalThis.LogGPTSources.load(source, { document, signal: controller.signal });
+                throwIfAborted(controller.signal);
+                // The Mac proof saves rendered conversation JSON; file references aren't file bytes.
+                downloadJSON(buildExportStem(threadId, conversation), conversation);
+                return;
+            }
             if (mobile) {
                 progressDialog.update({ phase: "collecting", detail: t("checking_pending", "Checking for a pending export…") });
                 const staged = await mobile.request(getRuntime(), "status", undefined, controller.signal);
@@ -2151,7 +2155,7 @@
     function updateDownloadButtonState(button, hasPlus) {
         if (!button) return;
         const config = getProductConfig();
-        button.title = hasPlus
+        button.title = hasPlus && globalThis.LogGPTSources.resolve(location)?.kind !== "claude"
             ? t("download_json_or_artifacts", "Download conversation JSON or JSON + artifacts")
             : t("download_as_json", "Download conversation as JSON");
         const img = button.querySelector("img");
@@ -2235,7 +2239,9 @@
     }
 
     function findDownloadButtonHost(root = document) {
-        const isDot = globalThis.LogGPTSources.resolve(location)?.kind === "dots";
+        const kind = globalThis.LogGPTSources.resolve(location)?.kind;
+        if (kind === "claude") return globalThis.LogGPTSources.findClaudeButtonHost(root);
+        const isDot = kind === "dots";
         const selector = "[data-testid='app-shell-header-context-menu-surface']";
         const surfaces = root.querySelectorAll
             ? Array.from(root.querySelectorAll(selector))

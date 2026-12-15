@@ -4,6 +4,8 @@
 
     const DOT_FORMAT = "loggpt.dots";
     const DOT_ID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:~[a-f0-9]{32})?$/i;
+    const CLAUDE_FORMAT = "loggpt.claude-visible";
+    const CLAUDE_TURN = '[data-testid="user-message"], [data-testid="assistant-message"]';
 
     function checkAbort(signal) {
         if (signal?.aborted) {
@@ -137,6 +139,68 @@
         };
     }
 
+    function rendered(element) {
+        return !element.closest('[hidden], [aria-hidden="true"], [inert]') && element.getClientRects().length > 0;
+    }
+
+    function loadVisibleClaude(source, { document, signal }) {
+        checkAbort(signal);
+        const column = document?.querySelector('main[data-testid="chat-column"]');
+        if (!column) throw new Error("The Claude conversation isn't visible yet.");
+
+        const messages = [];
+        const counts = { generated_references: 0, uploaded_references: 0, files_saved: 0 };
+        for (const turn of column.querySelectorAll(CLAUDE_TURN)) {
+            checkAbort(signal);
+            if (!rendered(turn) || turn.parentElement?.closest(CLAUDE_TURN)) continue;
+            const role = turn.getAttribute("data-testid") === "user-message" ? "user" : "assistant";
+            // The assistant container also includes UI labels and tool controls.
+            const blocks = role === "user" ? [turn] : Array.from(turn.querySelectorAll(".standard-markdown"))
+                .filter(block => rendered(block) && !block.parentElement?.closest(".standard-markdown"));
+            const text = blocks.map(block => block.innerText.trim()).filter(Boolean).join("\n\n");
+            const code_blocks = blocks.flatMap(block => Array.from(block.querySelectorAll("pre")))
+                .filter(rendered)
+                .map(pre => ({ text: (pre.querySelector("code") || pre).textContent }));
+            const kind = role === "user" ? "uploaded" : "generated";
+            const labels = kind === "uploaded"
+                // Claude puts input attachment cards before the user message body.
+                ? Array.from(turn.closest("article")?.querySelectorAll(
+                    '[data-cds-card-body] [data-cds="CardLink"][role="button"], ' +
+                    '[data-cds-tile-content] [data-cds="CardLink"][role="button"]'
+                ) || []).filter(card => rendered(card) && (card.compareDocumentPosition(turn) & 4))
+                    .map(card => card.innerText.trim() || card.querySelector("img[alt]")?.alt.trim())
+                : Array.from(turn.querySelectorAll('[data-testid="file-card-block"]')).filter(rendered)
+                    .map(card => card.querySelector('[data-testid="file-card-open"]')?.innerText.trim());
+            const files = labels.filter(Boolean).map(visible_label => ({ visible_label, kind, status: "reference-only" }));
+            if (!text && !files.length) continue;
+            counts[`${kind}_references`] += files.length;
+            messages.push({ role, text, ...(code_blocks.length ? { code_blocks } : {}), ...(files.length ? { files } : {}) });
+        }
+        if (!messages.length) throw new Error("No visible Claude messages were found.");
+        return {
+            format: CLAUDE_FORMAT,
+            format_version: 1,
+            conversation_id: source.id,
+            title: column.querySelector('header[data-testid="chat-header"] h2')?.innerText.trim() || "Claude conversation",
+            source: { provider: "claude", capture: "rendered-page", history_complete: null },
+            artifact_counts: counts,
+            messages,
+        };
+    }
+
+    function findClaudeButtonHost(root) {
+        const column = root.querySelector?.('main[data-testid="chat-column"]');
+        const header = column?.querySelector('header[data-testid="chat-header"]');
+        if (!header || !rendered(header)) return null;
+        // Match the first visible right-side action, not a label or a fixed position.
+        const firstAction = Array.from(header.querySelectorAll(
+            ':scope > button[data-testid="wiggle-controls-actions-toggle"], ' +
+            ':scope > button[data-testid="wiggle-controls-actions-share"], ' +
+            ':scope > button[data-testid="side-panel-toggle"]'
+        )).find(rendered);
+        return firstAction ? { container: header, before: firstAction } : null;
+    }
+
     const adapters = [
         {
             kind: "dots",
@@ -155,6 +219,7 @@
 
     globalThis.LogGPTSources = Object.freeze({
         origin(conversation) {
+            if (conversation?.format === CLAUDE_FORMAT) return "claude";
             if (conversation?.format === DOT_FORMAT) return "dot";
             if (!conversation?.mapping || typeof conversation.mapping !== "object" || conversation.format) return null;
             // Native markers observed in the paired ChatGPT/Work exports. Do not
@@ -164,6 +229,10 @@
             return null;
         },
         resolve(location) {
+            if (location.hostname === "claude.ai") {
+                const id = location.pathname.match(/^\/chat\/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})\/?$/i)?.[1];
+                return id ? { kind: "claude", id } : null;
+            }
             if (location.hostname !== "chatgpt.com" && !location.hostname.endsWith(".chatgpt.com")) return null;
             for (const adapter of adapters) {
                 const id = adapter.match(location.pathname);
@@ -172,10 +241,12 @@
             return null;
         },
         async load(source, options) {
+            if (source.kind === "claude") return loadVisibleClaude(source, options);
             const adapter = adapters.find(item => item.kind === source.kind);
             if (!adapter) throw new Error("Unsupported conversation source.");
             return adapter.load(source, options);
         },
+        findClaudeButtonHost,
         mediaConversation: conversation => conversation.format === DOT_FORMAT ? dotMediaConversation(conversation) : conversation,
     });
 })();

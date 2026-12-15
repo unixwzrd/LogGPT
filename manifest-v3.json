@@ -27,7 +27,8 @@
   "content_scripts": [
     {
       "matches": [
-        "*://chatgpt.com/*"
+        "*://chatgpt.com/*",
+        "https://claude.ai/*"
       ],
       "js": [
         "localization.js",
@@ -38,7 +39,8 @@
     }
   ],
   "host_permissions": [
-    "*://chatgpt.com/*"
+    "*://chatgpt.com/*",
+    "https://claude.ai/*"
   ],
   "permissions": [
     "downloads",
