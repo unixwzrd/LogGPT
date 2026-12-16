@@ -59,6 +59,7 @@ test("Claude preserves ordered rendered turns and code without making network re
     const data = JSON.parse(JSON.stringify(result));
     assert.equal(data.format, "loggpt.claude-visible");
     assert.equal(data.source.history_complete, null);
+    assert.equal(data.source.rendered_history_complete, null);
     assert.equal(data.title, "Fixture chat");
     assert.equal(sources.origin(result), "claude");
     assert.deepEqual(data.messages.map(({ role, text }) => [role, text]), [
@@ -72,6 +73,55 @@ test("Claude preserves ordered rendered turns and code without making network re
     const controller = new AbortController();
     controller.abort();
     await assert.rejects(sources.load(source, { document, signal: controller.signal }), { name: "AbortError" });
+});
+
+test("Claude joins overlapping virtualized windows without pretending missing turns were captured", async () => {
+    const turns = '[data-testid="user-message"], [data-testid="assistant-message"]';
+    const documentFor = (first, last, { branchAt, total = 12 } = {}) => {
+        const entries = [];
+        for (let position = first; position <= last; position++) {
+            const id = position % 2 ? "user-message" : "assistant-message";
+            const answer = node({ text: `Fixture message ${position}` });
+            const turn = node({ id, text: answer.innerText, groups: { ".standard-markdown": [answer] } });
+            const metadata = {
+                "data-message-position": String(position), "data-message-count": String(total),
+                "data-of": position === branchAt ? "different-branch" : `fixture-${position}`,
+            };
+            turn.closest = selector => selector === "article[data-transcript-row]"
+                ? { getAttribute: name => metadata[name] || null } : null;
+            entries.push(turn);
+        }
+        return node({ selects: { 'main[data-testid="chat-column"]': node({ groups: { [turns]: entries } }) } });
+    };
+    const snapshot = (first, last, options) => sources.load(source, { document: documentFor(first, last, options) });
+    const lower = await snapshot(6, 12);
+    assert.equal(lower.source.reported_message_count, 12);
+    assert.equal(lower.source.captured_message_count, 7);
+    assert.equal(lower.source.rendered_history_complete, false);
+    const disjoint = await snapshot(1, 5);
+    assert.strictEqual(sources.mergeClaudeSnapshots(lower, disjoint), lower);
+
+    const partial = sources.mergeClaudeSnapshots(lower, await snapshot(3, 9));
+    assert.equal(partial.source.rendered_history_complete, false);
+    assert.equal(partial.source.captured_message_count, 10);
+    const full = sources.mergeClaudeSnapshots(partial, await snapshot(1, 7));
+    assert.equal(full.source.rendered_history_complete, true);
+    assert.equal(full.source.history_complete, null, "A full rendered branch isn't the native server history");
+    assert.equal(full.artifact_counts.files_saved, 0);
+    assert.deepEqual(Array.from(full.messages, message => message.position), Array.from({ length: 12 }, (_, i) => i + 1));
+
+    const fileRef = { visible_label: "same-name.pdf", kind: "generated", status: "reference-only" };
+    const overlappingFiles = await snapshot(3, 9);
+    overlappingFiles.messages.find(message => message.position === 6).files = [fileRef, fileRef];
+    const withFiles = sources.mergeClaudeSnapshots(lower, overlappingFiles);
+    const repeatedView = sources.mergeClaudeSnapshots(withFiles, overlappingFiles);
+    assert.equal(repeatedView.artifact_counts.generated_references, 2, "Keep same-name cards without double-counting overlapping observations");
+
+    const changedBranch = await snapshot(3, 9, { branchAt: 7 });
+    assert.throws(() => sources.mergeClaudeSnapshots(lower, changedBranch), /branch changed/);
+    const changedCount = await snapshot(3, 9, { total: 13 });
+    assert.throws(() => sources.mergeClaudeSnapshots(lower, changedCount), /conversation changed/);
+    assert.equal(await sources.load(source, { document: node(), allowPending: true }), null);
 });
 
 test("Claude inserts before the first visible right-side action, or leaves it to the toolbar", () => {

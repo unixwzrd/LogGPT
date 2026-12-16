@@ -1623,14 +1623,14 @@
         }
     }
 
-    function createExportProgressDialog(controller) {
+    function createExportProgressDialog(controller, { allowPageScroll = false } = {}) {
         removeExistingDialog();
         const backdrop = document.createElement("div");
         backdrop.id = "loggpt-export-dialog-backdrop";
         backdrop.style.cssText = [
             "position:fixed",
-            "inset:0",
-            "background:rgba(0,0,0,0.45)",
+            allowPageScroll ? "inset:auto 12px 12px auto" : "inset:0",
+            allowPageScroll ? "background:transparent" : "background:rgba(0,0,0,0.45)",
             "display:flex",
             "align-items:center",
             "justify-content:center",
@@ -1641,7 +1641,7 @@
 
         panel.lang = language();
         panel.setAttribute("role", "dialog");
-        panel.setAttribute("aria-modal", "true");
+        if (!allowPageScroll) panel.setAttribute("aria-modal", "true");
         panel.style.cssText = [
             "width:min(440px,calc(100vw - 32px))",
             "background:#fff",
@@ -1684,6 +1684,13 @@
                 cancel.style.opacity = cancelable ? "1" : "0.6";
             },
             update(status) {
+                if (status.phase === "claude-history") {
+                    title.textContent = t("collecting_chat", "Collecting chat history information…");
+                    detail.textContent = t("claude_scroll_history", "Scroll slowly toward the top of the Claude chat. LogGPT will save the JSON when it has all the rendered turns.");
+                    summary.textContent = t("claude_history_count", "{1} of {2} turns captured.", status.completed, status.total);
+                    bar.style.width = `${Math.round(100 * status.completed / status.total)}%`;
+                    return;
+                }
                 if (status.phase === "collecting") {
                     title.textContent = t("collecting_chat", "Collecting chat history information…");
                     detail.textContent = status.messageCount === undefined
@@ -1958,6 +1965,57 @@
         });
     }
 
+    async function collectClaudeVisibleHistory(source, signal, progressDialog) {
+        const sources = globalThis.LogGPTSources;
+        let conversation = await sources.load(source, { document, signal });
+        if (conversation.source.rendered_history_complete === true) return conversation;
+        const total = conversation.source.reported_message_count;
+        if (total === null) {
+            return window.confirm(t("claude_unknown_history", "LogGPT cannot check the total number of turns on this page. Save only the turns Claude has rendered?"))
+                ? conversation : null;
+        }
+        const update = () => progressDialog.update({
+            phase: "claude-history", completed: conversation.messages.length, total,
+        });
+        update();
+        return new Promise((resolve, reject) => {
+            let reading = false;
+            let timer;
+            function finish(error, result) {
+                clearInterval(timer);
+                signal.removeEventListener("abort", stop);
+                if (error) reject(error);
+                else resolve(result);
+            }
+            function stop() {
+                try { throwIfAborted(signal); } catch (error) { finish(error); }
+            }
+            timer = setInterval(async () => {
+                if (reading) return;
+                reading = true;
+                try {
+                    if (sources.resolve(location)?.id !== source.id) {
+                        throw new Error("The Claude conversation changed during capture. Start the export again.");
+                    }
+                    // The user scrolls. LogGPT only reads what Claude has already rendered.
+                    const next = await sources.load(source, { document, signal, allowPending: true });
+                    throwIfAborted(signal);
+                    if (!next) return;
+                    const previousCount = conversation.messages.length;
+                    conversation = sources.mergeClaudeSnapshots(conversation, next);
+                    if (conversation.messages.length !== previousCount) update();
+                    if (conversation.source.rendered_history_complete) finish(null, conversation);
+                } catch (error) {
+                    finish(error);
+                } finally {
+                    reading = false;
+                }
+            }, 250);
+            signal.addEventListener("abort", stop, { once: true });
+            if (signal.aborted) stop();
+        });
+    }
+
     async function handleDownloadClick(event, retryWithOptions = false) {
         const button = event.currentTarget;
         const mobile = globalThis.LogGPTMobileExport;
@@ -1978,12 +2036,13 @@
         let progressDialog;
         let retry = false;
         try {
-            progressDialog = createExportProgressDialog(controller);
+            progressDialog = createExportProgressDialog(controller, { allowPageScroll: source.kind === "claude" });
             setButtonBusy(button, true);
             if (source.kind === "claude") {
                 progressDialog.update({ phase: "collecting", detail: t("collecting_chat", "Collecting chat history information…") });
-                const conversation = await globalThis.LogGPTSources.load(source, { document, signal: controller.signal });
+                const conversation = await collectClaudeVisibleHistory(source, controller.signal, progressDialog);
                 throwIfAborted(controller.signal);
+                if (!conversation) return;
                 // The Mac proof saves rendered conversation JSON; file references aren't file bytes.
                 downloadJSON(buildExportStem(threadId, conversation), conversation);
                 return;
@@ -2107,6 +2166,9 @@
                 } else {
                     window.alert(error.message);
                 }
+            } else if (source.kind === "claude") {
+                progressDialog?.close();
+                window.alert(error.message);
             } else if (mobile) {
                 progressDialog?.close();
                 window.alert(error?.name === "TimeoutError" ? error.message

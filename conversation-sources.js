@@ -143,16 +143,49 @@
         return !element.closest('[hidden], [aria-hidden="true"], [inert]') && element.getClientRects().length > 0;
     }
 
-    function loadVisibleClaude(source, { document, signal }) {
+    function positiveInteger(text) {
+        if (!/^[1-9][0-9]*$/.test(text ?? "")) return null;
+        const value = Number(text);
+        return Number.isSafeInteger(value) ? value : null;
+    }
+
+    function summarizeClaude(conversation, messages, reportedCount) {
+        const counts = { generated_references: 0, uploaded_references: 0, files_saved: 0 };
+        for (const message of messages) {
+            for (const file of message.files ?? []) counts[`${file.kind}_references`] += 1;
+        }
+        return {
+            ...conversation,
+            source: {
+                provider: "claude", capture: "rendered-page", history_complete: null,
+                reported_message_count: reportedCount,
+                captured_message_count: messages.length,
+                rendered_history_complete: reportedCount === null ? null
+                    : messages.length === reportedCount && messages.every((message, index) => message.position === index + 1),
+            },
+            artifact_counts: counts,
+            messages,
+        };
+    }
+
+    function loadVisibleClaude(source, { document, signal, allowPending = false }) {
         checkAbort(signal);
         const column = document?.querySelector('main[data-testid="chat-column"]');
-        if (!column) throw new Error("The Claude conversation isn't visible yet.");
+        if (!column) {
+            if (allowPending) return null;
+            throw new Error("The Claude conversation isn't visible yet.");
+        }
 
         const messages = [];
-        const counts = { generated_references: 0, uploaded_references: 0, files_saved: 0 };
+        const positions = new Set();
+        const reportedCounts = new Set();
         for (const turn of column.querySelectorAll(CLAUDE_TURN)) {
             checkAbort(signal);
             if (!rendered(turn) || turn.parentElement?.closest(CLAUDE_TURN)) continue;
+            const row = turn.closest("article[data-transcript-row]");
+            if (row?.getAttribute("data-perf-row-streaming") === "true") {
+                throw new Error("Claude is still responding. Try again after the response finishes.");
+            }
             const role = turn.getAttribute("data-testid") === "user-message" ? "user" : "assistant";
             // The assistant container also includes UI labels and tool controls.
             const blocks = role === "user" ? [turn] : Array.from(turn.querySelectorAll(".standard-markdown"))
@@ -173,19 +206,70 @@
                     .map(card => card.querySelector('[data-testid="file-card-open"]')?.innerText.trim());
             const files = labels.filter(Boolean).map(visible_label => ({ visible_label, kind, status: "reference-only" }));
             if (!text && !files.length) continue;
-            counts[`${kind}_references`] += files.length;
-            messages.push({ role, text, ...(code_blocks.length ? { code_blocks } : {}), ...(files.length ? { files } : {}) });
+            const position = positiveInteger(row?.getAttribute("data-message-position"));
+            const count = positiveInteger(row?.getAttribute("data-message-count"));
+            const id = row?.getAttribute("data-of");
+            if (position && count && position <= count && id) {
+                positions.add(position);
+                reportedCounts.add(count);
+            }
+            messages.push({
+                role, text, ...(position && id ? { position, id } : {}),
+                ...(code_blocks.length ? { code_blocks } : {}), ...(files.length ? { files } : {}),
+            });
         }
-        if (!messages.length) throw new Error("No visible Claude messages were found.");
-        return {
+        if (!messages.length) {
+            if (allowPending) return null;
+            throw new Error("No visible Claude messages were found.");
+        }
+        const reportedCount = positions.size === messages.length && reportedCounts.size === 1 ? [...reportedCounts][0] : null;
+        if (reportedCount !== null) messages.sort((a, b) => a.position - b.position);
+        return summarizeClaude({
             format: CLAUDE_FORMAT,
             format_version: 1,
             conversation_id: source.id,
             title: column.querySelector('header[data-testid="chat-header"] h2')?.innerText.trim() || "Claude conversation",
-            source: { provider: "claude", capture: "rendered-page", history_complete: null },
-            artifact_counts: counts,
-            messages,
-        };
+        }, messages, reportedCount);
+    }
+
+    function mergeClaudeSnapshots(previous, current) {
+        const total = previous.source.reported_message_count;
+        if (current.conversation_id !== previous.conversation_id ||
+            (current.source.reported_message_count !== null && total !== current.source.reported_message_count)) {
+            throw new Error("The Claude conversation changed during capture. Start the export again.");
+        }
+        if (total === null || current.source.reported_message_count === null) return previous;
+        const messages = new Map(previous.messages.map(message => [message.position, message]));
+        const overlap = current.messages.filter(message => messages.has(message.position));
+        if (!overlap.length) return previous;
+        for (const message of current.messages) {
+            const old = messages.get(message.position);
+            if (old && (old.id !== message.id || old.role !== message.role)) {
+                throw new Error("The Claude conversation branch changed during capture. Start the export again.");
+            }
+            if (!old) {
+                messages.set(message.position, message);
+                continue;
+            }
+            // A folded prompt can expose less text and fewer cards than an earlier view.
+            const files = [...(old.files || [])];
+            const key = file => JSON.stringify([file.kind, file.visible_label]);
+            const unmatched = new Map();
+            for (const file of files) unmatched.set(key(file), (unmatched.get(key(file)) || 0) + 1);
+            for (const file of message.files || []) {
+                const remaining = unmatched.get(key(file)) || 0;
+                if (remaining) unmatched.set(key(file), remaining - 1);
+                else files.push(file);
+            }
+            const text = old.text.length >= message.text.length ? old.text : message.text;
+            const code_blocks = (old.code_blocks?.length || 0) >= (message.code_blocks?.length || 0)
+                ? old.code_blocks : message.code_blocks;
+            messages.set(message.position, {
+                ...old, text, ...(code_blocks?.length ? { code_blocks } : {}),
+                ...(files.length ? { files } : {}),
+            });
+        }
+        return summarizeClaude(previous, [...messages.values()].sort((a, b) => a.position - b.position), total);
     }
 
     function findClaudeButtonHost(root) {
@@ -247,6 +331,7 @@
             return adapter.load(source, options);
         },
         findClaudeButtonHost,
+        mergeClaudeSnapshots,
         mediaConversation: conversation => conversation.format === DOT_FORMAT ? dotMediaConversation(conversation) : conversation,
     });
 })();
