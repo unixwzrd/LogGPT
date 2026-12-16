@@ -31,6 +31,37 @@
     return null;
   }
 
+  function claudeToolbarScripts(tabURL) {
+    let location;
+    try { location = new URL(tabURL); } catch { return null; }
+    if (location.protocol !== "https:" || location.username || location.password
+      || globalThis.LogGPTSources?.resolve(location)?.kind !== "claude") return null;
+    // Use only the extension's packaged Claude content scripts, in manifest order.
+    return getRuntime()?.getManifest?.()?.content_scripts?.find(script =>
+      script.matches?.includes("https://claude.ai/*"))?.js || null;
+  }
+
+  function getScripting() {
+    if (typeof browser !== "undefined" && browser.scripting) return browser.scripting;
+    if (typeof chrome !== "undefined" && chrome.scripting) return chrome.scripting;
+    return null;
+  }
+
+  async function requestConversationExport(tabs, tab, fallbackFiles) {
+    const send = () => tabs.sendMessage(tab.id, { type: "loggpt.downloadCurrentConversation" }, { frameId: 0 });
+    const scripting = fallbackFiles?.length ? getScripting() : null;
+    try {
+      const reply = await send();
+      if (reply != null || !scripting?.executeScript) return reply;
+    } catch (error) {
+      if (!scripting?.executeScript) throw error;
+    }
+    // This runs only after the user clicks Download on a recognized Claude tab,
+    // if Safari did not deliver the command to a resident content script.
+    await scripting.executeScript({ target: { tabId: tab.id, frameIds: [0] }, files: fallbackFiles });
+    return send();
+  }
+
   async function requestEntitlement() {
     const runtime = getRuntime();
     if (!runtime?.sendMessage) return { hasPlus: false, displayPrice: null };
@@ -108,6 +139,7 @@
       if (downloadButton.disabled) return;
       downloadButton.disabled = true;
       downloadStatus.textContent = t("opening_export", "Opening export in the current tab…");
+      let fallbackFiles = null;
       try {
         const tabs = getTabs();
         if (!tabs?.query || !tabs?.sendMessage) {
@@ -119,14 +151,17 @@
           downloadStatus.textContent = t("open_conversation", "Open a ChatGPT conversation or Dot first.");
           return;
         }
-        const response = await tabs.sendMessage(tab.id, { type: "loggpt.downloadCurrentConversation" }, { frameId: 0 });
+        fallbackFiles = claudeToolbarScripts(tab.url);
+        const response = await requestConversationExport(tabs, tab, fallbackFiles);
         if (response?.started) {
           window.close();
         } else {
           downloadStatus.textContent = response?.error || t("reload_conversation", "Reload the conversation page to reconnect LogGPT, then try again.");
         }
       } catch (error) {
-        downloadStatus.textContent = t("allow_reload", "Open a ChatGPT conversation or Dot, allow LogGPT on chatgpt.com, and reload the page after updating the extension.");
+        downloadStatus.textContent = fallbackFiles
+          ? t("allow_claude_reload", "Allow LogGPT on claude.ai in Safari, then reload this conversation and try again.")
+          : t("allow_reload", "Open a ChatGPT conversation or Dot, allow LogGPT on chatgpt.com, and reload the page after updating the extension.");
       } finally {
         downloadButton.disabled = false;
       }

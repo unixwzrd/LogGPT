@@ -44,6 +44,7 @@ class FakeElement {
   };
   const context = {
     console,
+    URL,
     document: { documentElement: {}, querySelectorAll: () => [], getElementById: id => elements[id] },
     localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
     window: { close: () => { closeCount += 1; }, setTimeout: () => {} },
@@ -80,6 +81,7 @@ class FakeElement {
   };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync("localization.js", "utf8"), context);
+  vm.runInContext(fs.readFileSync("conversation-sources.js", "utf8"), context);
   vm.runInContext(fs.readFileSync("options.js", "utf8"), context);
   await new Promise(resolve => setImmediate(resolve));
 
@@ -144,6 +146,44 @@ class FakeElement {
 
   await elements["open-loggpt"].trigger("click");
   assert.equal(closeCount, 2);
+
+  const claudePath = "/chat/11111111-1111-4111-8111-111111111111";
+  const injections = [];
+  const manifest = JSON.parse(fs.readFileSync("manifest-v3.json", "utf8"));
+  context.browser.runtime.getManifest = () => manifest;
+  context.browser.scripting = {
+    async executeScript(details) {
+      injections.push(JSON.parse(JSON.stringify(details)));
+      disconnected = false;
+    },
+  };
+  activeTabs = [{ id: 7, url: `https://claude.ai${claudePath}` }];
+  disconnected = true;
+  exportResponse = { started: true };
+  const requestsBefore = exportRequests.length;
+  await elements["download-current-conversation"].trigger("click");
+  assert.equal(exportRequests.length - requestsBefore, 2, "Retry once after loading the missing listener");
+  assert.equal(closeCount, 3);
+  assert.deepEqual(injections, [{
+    target: { tabId: 7, frameIds: [0] },
+    files: manifest.content_scripts[0].js,
+  }]);
+
+  exportResponse = { started: false, error: "An export is already running." };
+  await elements["download-current-conversation"].trigger("click");
+  assert.equal(injections.length, 1, "Do not reinject when the page responds, even if busy");
+  assert.equal(elements["download-status"].textContent, exportResponse.error);
+
+  disconnected = true;
+  for (const url of [`https://claude.ai.example.net${claudePath}`, "https://claude.ai/new", "https://chatgpt.com/c/thread"]) {
+    activeTabs = [{ id: 7, url }];
+    await elements["download-current-conversation"].trigger("click");
+    assert.equal(injections.length, 1, "The fallback is limited to Claude conversation tabs");
+  }
+  activeTabs = [{ id: 7, url: `https://claude.ai${claudePath}` }];
+  context.browser.scripting.executeScript = async () => { throw new Error("Permission denied"); };
+  await elements["download-current-conversation"].trigger("click");
+  assert.match(elements["download-status"].textContent, /Allow LogGPT on claude\.ai/);
 
   assert.equal(elements["mobile-basic"].hidden, true);
   context.browser.runtime.getManifest = () => ({

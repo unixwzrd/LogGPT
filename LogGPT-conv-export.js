@@ -2443,10 +2443,12 @@
         }
     });
 
-    observer.observe(document.body, {
+    // Observe the document root so provider-driven replacement of the page
+    // body or header cannot silently detach the mount observer.
+    observer.observe(document.documentElement || document.body, {
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ["aria-hidden"],
+        attributeFilter: ["aria-hidden", "hidden", "data-testid"],
     });
 })();

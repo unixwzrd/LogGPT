@@ -21,7 +21,7 @@
     "js": ["localization.js","icon.js", "conversation-sources.js", "LogGPT-conv-export.js"]
   }],
   "host_permissions": ["*://chatgpt.com/*", "https://claude.ai/*"],
-  "permissions": ["downloads", "nativeMessaging", "storage"],
+  "permissions": ["activeTab", "scripting", "downloads", "nativeMessaging", "storage"],
   "background": {
     "scripts": ["background.js"]
   },
