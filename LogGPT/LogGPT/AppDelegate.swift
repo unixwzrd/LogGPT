@@ -18,7 +18,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         basicApplicationIcon = NSApplication.shared.applicationIconImage
         configureApplicationMenu(hasPlus: PlusEntitlement.cachedValue)
         updateApplicationIcon(hasPlus: PlusEntitlement.cachedValue)
-        // Check the current state of the extension
+        #if !DEBUG
+        // A separately registered development extension starts disabled. Keep
+        // those local launches from reloading the user's existing chats.
         SFSafariExtensionManager.getStateOfSafariExtension(withIdentifier: extensionBundleIdentifier) { state, error in
             if let error = error {
                 os_log("Error retrieving extension state: %@", error.localizedDescription)
@@ -35,6 +37,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 self.reloadAllChatGPTTabs()
             }
         }
+        #endif
 
         // Observe for extension state changes
         NotificationCenter.default.addObserver(self, selector: #selector(extensionStateDidChange(_:)), name: NSNotification.Name("SFSafariExtensionStateDidChangeNotification"), object: nil)

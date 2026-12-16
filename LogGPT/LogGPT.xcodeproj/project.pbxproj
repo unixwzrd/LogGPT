@@ -1195,7 +1195,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "LogGPT Extension/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "LogGPT Extension";
+				INFOPLIST_KEY_CFBundleDisplayName = "LogGPT Dev Extension";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1207,7 +1207,7 @@
 					"-framework",
 					SafariServices,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.Extension;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.Dev.Extension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
@@ -1268,7 +1268,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LogGPT/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = LogGPT;
+				INFOPLIST_KEY_CFBundleDisplayName = "LogGPT Dev";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSMainStoryboardFile = Main;
@@ -1284,7 +1284,7 @@
 					"-framework",
 					WebKit,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.Dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
@@ -1421,7 +1421,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LogGPT/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "LogGPT Plus";
+				INFOPLIST_KEY_CFBundleDisplayName = "LogGPT Plus Dev";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSMainStoryboardFile = Main;
 				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
@@ -1432,7 +1432,7 @@
 					"-framework",
 					WebKit,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPTPlus;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPTPlus.Dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SWIFT_VERSION = 5.0;
@@ -1481,13 +1481,13 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "LogGPT Extension/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "LogGPT Plus Extension";
+				INFOPLIST_KEY_CFBundleDisplayName = "LogGPT Plus Dev Extension";
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPTPlus.Extension;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPTPlus.Dev.Extension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SKIP_INSTALL = YES;
