@@ -3,7 +3,7 @@
   "default_locale": "en",
   "name": "LogGPT",
   "author": "Distributed Thinking Systems LLC",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "__MSG_extension_description__",
   "icons": {
     "16": "icons/Icon-16.png",
@@ -24,7 +24,7 @@
   ],
   "content_scripts": [
     {
-      "matches": ["*://chatgpt.com/*"],
+      "matches": ["*://chatgpt.com/*", "https://claude.ai/*"],
       "js": [
         "localization.js",
         "icon.js",
@@ -34,7 +34,7 @@
       ]
     }
   ],
-  "host_permissions": ["*://chatgpt.com/*"],
+  "host_permissions": ["*://chatgpt.com/*", "https://claude.ai/*"],
   "permissions": ["nativeMessaging", "storage"],
   "background": {
     "scripts": ["background.js"],

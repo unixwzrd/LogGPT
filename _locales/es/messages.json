@@ -3,7 +3,10 @@
     "message": "Añadiendo el archivo {1} de {2}."
   },
   "allow_reload": {
-    "message": "Abre una conversación de ChatGPT o un Dot, permite LogGPT en chatgpt.com y recarga la página tras actualizar la extensión."
+    "message": "Abre una conversación de ChatGPT o Claude, permite LogGPT en ese sitio y recarga la página después de actualizar la extensión."
+  },
+  "allow_claude_reload": {
+    "message": "Permite LogGPT en claude.ai en Safari, recarga esta conversación e inténtalo de nuevo."
   },
   "archive_benefit": {
     "message": "JSON y un manifiesto de adjuntos en un archivo portátil de LogGPT Plus (.lgpt)"
@@ -39,7 +42,25 @@
     "message": "Cambiar ubicación"
   },
   "chat_stalled": {
-    "message": "ChatGPT dejó de enviar la conversación. Intenta exportar de nuevo."
+    "message": "La conversación dejó de cargarse. Intenta exportar de nuevo."
+  },
+  "claude_incomplete": {
+    "message": "LogGPT no pudo verificar la conversación completa de Claude. No se guardó ninguna exportación parcial. Recarga el chat e inténtalo de nuevo."
+  },
+  "claude_reload_request": {
+    "message": "LogGPT no pudo encontrar la solicitud completa de la conversación de Claude. Recarga este chat, espera a que termine de cargarse e inténtalo de nuevo."
+  },
+  "claude_responding": {
+    "message": "Claude sigue respondiendo. Inténtalo de nuevo cuando termine."
+  },
+  "claude_chat_changed": {
+    "message": "La conversación de Claude cambió durante la captura. Inicia la exportación de nuevo."
+  },
+  "claude_read_failed": {
+    "message": "LogGPT no pudo leer la conversación de Claude. Comprueba que hayas iniciado sesión e inténtalo de nuevo."
+  },
+  "reading_claude_chat": {
+    "message": "Leyendo la conversación completa de Claude…"
   },
   "check_again": {
     "message": "Volver a comprobar"
@@ -117,7 +138,7 @@
     "message": "Descargar la conversación actual"
   },
   "download_help": {
-    "message": "Exporta la conversación de ChatGPT o el Dot de la pestaña actual, aunque falte el botón de descarga de la página."
+    "message": "Exporta una conversación de ChatGPT o Claude en la pestaña actual, aunque falte el botón de descarga de la página."
   },
   "download_json": {
     "message": "Descargar JSON"
@@ -152,8 +173,11 @@
   "export_saved": {
     "message": "Exportación guardada"
   },
-  "extension_description": {
+  "chatgpt_extension_description": {
     "message": "Exporta conversaciones de ChatGPT en JSON. Con Plus también puedes archivar adjuntos generados y subidos."
+  },
+  "extension_description": {
+    "message": "Exporta conversaciones de ChatGPT y Claude en JSON. Con Plus puedes archivar adjuntos generados y subidos."
   },
   "generated_benefit": {
     "message": "Imágenes, gráficos y archivos generados"
@@ -225,7 +249,7 @@
     "message": "Aceptar"
   },
   "open_conversation": {
-    "message": "Abre primero una conversación de ChatGPT o un Dot."
+    "message": "Abre primero una conversación de ChatGPT o Claude."
   },
   "open_loggpt": {
     "message": "Abrir LogGPT"
@@ -242,8 +266,11 @@
   "plus_export_help": {
     "message": "Descarga solo el JSON o crea un archivo de LogGPT Plus (.lgpt) basado en ZIP con el JSON y los adjuntos seleccionados."
   },
-  "plus_extension_description": {
+  "chatgpt_plus_extension_description": {
     "message": "Exporta conversaciones de ChatGPT en JSON o crea archivos con imágenes, gráficos y archivos generados o subidos."
+  },
+  "plus_extension_description": {
+    "message": "Exporta conversaciones de ChatGPT y Claude y archiva adjuntos generados y subidos."
   },
   "plus_headline": {
     "message": "Conserva la conversación completa con LogGPT Plus"

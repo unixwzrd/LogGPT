@@ -99,7 +99,7 @@
   <div class="panel">
     <h1 id="product-heading">LogGPT</h1>
     <button class="upgrade-button" type="button" id="download-current-conversation" data-message="download_current">Download current conversation</button>
-    <p class="muted" data-message="download_help">Export the ChatGPT conversation or Dot in the current tab, even if its in-page download button is missing.</p>
+    <p class="muted" data-message="download_help">Export a ChatGPT or Claude conversation in the current tab, even if its in-page download button is missing.</p>
     <p class="muted" id="download-status" role="status" aria-live="polite"></p>
     <div id="mobile-basic" class="locked" hidden>
       <p class="muted" data-message="mobile_upgrade_help">Archive images, charts, and files with a one-time upgrade. Open LogGPT to upgrade or restore a purchase.</p>
@@ -147,6 +147,7 @@
     <div class="saved" id="saved-message"></div>
   </div>
   <script src="localization.js"></script>
+  <script src="conversation-sources.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

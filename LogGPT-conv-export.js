@@ -99,16 +99,12 @@
         return Promise.resolve();
     }
 
-    function isOnChatGPT() {
-        return location.hostname === "chatgpt.com" || location.hostname.endsWith(".chatgpt.com");
-    }
-
     function getThreadId() {
         return globalThis.LogGPTSources.resolve(location)?.id || null;
     }
 
     function isConversationPage() {
-        return isOnChatGPT() && Boolean(getThreadId());
+        return Boolean(getThreadId());
     }
 
     function getManifest() {
@@ -266,13 +262,16 @@
     }
 
     function buildExportStem(threadId, conversation) {
-        const startTimestamp = Number(conversation?.create_time || 0);
-        const endTimestamp = Number(conversation?.update_time || startTimestamp);
+        const origin = globalThis.LogGPTSources.origin(conversation);
+        const startTimestamp = origin === "claude"
+            ? Date.parse(conversation.created_at) / 1000 || 0 : Number(conversation?.create_time || 0);
+        const endTimestamp = origin === "claude"
+            ? Date.parse(conversation.updated_at) / 1000 || startTimestamp : Number(conversation?.update_time || startTimestamp);
         const start = startTimestamp ? new Date(startTimestamp * 1000).toISOString().slice(0, 10) : "unknown-date";
         const end = endTimestamp ? new Date(endTimestamp * 1000).toISOString().slice(0, 10) : start;
-        const title = sanitizeFilename(conversation?.title || `chatgpt-convo-${threadId}`).replace(/[-_]+/g, "-").toLowerCase();
-        const origin = globalThis.LogGPTSources.origin(conversation);
-        const stem = [start, end, title || `chatgpt-convo-${threadId}`].filter(Boolean).join("-");
+        const fallback = `${origin === "claude" ? "claude" : "chatgpt"}-convo-${threadId}`;
+        const title = sanitizeFilename(conversation?.title || (origin === "claude" && conversation.name) || fallback).replace(/[-_]+/g, "-").toLowerCase();
+        const stem = [start, end, title || fallback].filter(Boolean).join("-");
         return origin ? `${stem}-${origin}` : stem;
     }
 
@@ -560,6 +559,9 @@
     }
 
     function scanConversationMedia(conversation) {
+        if (globalThis.LogGPTSources?.origin(conversation) === "claude") {
+            return globalThis.LogGPTSources.claudeArtifacts(conversation);
+        }
         const mapping = conversation?.mapping || {};
         const byId = new Map();
         const byUrl = new Map();
@@ -783,13 +785,60 @@
         };
     }
 
+    async function fetchClaudeFile(entry, signal, writer) {
+        // No ChatGPT file lookup, cross-origin redirects or bearer tokens for Claude.
+        const failed = failureReason => ({ ...entry, downloadStatus: "failed", failureReason, blob: null });
+        if (!entry.claudeURL) return failed("No Claude file content available");
+        const mobile = writer ? globalThis.LogGPTMobileExport : null;
+        let body;
+        try {
+            const options = {
+                mode: "same-origin", credentials: "same-origin", redirect: "error", signal,
+            };
+            const response = mobile ? await mobile.fetchArtifact(fetch, entry.claudeURL, options)
+                : await fetchDesktopResponse(entry.claudeURL, options);
+            const type = response.headers.get("content-type") || "";
+            if (!response.ok || (!response.headers.get("content-disposition") && /^(text\/html|application\/json)\b/i.test(type))) {
+                response.body?.cancel().catch(() => {});
+                if (!response.ok) return failed("HTTP " + response.status);
+                return failed("Expected a Claude file, not a web page or status response");
+            }
+            const blob = mobile ? null : await readDesktopResponse(response, signal);
+            if (mobile) {
+                body = await mobile.openBody(response.body, false, signal);
+                await body.copy(writer.write);
+                if (!writer.size()) await writer.write(new Uint8Array());
+            }
+            const size = blob?.size ?? writer.size();
+            if (Number.isSafeInteger(entry.expectedSize) && size !== entry.expectedSize) {
+                await writer?.reset();
+                return failed("Claude file size mismatch");
+            }
+            const declaredMimeType = bestDeclaredMimeType(entry.mimeType, blob?.type || type);
+            const head = body?.head ?? new Uint8Array(await blob.slice(0, 4096).arrayBuffer());
+            const { detectedMimeType } = detectArtifactType(head, declaredMimeType);
+            return {
+                ...entry, blob, size, declaredMimeType, detectedMimeType,
+                downloadStatus: "downloaded", savedFilename: entry.originalFilename,
+            };
+        } catch (error) {
+            if (isAbortError(error) || signal?.aborted) throw createAbortError();
+            if (mobile && error instanceof mobile.ExportError) throw error;
+            await writer?.reset();
+            return failed("The Claude file download did not complete.");
+        } finally {
+            await body?.close();
+        }
+    }
+
     async function fetchMediaEntry(entry, token, signal, writer) {
         throwIfAborted(signal);
-        if (entry.inlineText) {
+        if (typeof entry.inlineText === "string") {
             const blob = new Blob([entry.inlineText], { type: entry.mimeType || "text/plain" });
             if (writer) {
                 const body = await globalThis.LogGPTMobileExport.openBody(blob.stream(), false, signal);
                 await body.copy(writer.write);
+                if (!blob.size) await writer.write(new Uint8Array());
             }
             const cleanName = sanitizeFilename(entry.originalFilename || entry.canonicalId || "referenced-content");
             const extension = inferExtension(entry) || ".txt";
@@ -801,6 +850,8 @@
                 blob: writer ? null : blob,
             };
         }
+
+        if (entry.provider === "claude") return fetchClaudeFile(entry, signal, writer);
 
         const urls = [];
         if (entry.sourceUrl && isTrustedArtifactUrl(entry.sourceUrl)) {
@@ -1409,11 +1460,12 @@
             await yieldToMainThread();
         }
 
+        const claude = globalThis.LogGPTSources?.origin(conversation) === "claude";
         const manifest = {
             product: getProductConfig().productName,
             source_file: `${stem}.json`,
-            conversation_title: conversation?.title || null,
-            conversation_id: conversation?.conversation_id || null,
+            conversation_title: (claude ? conversation.name : conversation?.title) || null,
+            conversation_id: (claude ? conversation.uuid : conversation?.conversation_id) || null,
             exported_at: new Date().toISOString(),
             format_version: 2,
             selection: {
@@ -1421,7 +1473,7 @@
                 uploaded_content: preferences.includeUploaded,
             },
             category_descriptions: {
-                generated: "Content created by ChatGPT or one of its tools.",
+                generated: claude ? "Content created by Claude or one of its tools." : "Content created by ChatGPT or one of its tools.",
                 uploaded: "Content attached to the conversation by the user.",
                 derived: "Supporting text or representations embedded in the conversation record.",
             },
@@ -1576,7 +1628,8 @@
             if (!event.isTrusted || busy) return;
             showMessage(t("share_save_tap", "Tap Save LogGPT to Files in Safari’s Share menu."));
             try {
-                await navigator.share({ url: `https://chatgpt.com/#${fragment}` });
+                const origin = location.hostname === "claude.ai" ? "https://claude.ai" : "https://chatgpt.com";
+                await navigator.share({ url: `${origin}/#${fragment}` });
                 showMessage("");
                 await refresh();
             } catch (error) {
@@ -1821,6 +1874,8 @@
             const includeUploadedCheckbox = panel.querySelector("#loggpt-include-uploaded");
             const includeThumbnailsCheckbox = panel.querySelector("#loggpt-include-thumbnails");
             const artifactCheckboxes = [includeGeneratedCheckbox, includeUploadedCheckbox, includeThumbnailsCheckbox];
+            const supportsThumbnails = artifactCounts.thumbnails !== null;
+            if (!supportsThumbnails) includeThumbnailsCheckbox.closest("label").remove();
             const dontAskCheckbox = panel.querySelector("#loggpt-dont-ask");
 
             includeMediaCheckbox.checked = preferences.includeMediaByDefault;
@@ -1850,7 +1905,7 @@
             panel.querySelector("#loggpt-export-ok").addEventListener("click", () => {
                 const includeGenerated = includeMediaCheckbox.checked && includeGeneratedCheckbox.checked;
                 const includeUploaded = includeMediaCheckbox.checked && includeUploadedCheckbox.checked;
-                const includeThumbnails = includeMediaCheckbox.checked && includeThumbnailsCheckbox.checked;
+                const includeThumbnails = supportsThumbnails && includeMediaCheckbox.checked && includeThumbnailsCheckbox.checked;
                 finish({
                     cancelled: false,
                     includeMedia: includeGenerated || includeUploaded || includeThumbnails,
@@ -1875,13 +1930,14 @@
 
         const preferences = await waitForExportReply(getStoredPreferences, signal);
         if (!forcePrompt && !preferences.promptOnDownload) {
+            const thumbnails = artifactCounts?.thumbnails !== null && preferences.includeThumbnails;
             return {
                 cancelled: false,
                 includeMedia: preferences.includeMediaByDefault
-                    && (preferences.includeGenerated || preferences.includeUploaded || preferences.includeThumbnails),
+                    && (preferences.includeGenerated || preferences.includeUploaded || thumbnails),
                 includeGenerated: preferences.includeMediaByDefault && preferences.includeGenerated,
                 includeUploaded: preferences.includeMediaByDefault && preferences.includeUploaded,
-                includeThumbnails: preferences.includeMediaByDefault && preferences.includeThumbnails,
+                includeThumbnails: preferences.includeMediaByDefault && thumbnails,
             };
         }
 
@@ -1896,7 +1952,7 @@
                 includeMediaByDefault: decision.includeMedia,
                 includeGenerated: decision.includeGenerated,
                 includeUploaded: decision.includeUploaded,
-                includeThumbnails: decision.includeThumbnails,
+                includeThumbnails: artifactCounts?.thumbnails === null ? preferences.includeThumbnails : decision.includeThumbnails,
             });
             await waitForExportReply(remember, signal);
         }
@@ -1962,6 +2018,38 @@
         });
     }
 
+    async function getClaudeConversation(source, signal) {
+        const sources = globalThis.LogGPTSources;
+        const mobile = globalThis.LogGPTMobileExport;
+        const budget = { bytes: 0 };
+        const conversation = await sources.load(source, {
+            document,
+            resources: globalThis.performance?.getEntriesByType?.("resource"),
+            signal,
+            async requestJSON(url) {
+                try {
+                    const options = {
+                        mode: "same-origin", credentials: "same-origin", redirect: "error", signal,
+                        headers: { Accept: "application/json" },
+                    };
+                    const response = mobile ? await mobile.fetchArtifact(fetch, url, options)
+                        : await fetchDesktopResponse(url, options);
+                    if (!response.ok) throw new Error("Claude fetch failed");
+                    if (mobile) return await mobile.readConversationJSON(response, budget, signal);
+                    return await readDesktopResponse(response, signal, "json");
+                } catch (error) {
+                    if (mobile && error instanceof mobile.ExportError) throw error;
+                    if (signal.aborted || isAbortError(error) || error?.name === "TimeoutError") throw error;
+                    throw new Error(t("claude_read_failed", "LogGPT couldn’t read the Claude conversation. Make sure you’re signed in and try again."));
+                }
+            },
+        });
+        if (sources.resolve(location)?.id !== source.id) {
+            throw new Error(t("claude_chat_changed", "The Claude conversation changed during capture. Start the export again."));
+        }
+        return conversation;
+    }
+
     async function handleDownloadClick(event, retryWithOptions = false) {
         const button = event.currentTarget;
         const mobile = globalThis.LogGPTMobileExport;
@@ -1998,8 +2086,14 @@
             throwIfAborted(controller.signal);
             config.enableMediaExport = entitlement.hasPlus;
             updateDownloadButtonState(button, config.enableMediaExport);
-            progressDialog.update({ phase: "collecting", detail: t("reading_chat", "Reading the conversation from ChatGPT…") });
-            const { token, conversation } = await getConversation(source, controller.signal, status => progressDialog?.update(status));
+            const claude = source.kind === "claude";
+            progressDialog.update({ phase: "collecting", detail: claude
+                ? t("reading_claude_chat", "Reading the full Claude conversation…")
+                : t("reading_chat", "Reading the conversation from ChatGPT…") });
+            const { token, conversation } = claude
+                ? { conversation: await getClaudeConversation(source, controller.signal) }
+                : await getConversation(source, controller.signal, status => progressDialog?.update(status));
+            throwIfAborted(controller.signal);
             const stem = buildExportStem(threadId, conversation);
 
             const saveJSON = async () => {
@@ -2016,7 +2110,7 @@
                 await saveJSON();
                 progressDialog.close();
                 progressDialog = null;
-                if (mobile) return;
+                if (mobile || claude) return;
                 const basicNotice = await showBasicUpgradeNotice(entitlement, controller.signal);
                 if (basicNotice.openUpgrade) {
                     getRuntime()?.sendMessage?.({ type: "loggpt.openContainingApp" }).catch(() => {});
@@ -2026,10 +2120,10 @@
 
             const mediaConversation = globalThis.LogGPTSources.mediaConversation(conversation);
             const mediaEntries = scanConversationMedia(mediaConversation);
-            const thumbnails = scanWebThumbnails(mediaConversation);
+            const thumbnails = claude ? null : scanWebThumbnails(mediaConversation);
             const artifactCounts = {
                 ...getArtifactCounts(mediaEntries),
-                thumbnails: Array.from(thumbnails.keys()).filter(url => thumbnailURL(url)).length,
+                thumbnails: claude ? null : Array.from(thumbnails.keys()).filter(url => thumbnailURL(url)).length,
             };
             const decision = await resolveDownloadOptions(config, artifactCounts, () => {
                 progressDialog?.close();
@@ -2103,6 +2197,9 @@
                 } else {
                     window.alert(error.message);
                 }
+            } else if (source.kind === "claude") {
+                progressDialog?.close();
+                window.alert(error.message);
             } else if (mobile) {
                 progressDialog?.close();
                 window.alert(error?.name === "TimeoutError" ? error.message
@@ -2133,7 +2230,7 @@
         if (!extensionState.available) {
             response = { started: false, error: t("reconnect", "Reload this page to reconnect LogGPT, then try again.") };
         } else if (!isConversationPage()) {
-            response = { started: false, error: t("open_conversation", "Open a ChatGPT conversation or Dot first.") };
+            response = { started: false, error: t("open_conversation", "Open a ChatGPT or Claude conversation first.") };
         } else if (exportIsInProgress()) {
             response = { started: false, error: t("export_busy", "An export is already running. Check the progress dialog in the page.") };
         } else {
@@ -2235,7 +2332,9 @@
     }
 
     function findDownloadButtonHost(root = document) {
-        const isDot = globalThis.LogGPTSources.resolve(location)?.kind === "dots";
+        const kind = globalThis.LogGPTSources.resolve(location)?.kind;
+        if (kind === "claude") return globalThis.LogGPTSources.findClaudeButtonHost(root);
+        const isDot = kind === "dots";
         const selector = "[data-testid='app-shell-header-context-menu-surface']";
         const surfaces = root.querySelectorAll
             ? Array.from(root.querySelectorAll(selector))
@@ -2378,6 +2477,7 @@
             fetchMediaEntry,
             getThreadId,
             isConversationPage,
+            getClaudeConversation,
             findDownloadButtonHost,
             injectDownloadButton,
             scheduleReconcileDownloadButton,
@@ -2437,10 +2537,12 @@
         }
     });
 
-    observer.observe(document.body, {
+    // Observe the document root so provider-driven replacement of the page
+    // body or header cannot silently detach the mount observer.
+    observer.observe(document.documentElement || document.body, {
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ["aria-hidden"],
+        attributeFilter: ["aria-hidden", "hidden", "data-testid"],
     });
 })();

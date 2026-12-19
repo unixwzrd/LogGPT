@@ -3,7 +3,10 @@
     "message": "ファイルを追加中：{1} / {2}"
   },
   "allow_reload": {
-    "message": "ChatGPTの会話またはDotを開き、chatgpt.comでLogGPTを許可してください。拡張機能の更新後はページを再読み込みしてください。"
+    "message": "ChatGPTまたはClaudeの会話を開き、そのサイトでLogGPTを許可してください。拡張機能の更新後はページを再読み込みしてください。"
+  },
+  "allow_claude_reload": {
+    "message": "Safariでclaude.aiのLogGPTを許可し、この会話を再読み込みして、もう一度お試しください。"
   },
   "archive_benefit": {
     "message": "JSONと添付ファイルの一覧を1つのLogGPT Plusファイル（.lgpt）に保存"
@@ -39,7 +42,25 @@
     "message": "保存先を変更"
   },
   "chat_stalled": {
-    "message": "ChatGPTからの会話の送信が止まりました。もう一度エクスポートしてください。"
+    "message": "会話の読み込みが停止しました。もう一度エクスポートしてください。"
+  },
+  "claude_incomplete": {
+    "message": "LogGPTはClaudeの会話全体を確認できませんでした。部分的なエクスポートは保存されていません。チャットを再読み込みして、もう一度お試しください。"
+  },
+  "claude_reload_request": {
+    "message": "LogGPTはClaudeの会話全体のリクエストを見つけられませんでした。このチャットを再読み込みし、読み込みが完了するまで待ってから、もう一度お試しください。"
+  },
+  "claude_responding": {
+    "message": "Claudeはまだ応答中です。完了してからもう一度お試しください。"
+  },
+  "claude_chat_changed": {
+    "message": "取得中にClaudeの会話が変更されました。エクスポートをやり直してください。"
+  },
+  "claude_read_failed": {
+    "message": "LogGPTはClaudeの会話を読み込めませんでした。サインインしていることを確認して、もう一度お試しください。"
+  },
+  "reading_claude_chat": {
+    "message": "Claudeの会話全体を読み込んでいます…"
   },
   "check_again": {
     "message": "もう一度確認"
@@ -117,7 +138,7 @@
     "message": "現在の会話をダウンロード"
   },
   "download_help": {
-    "message": "ページにダウンロードボタンがなくても、現在のタブのChatGPT会話やDotをエクスポートできます。"
+    "message": "ダウンロードボタンがページに表示されない場合でも、現在のタブでChatGPTまたはClaudeの会話をエクスポートできます。"
   },
   "download_json": {
     "message": "JSONをダウンロード"
@@ -152,8 +173,11 @@
   "export_saved": {
     "message": "エクスポートを保存しました"
   },
-  "extension_description": {
+  "chatgpt_extension_description": {
     "message": "ChatGPTの会話をJSONでエクスポートします。オプションのPlus購入で生成またはアップロードされた添付ファイルを保存できます。"
+  },
+  "extension_description": {
+    "message": "ChatGPTとClaudeの会話をJSONでエクスポートします。Plusでは生成またはアップロードされた添付ファイルも保存できます。"
   },
   "generated_benefit": {
     "message": "生成された画像、グラフ、ファイル"
@@ -225,7 +249,7 @@
     "message": "OK"
   },
   "open_conversation": {
-    "message": "先にChatGPTの会話またはDotを開いてください。"
+    "message": "最初にChatGPTまたはClaudeの会話を開いてください。"
   },
   "open_loggpt": {
     "message": "LogGPTを開く"
@@ -242,8 +266,11 @@
   "plus_export_help": {
     "message": "JSONだけをダウンロードするか、JSONと選択した添付ファイルを含むZIP形式のLogGPT Plusファイル（.lgpt）を作成します。"
   },
-  "plus_extension_description": {
+  "chatgpt_plus_extension_description": {
     "message": "ChatGPTの会話と、生成またはアップロードされた添付ファイルを保存します。"
+  },
+  "plus_extension_description": {
+    "message": "ChatGPTとClaudeの会話をエクスポートし、Plusでは生成またはアップロードされた添付ファイルも保存できます。"
   },
   "plus_headline": {
     "message": "LogGPT Plusで会話全体を保存"

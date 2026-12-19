@@ -1,6 +1,6 @@
 # LogGPT for iPhone and iPad
 
-LogGPT saves the ChatGPT conversation you have open in Safari. **LogGPT Basic** saves the conversation as a `.json` file. **LogGPT Plus** is a one-time upgrade that can also save selected attachments and web thumbnails in a single `.lgpt` archive with the conversation JSON. Both formats can be saved to Files, including iCloud Drive.
+LogGPT 1.5 saves the ChatGPT or Claude conversation you have open in Safari. **LogGPT Basic** saves the conversation as a `.json` file. **LogGPT Plus** is a one-time upgrade that can also save available attachments and, for ChatGPT, web thumbnails in a single `.lgpt` archive with the conversation JSON. Both formats can be saved to Files, including iCloud Drive.
 
 The guide applies to iOS and iPadOS 16 or later. The walkthrough shows a sample conversation on iOS and iPadOS 27.2. Safari and Files controls may look different on other versions.
 
@@ -20,7 +20,7 @@ See the full screenshot sequences for [iPhone](iPhone-Onboarding-Screenshots.md)
 
 1. Open the LogGPT app. Its Safari section shows the setup steps.
 2. Open Safari’s page menu and tap **Manage Extensions** to enable LogGPT. You can also turn on **Allow Extension** in **Settings › Apps › Safari › Extensions › LogGPT**. On older versions, start at **Settings › Safari › Extensions**.
-3. In Safari, open a conversation on `chatgpt.com`. Allow LogGPT to access the site if Safari asks, then reload the page.
+3. In Safari, open a conversation on `chatgpt.com` or `claude.ai`. Allow LogGPT separately on each site you use, then reload the conversation. For Claude, open a signed-in chat and wait for the reply to finish. If LogGPT cannot verify the history, reload the chat and try again.
 
 ![First launch in LogGPT showing Safari setup and the Plus upgrade offer](screenshots/ipad-onboarding/01-first-launch-basic.png)
 
@@ -40,7 +40,7 @@ Basic prepares a JSON file and goes straight to [Save to Files](#save-to-files).
 
 - **Generated Content** includes available images, charts, and files created during the conversation.
 - **Uploaded Content** includes available files you attached.
-- **Save web thumbnails for offline viewing** keeps copies of available image-search previews in the archive. LogGPT requests the thumbnail URLs recorded in the conversation.
+- **Save web thumbnails for offline viewing** (ChatGPT only) keeps copies of available image-search previews in the archive. LogGPT requests the thumbnail URLs recorded in the conversation.
 
 Clear **Download artifacts** for JSON only. Tap **OK** to start. You can select **Don’t ask me again** to reuse your choices. To change them later, open LogGPT’s Safari extension settings. Use **Reset to Defaults** to restore the standard options.
 
@@ -102,7 +102,7 @@ Use **Change Location** to send a single export somewhere else. Use **Set Defaul
 
 ## Move LogGPT higher in Share
 
-1. Open a conversation at `chatgpt.com` and tap Safari’s square-with-arrow **Share** button. On iPhone with the compact toolbar, open Safari’s page menu first and tap **Share**. If LogGPT’s Share menu is already open, dismiss it first.
+1. Open a conversation at `chatgpt.com` or `claude.ai` and tap Safari’s square-with-arrow **Share** button. On iPhone with the compact toolbar, open Safari’s page menu first and tap **Share**. If LogGPT’s Share menu is already open, dismiss it first.
 2. Scroll to the bottom of the vertical action list and tap **Edit Actions**. Tap **View More** first if Safari shows it.
 3. Under **Other Actions**, tap the green **+** beside **Save LogGPT to Files**. Once it appears in **Favorites**, drag its three-line handle toward the top. If it’s already listed in **Favorites**, start with the handle. Tap **Done** or the checkmark to keep the new order.
 

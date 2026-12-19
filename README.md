@@ -1,6 +1,6 @@
 # LogGPT and LogGPT Plus
 
-LogGPT is a Safari extension that saves ChatGPT conversations as JSON. The optional LogGPT Plus upgrade can also archive available attachments and web thumbnails in a single `.lgpt` file.
+LogGPT is a Safari extension that saves conversations as JSON. The optional LogGPT Plus upgrade can also archive available attachments in a single `.lgpt` file.
 
 <p align="center">
   <img src="./LogGPT/LogGPT%20Extension/icons/Icon-512.png" alt="LogGPT Icon" />
@@ -11,7 +11,7 @@ LogGPT is a Safari extension that saves ChatGPT conversations as JSON. The optio
 - [LogGPT and LogGPT Plus](#loggpt-and-loggpt-plus)
   - [Table of Contents](#table-of-contents)
   - [Project Update](#project-update)
-  - [Export and preserve your ChatGPT conversation logs easily](#export-and-preserve-your-chatgpt-conversation-logs-easily)
+  - [Exporting ChatGPT and Claude conversations](#exporting-chatgpt-and-claude-conversations)
   - [Features](#features)
     - [LogGPT and the Plus upgrade](#loggpt-and-the-plus-upgrade)
   - [Safari Extension](#safari-extension)
@@ -36,7 +36,7 @@ LogGPT is a Safari extension that saves ChatGPT conversations as JSON. The optio
   
 ## Project Update
 
-LogGPT 1.4.0 (build 17) has been approved for macOS 14 or later. The same source release includes LogGPT for iPhone and iPad on iOS and iPadOS 16 or later. The mobile app is awaiting App Store approval as of November 30, 2026. [Mac App Store listing](https://apps.apple.com/us/app/loggpt/id6743342693?mt=12) · [Release history](CHANGELOG.md) · [iPhone and iPad user guide](docs/user-guide/LogGPT-User-Guide.md)
+LogGPT 1.4.0 (build 17) has been approved for Mac, iPhone and iPad. Claude support is part of the upcoming 1.5.0 release, not 1.4.0. [Mac App Store listing](https://apps.apple.com/us/app/loggpt/id6743342693?mt=12) · [Release history](CHANGELOG.md) · [iPhone and iPad user guide](docs/user-guide/LogGPT-User-Guide.md)
 
 **Recent UI Update:**
 
@@ -44,19 +44,21 @@ LogGPT 1.4.0 (build 17) has been approved for macOS 14 or later. The same source
 - The LogGPT Plus export dialog lets you choose generated files, uploaded files, and whether to save web thumbnails for offline viewing.
 - Export dialogs now show conversation preparation, artifact counts, collection progress, and ZIP creation progress. Long exports can be cancelled without producing a partial download.
 
-## Export and preserve your ChatGPT conversation logs easily
+## Exporting ChatGPT and Claude conversations
 
-This extension allows users to download complete conversation logs from OpenAI's ChatGPT in JSON format, capturing session details for use in documentation, analysis, and content creation.
+In Safari, allow LogGPT separately on chatgpt.com and claude.ai. Reload the open conversation and wait for any reply to finish. Use the page button or choose **Download current conversation** in the toolbar. On iPhone or iPad, follow **Export ready** to save to Files.
+
+For Claude, use a signed-in private chat. LogGPT checks the conversation history before saving; if it cannot verify the history, reload that chat and retry. Plus includes retrievable uploads and generated files, and preserves embedded widget source as text. ChatGPT web thumbnails are a separate feature. Check the archive manifest for unavailable files.
 
 ## Features
 
 - Dots support: export the main conversation timeline as JSON, or include directly attached files in a Plus ZIP. The download button appears before the Dot's conversation actions menu. Linked task histories and nested reply histories are not included.
-- Export filenames use `-chat`, `-work`, or `-dot` when the captured JSON contains a recognized origin marker. Unknown origins retain the existing naming; conversation titles and model names are not used to guess the source.
+- Export filenames use `-chat`, `-work`, `-dot`, or `-claude` when the captured JSON contains a recognized origin marker. Unknown origins retain the existing naming; conversation titles and model names are not used to guess the source.
 - Source-specific capture adapters preserve ordinary ChatGPT/Work payloads and native Dots messages without forcing different protocols into one parser. See [the Dots export contract](docs/dots-export-v1.md).
 - LogGPT will download chat history in JSON format.
 - LogGPT Plus will download chat history in JSON format, and optionally generated, uploaded or both in a ZIP-based `.lgpt` archive.
 - Full conversation export to JSON format
-- Start an export from the ChatGPT conversation header or the Safari toolbar popup
+- Start an export from the ChatGPT or Claude conversation header or the Safari toolbar popup
 - Button size is 48x32px with a 32x32px icon, matching the style of other header actions
 - Robust injection logic ensures the button remains visible even if the page content changes dynamically
 - **NEW**: Consistent download icon display across all page states and navigation
@@ -97,7 +99,7 @@ Current status:
 
 ## Safari Extension
 
-Install the [Mac app from the App Store](https://apps.apple.com/us/app/loggpt/id6743342693?mt=12) or [build from source](#build-it-yourself). Open the containing app once, then enable LogGPT in Safari and allow access to `chatgpt.com`.
+Install the [Mac app from the App Store](https://apps.apple.com/us/app/loggpt/id6743342693?mt=12) or [build from source](#build-it-yourself). Open the containing app once, then enable LogGPT in Safari and allow access to `chatgpt.com` or `claude.ai` for the sites you use.
 
 ### Why Use It?
 
@@ -107,11 +109,11 @@ Install the [Mac app from the App Store](https://apps.apple.com/us/app/loggpt/id
 
 ### Using the Extension
 
-1. Open a ChatGPT session in your browser.
-2. Select the LogGPT download button beside Share in the conversation header.
+1. Open a ChatGPT or Claude conversation in Safari.
+2. Select the LogGPT download button in the conversation header.
 3. On Mac, Safari saves Basic exports as JSON in its configured download folder. On iPhone and iPad, **Export ready** lets you choose where to save the file.
 
-If the page button is missing, open LogGPT's browser toolbar popup and choose **Download current conversation**. This uses the same Basic/Plus settings and export flow, with progress, options and cancellation shown in the conversation page. It works without a page-header button, but the extension must still be enabled and allowed on chatgpt.com; reload the page after updating or re-enabling it. The Dot button uses the marked header action strip and is restored after header replacement rather than depending on the menu's wording.
+If the page button is missing, open LogGPT's browser toolbar popup and choose **Download current conversation**. This uses the same Basic/Plus settings and export flow, with progress, options and cancellation shown in the conversation page. It works without a page-header button, but the extension must still be enabled and allowed on the current site; reload the page after updating or re-enabling it. The Dot button uses the marked header action strip and is restored after header replacement rather than depending on the menu's wording.
 
 On iPhone and iPad, tap **Choose Location** or **Change Location**, then select **Save LogGPT to Files** in Safari’s Share menu. The Files picker lets you pick a folder, edit the filename, and tap **Save**. You can add the action to Favorites in Safari’s **Edit Actions**. To enable one-tap **Save**, use **Set Default Folder** once to grant access for future exports. **Discard Export** clears the staged copy after confirmation.
 
@@ -184,7 +186,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
 - Added Dots main-timeline JSON export and optional Plus ZIPs containing directly attached files, with the download control before the conversation actions menu
 - Added paginated Dots history collection with progress, cancellation, and sender attribution while preserving native message records
-- Added source postfixes to export names: `-chat`, `-work`, or `-dot` for recognized origins, always appended after the complete conversation title
+- Added source postfixes to export names: `-chat`, `-work`, `-dot`, or `-claude` for recognized origins, always appended after the complete conversation title
 - Added manifest validation across Basic and Plus extension variants
 - Updated app and extension submission versions to 1.3.4, build 15
 
