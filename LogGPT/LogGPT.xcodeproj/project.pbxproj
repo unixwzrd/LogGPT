@@ -7,22 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A990002B2E17000100ABCDEF /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000032E17000100ABCDEF /* Localizable.xcstrings */; };
-		A990002C2E17000100ABCDEF /* MacInterface.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000042E17000100ABCDEF /* MacInterface.xcstrings */; };
-		A99000332E17000100ABCDEF /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000032E17000100ABCDEF /* Localizable.xcstrings */; };
-		A99000342E17000100ABCDEF /* MacInterface.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000042E17000100ABCDEF /* MacInterface.xcstrings */; };
-		A99000392E17000100ABCDEF /* localization.js in Resources */ = {isa = PBXBuildFile; fileRef = A99000012E17000100ABCDEF /* localization.js */; };
-		A990003A2E17000100ABCDEF /* _locales in Resources */ = {isa = PBXBuildFile; fileRef = A99000022E17000100ABCDEF /* _locales */; };
-		A99000412E17000100ABCDEF /* localization.js in Resources */ = {isa = PBXBuildFile; fileRef = A99000012E17000100ABCDEF /* localization.js */; };
-		A99000422E17000100ABCDEF /* _locales in Resources */ = {isa = PBXBuildFile; fileRef = A99000022E17000100ABCDEF /* _locales */; };
-		A990004B2E17000100ABCDEF /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000032E17000100ABCDEF /* Localizable.xcstrings */; };
-		A99000512E17000100ABCDEF /* localization.js in Resources */ = {isa = PBXBuildFile; fileRef = A99000012E17000100ABCDEF /* localization.js */; };
-		A99000522E17000100ABCDEF /* _locales in Resources */ = {isa = PBXBuildFile; fileRef = A99000022E17000100ABCDEF /* _locales */; };
-		A99000532E17000100ABCDEF /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000032E17000100ABCDEF /* Localizable.xcstrings */; };
-		A990005B2E17000100ABCDEF /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000032E17000100ABCDEF /* Localizable.xcstrings */; };
-		A990005D2E17000100ABCDEF /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000052E17000100ABCDEF /* InfoPlist.xcstrings */; };
-		A73000012E10000100ABCDEF /* conversation-sources.js in Resources */ = {isa = PBXBuildFile; fileRef = A73000032E10000100ABCDEF /* conversation-sources.js */; };
-		A73000022E10000100ABCDEF /* conversation-sources.js in Resources */ = {isa = PBXBuildFile; fileRef = A73000032E10000100ABCDEF /* conversation-sources.js */; };
 		A50BB71A2D886B6B00D61162 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = A50BB7192D886B6B00D61162 /* manifest.json */; };
 		A50BB71B2D886E1D00D61162 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A56625562CD9248300FC29A8 /* Assets.xcassets */; };
 		A50BB71F2D88703B00D61162 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = A50BB71E2D88703B00D61162 /* Icon.png */; };
@@ -69,41 +53,54 @@
 		A62000092E00400100ABCDEF /* options.js in Resources */ = {isa = PBXBuildFile; fileRef = A60A00082E00100100ABCDEF /* options.js */; };
 		A620000A2E00400100ABCDEF /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = A62000122E00400100ABCDEF /* background.js */; };
 		A620000B2E00400100ABCDEF /* PlusIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = A62000142E00400100ABCDEF /* PlusIcon.png */; };
-
 		A72000012E00400100ABCDEF /* MobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72000132E00400100ABCDEF /* MobileApp.swift */; };
 		A72000022E00400100ABCDEF /* MobileArchiveWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72000142E00400100ABCDEF /* MobileArchiveWriter.swift */; };
 		A72000032E00400100ABCDEF /* ExportStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72000152E00400100ABCDEF /* ExportStore.swift */; };
 		A72000042E00400100ABCDEF /* PlusEntitlement.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62000102E00400100ABCDEF /* PlusEntitlement.swift */; };
 		A72000052E00400100ABCDEF /* StoreKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62000112E00400100ABCDEF /* StoreKitManager.swift */; };
 		A72000062E00400100ABCDEF /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A566257A2CD9248300FC29A8 /* SafariWebExtensionHandler.swift */; };
-		A72000072E00400100ABCDEF /* Extension ExportStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72000152E00400100ABCDEF /* ExportStore.swift */; };
-		A72000082E00400100ABCDEF /* Extension PlusEntitlement.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62000102E00400100ABCDEF /* PlusEntitlement.swift */; };
-		A72000092E00400100ABCDEF /* MobileApp assets in Resources */ = {isa = PBXBuildFile; fileRef = A72000172E00400100ABCDEF /* Mobile Assets.xcassets */; };
-		A720000A2E00400100ABCDEF /* App PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A72000182E00400100ABCDEF /* PrivacyInfo.xcprivacy */; };
-		A720000B2E00400100ABCDEF /* Extension manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = A72000192E00400100ABCDEF /* Mobile manifest.json */; };
-		A720000C2E00400100ABCDEF /* Extension icons in Resources */ = {isa = PBXBuildFile; fileRef = A720001A2E00400100ABCDEF /* Mobile extension icons */; };
-		A720000D2E00400100ABCDEF /* Extension icon.js in Resources */ = {isa = PBXBuildFile; fileRef = A55B3A812DE651420095EA51 /* icon.js */; };
-		A720000E2E00400100ABCDEF /* Extension conversation-sources.js in Resources */ = {isa = PBXBuildFile; fileRef = A73000032E10000100ABCDEF /* conversation-sources.js */; };
-		A720000F2E00400100ABCDEF /* Extension mobile-export.js in Resources */ = {isa = PBXBuildFile; fileRef = A720001B2E00400100ABCDEF /* mobile-export.js */; };
-		A72000102E00400100ABCDEF /* Extension LogGPT-conv-export.js in Resources */ = {isa = PBXBuildFile; fileRef = A56625972CD9248300FC29A8 /* LogGPT-conv-export.js */; };
-		A72000112E00400100ABCDEF /* Extension background.js in Resources */ = {isa = PBXBuildFile; fileRef = A62000122E00400100ABCDEF /* background.js */; };
-		A72000122E00400100ABCDEF /* Extension options.html in Resources */ = {isa = PBXBuildFile; fileRef = A60A00062E00100100ABCDEF /* options.html */; };
-		A720001C2E00400100ABCDEF /* Extension options.js in Resources */ = {isa = PBXBuildFile; fileRef = A60A00082E00100100ABCDEF /* options.js */; };
-		A720001D2E00400100ABCDEF /* Extension privacy manifest in Resources */ = {isa = PBXBuildFile; fileRef = A72000182E00400100ABCDEF /* PrivacyInfo.xcprivacy */; };
-		A720001E2E00400100ABCDEF /* iOS extension in app */ = {isa = PBXBuildFile; fileRef = A72000212E00400100ABCDEF /* LogGPT iOS Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-
+		A72000072E00400100ABCDEF /* ExportStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72000152E00400100ABCDEF /* ExportStore.swift */; };
+		A72000082E00400100ABCDEF /* PlusEntitlement.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62000102E00400100ABCDEF /* PlusEntitlement.swift */; };
+		A72000092E00400100ABCDEF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A72000172E00400100ABCDEF /* Assets.xcassets */; };
+		A720000A2E00400100ABCDEF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A72000182E00400100ABCDEF /* PrivacyInfo.xcprivacy */; };
+		A720000B2E00400100ABCDEF /* Resources/manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = A72000192E00400100ABCDEF /* Resources/manifest.json */; };
+		A720000C2E00400100ABCDEF /* ../LogGPT Extension/icons in Resources */ = {isa = PBXBuildFile; fileRef = A720001A2E00400100ABCDEF /* ../LogGPT Extension/icons */; };
+		A720000D2E00400100ABCDEF /* icon.js in Resources */ = {isa = PBXBuildFile; fileRef = A55B3A812DE651420095EA51 /* icon.js */; };
+		A720000E2E00400100ABCDEF /* ../conversation-sources.js in Resources */ = {isa = PBXBuildFile; fileRef = A73000032E10000100ABCDEF /* ../conversation-sources.js */; };
+		A720000F2E00400100ABCDEF /* ../../mobile-export.js in Resources */ = {isa = PBXBuildFile; fileRef = A720001B2E00400100ABCDEF /* ../../mobile-export.js */; };
+		A72000102E00400100ABCDEF /* LogGPT-conv-export.js in Resources */ = {isa = PBXBuildFile; fileRef = A56625972CD9248300FC29A8 /* LogGPT-conv-export.js */; };
+		A72000112E00400100ABCDEF /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = A62000122E00400100ABCDEF /* background.js */; };
+		A72000122E00400100ABCDEF /* options.html in Resources */ = {isa = PBXBuildFile; fileRef = A60A00062E00100100ABCDEF /* options.html */; };
+		A720001C2E00400100ABCDEF /* options.js in Resources */ = {isa = PBXBuildFile; fileRef = A60A00082E00100100ABCDEF /* options.js */; };
+		A720001D2E00400100ABCDEF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A72000182E00400100ABCDEF /* PrivacyInfo.xcprivacy */; };
+		A720001E2E00400100ABCDEF /* LogGPT iOS Extension.appex in Embed iOS Extensions */ = {isa = PBXBuildFile; fileRef = A72000212E00400100ABCDEF /* LogGPT iOS Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A73000012E10000100ABCDEF /* ../conversation-sources.js in Resources */ = {isa = PBXBuildFile; fileRef = A73000032E10000100ABCDEF /* ../conversation-sources.js */; };
+		A73000022E10000100ABCDEF /* ../conversation-sources.js in Resources */ = {isa = PBXBuildFile; fileRef = A73000032E10000100ABCDEF /* ../conversation-sources.js */; };
 		A74000012E00400100ABCDEF /* MobileUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A74000022E00400100ABCDEF /* MobileUITests.swift */; };
-		A74000102E00400100ABCDEF /* Local StoreKit configuration in Resources */ = {isa = PBXBuildFile; fileRef = A62000132E00400100ABCDEF /* Configuration.storekit */; };
-
+		A74000102E00400100ABCDEF /* Configuration.storekit in Resources */ = {isa = PBXBuildFile; fileRef = A62000132E00400100ABCDEF /* Configuration.storekit */; };
 		A75000012E00400100ABCDEF /* SaveExportViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A75000062E00400100ABCDEF /* SaveExportViewController.swift */; };
-		A75000022E00400100ABCDEF /* Save action ExportStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72000152E00400100ABCDEF /* ExportStore.swift */; };
-		A75000032E00400100ABCDEF /* Save action MobileArchiveWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72000142E00400100ABCDEF /* MobileArchiveWriter.swift */; };
-		A75000042E00400100ABCDEF /* Save action PlusEntitlement.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62000102E00400100ABCDEF /* PlusEntitlement.swift */; };
-		A75000052E00400100ABCDEF /* Save action privacy manifest in Resources */ = {isa = PBXBuildFile; fileRef = A72000182E00400100ABCDEF /* PrivacyInfo.xcprivacy */; };
-		A75000092E00400100ABCDEF /* Save action in app */ = {isa = PBXBuildFile; fileRef = A75000082E00400100ABCDEF /* Save LogGPT Export.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		A75000192E00400100ABCDEF /* Save action MobileExportDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = A750001C2E00400100ABCDEF /* MobileExportDestination.swift */; };
-		A750001A2E00400100ABCDEF /* Web extension MobileExportDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = A750001C2E00400100ABCDEF /* MobileExportDestination.swift */; };
-		A750001B2E00400100ABCDEF /* Web extension MobileArchiveWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72000142E00400100ABCDEF /* MobileArchiveWriter.swift */; };
+		A75000022E00400100ABCDEF /* ExportStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72000152E00400100ABCDEF /* ExportStore.swift */; };
+		A75000032E00400100ABCDEF /* MobileArchiveWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72000142E00400100ABCDEF /* MobileArchiveWriter.swift */; };
+		A75000042E00400100ABCDEF /* PlusEntitlement.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62000102E00400100ABCDEF /* PlusEntitlement.swift */; };
+		A75000052E00400100ABCDEF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A72000182E00400100ABCDEF /* PrivacyInfo.xcprivacy */; };
+		A75000092E00400100ABCDEF /* Save LogGPT Export.appex in Embed iOS Extensions */ = {isa = PBXBuildFile; fileRef = A75000082E00400100ABCDEF /* Save LogGPT Export.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A75000192E00400100ABCDEF /* MobileExportDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = A750001C2E00400100ABCDEF /* MobileExportDestination.swift */; };
+		A750001A2E00400100ABCDEF /* MobileExportDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = A750001C2E00400100ABCDEF /* MobileExportDestination.swift */; };
+		A750001B2E00400100ABCDEF /* MobileArchiveWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72000142E00400100ABCDEF /* MobileArchiveWriter.swift */; };
+		A990002B2E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000032E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings */; };
+		A990002C2E17000100ABCDEF /* LogGPT/Resources/MacInterface.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000042E17000100ABCDEF /* LogGPT/Resources/MacInterface.xcstrings */; };
+		A99000332E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000032E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings */; };
+		A99000342E17000100ABCDEF /* LogGPT/Resources/MacInterface.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000042E17000100ABCDEF /* LogGPT/Resources/MacInterface.xcstrings */; };
+		A99000392E17000100ABCDEF /* ../localization.js in Resources */ = {isa = PBXBuildFile; fileRef = A99000012E17000100ABCDEF /* ../localization.js */; };
+		A990003A2E17000100ABCDEF /* ../_locales in Resources */ = {isa = PBXBuildFile; fileRef = A99000022E17000100ABCDEF /* ../_locales */; };
+		A99000412E17000100ABCDEF /* ../localization.js in Resources */ = {isa = PBXBuildFile; fileRef = A99000012E17000100ABCDEF /* ../localization.js */; };
+		A99000422E17000100ABCDEF /* ../_locales in Resources */ = {isa = PBXBuildFile; fileRef = A99000022E17000100ABCDEF /* ../_locales */; };
+		A990004B2E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000032E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings */; };
+		A99000512E17000100ABCDEF /* ../localization.js in Resources */ = {isa = PBXBuildFile; fileRef = A99000012E17000100ABCDEF /* ../localization.js */; };
+		A99000522E17000100ABCDEF /* ../_locales in Resources */ = {isa = PBXBuildFile; fileRef = A99000022E17000100ABCDEF /* ../_locales */; };
+		A99000532E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000032E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings */; };
+		A990005B2E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000032E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings */; };
+		A990005D2E17000100ABCDEF /* Mobile/InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A99000052E17000100ABCDEF /* Mobile/InfoPlist.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -135,13 +132,26 @@
 			remoteGlobalIDString = A61000422E00200100ABCDEF;
 			remoteInfo = "LogGPT Plus Extension";
 		};
-
-		A74000082E00400100ABCDEF /* iOS app test proxy */ = {
+		A72000292E00400100ABCDEF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A566253A2CD9248200FC29A8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A720002B2E00400100ABCDEF;
+			remoteInfo = "LogGPT iOS Extension";
+		};
+		A74000082E00400100ABCDEF /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = A566253A2CD9248200FC29A8 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = A720002C2E00400100ABCDEF;
 			remoteInfo = "LogGPT iOS";
+		};
+		A75000152E00400100ABCDEF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A566253A2CD9248200FC29A8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A75000102E00400100ABCDEF;
+			remoteInfo = "Save LogGPT Export";
 		};
 /* End PBXContainerItemProxy section */
 
@@ -168,15 +178,14 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-
 		A72000242E00400100ABCDEF /* Embed iOS Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				A75000092E00400100ABCDEF /* Save action in app */,
-				A720001E2E00400100ABCDEF /* iOS extension in app */,
+				A75000092E00400100ABCDEF /* Save LogGPT Export.appex in Embed iOS Extensions */,
+				A720001E2E00400100ABCDEF /* LogGPT iOS Extension.appex in Embed iOS Extensions */,
 			);
 			name = "Embed iOS Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -184,18 +193,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		A99000102E17000100ABCDEF /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Main.strings; sourceTree = "<group>"; };
-		A99000112E17000100ABCDEF /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Main.strings; sourceTree = "<group>"; };
-		A99000122E17000100ABCDEF /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Main.strings; sourceTree = "<group>"; };
-		A99000132E17000100ABCDEF /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Main.strings; sourceTree = "<group>"; };
-		A99000142E17000100ABCDEF /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Main.strings; sourceTree = "<group>"; };
-		A99000152E17000100ABCDEF /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/Main.strings; sourceTree = "<group>"; };
-		A99000012E17000100ABCDEF /* localization.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = ../localization.js; sourceTree = SOURCE_ROOT; };
-		A99000022E17000100ABCDEF /* _locales */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ../_locales; sourceTree = SOURCE_ROOT; };
-		A99000032E17000100ABCDEF /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = LogGPT/Resources/Localizable.xcstrings; sourceTree = SOURCE_ROOT; };
-		A99000042E17000100ABCDEF /* MacInterface.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = LogGPT/Resources/MacInterface.xcstrings; sourceTree = SOURCE_ROOT; };
-		A99000052E17000100ABCDEF /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Mobile/InfoPlist.xcstrings; sourceTree = SOURCE_ROOT; };
-		A73000032E10000100ABCDEF /* conversation-sources.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../conversation-sources.js"; sourceTree = SOURCE_ROOT; };
 		A50BB7192D886B6B00D61162 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../manifest.json; sourceTree = SOURCE_ROOT; };
 		A50BB71E2D88703B00D61162 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
 		A5395FCF2DD53F67006FB261 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; path = icons; sourceTree = "<group>"; };
@@ -241,28 +238,37 @@
 		A62000122E00400100ABCDEF /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = ../../background.js; sourceTree = "<group>"; };
 		A62000132E00400100ABCDEF /* Configuration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Configuration.storekit; sourceTree = "<group>"; };
 		A62000142E00400100ABCDEF /* PlusIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = PlusIcon.png; path = "LogGPT Plus Resources/PlusIcon.png"; sourceTree = SOURCE_ROOT; };
-
 		A72000132E00400100ABCDEF /* MobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileApp.swift; sourceTree = "<group>"; };
 		A72000142E00400100ABCDEF /* MobileArchiveWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileArchiveWriter.swift; sourceTree = "<group>"; };
 		A72000152E00400100ABCDEF /* ExportStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportStore.swift; sourceTree = "<group>"; };
 		A72000162E00400100ABCDEF /* Mobile.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Mobile.entitlements; sourceTree = "<group>"; };
-		A72000172E00400100ABCDEF /* Mobile Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A72000172E00400100ABCDEF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A72000182E00400100ABCDEF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		A72000192E00400100ABCDEF /* Mobile manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Resources/manifest.json; sourceTree = "<group>"; };
-		A720001A2E00400100ABCDEF /* Mobile extension icons */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "../LogGPT Extension/icons"; sourceTree = "<group>"; };
-		A720001B2E00400100ABCDEF /* mobile-export.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = ../../mobile-export.js; sourceTree = "<group>"; };
+		A72000192E00400100ABCDEF /* Resources/manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Resources/manifest.json; sourceTree = "<group>"; };
+		A720001A2E00400100ABCDEF /* ../LogGPT Extension/icons */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "../LogGPT Extension/icons"; sourceTree = "<group>"; };
+		A720001B2E00400100ABCDEF /* ../../mobile-export.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../../mobile-export.js"; sourceTree = "<group>"; };
 		A720001F2E00400100ABCDEF /* AppInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = AppInfo.plist; sourceTree = "<group>"; };
 		A72000202E00400100ABCDEF /* ExtensionInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = ExtensionInfo.plist; sourceTree = "<group>"; };
-		A72000222E00400100ABCDEF /* LogGPT iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "LogGPT iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A72000212E00400100ABCDEF /* LogGPT iOS Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "LogGPT iOS Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
-
+		A72000222E00400100ABCDEF /* LogGPT iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "LogGPT iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A73000032E10000100ABCDEF /* ../conversation-sources.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../conversation-sources.js"; sourceTree = SOURCE_ROOT; };
 		A74000022E00400100ABCDEF /* MobileUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileUITests.swift; sourceTree = "<group>"; };
-		A74000032E00400100ABCDEF /* LogGPTMobileUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LogGPTMobileUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-
+		A74000032E00400100ABCDEF /* LogGPTMobileUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; name = LogGPTMobileUITests.xctest; path = "LogGPT iOS UI Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A75000062E00400100ABCDEF /* SaveExportViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveExportViewController.swift; sourceTree = "<group>"; };
 		A75000072E00400100ABCDEF /* SaveExportInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = SaveExportInfo.plist; sourceTree = "<group>"; };
 		A75000082E00400100ABCDEF /* Save LogGPT Export.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Save LogGPT Export.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A750001C2E00400100ABCDEF /* MobileExportDestination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileExportDestination.swift; sourceTree = "<group>"; };
+		A99000012E17000100ABCDEF /* ../localization.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = ../localization.js; sourceTree = SOURCE_ROOT; };
+		A99000022E17000100ABCDEF /* ../_locales */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ../_locales; sourceTree = SOURCE_ROOT; };
+		A99000032E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = LogGPT/Resources/Localizable.xcstrings; sourceTree = SOURCE_ROOT; };
+		A99000042E17000100ABCDEF /* LogGPT/Resources/MacInterface.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = LogGPT/Resources/MacInterface.xcstrings; sourceTree = SOURCE_ROOT; };
+		A99000052E17000100ABCDEF /* Mobile/InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Mobile/InfoPlist.xcstrings; sourceTree = SOURCE_ROOT; };
+		A99000102E17000100ABCDEF /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Main.strings; sourceTree = "<group>"; };
+		A99000112E17000100ABCDEF /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Main.strings; sourceTree = "<group>"; };
+		A99000122E17000100ABCDEF /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Main.strings; sourceTree = "<group>"; };
+		A99000132E17000100ABCDEF /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Main.strings; sourceTree = "<group>"; };
+		A99000142E17000100ABCDEF /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Main.strings; sourceTree = "<group>"; };
+		A99000152E17000100ABCDEF /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/Main.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -308,11 +314,34 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-
-		A720002D2E00400100ABCDEF /* iOS app frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		A720002F2E00400100ABCDEF /* iOS extension frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-
-		A75000122E00400100ABCDEF /* Save action frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A720002D2E00400100ABCDEF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A720002F2E00400100ABCDEF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A74000062E00400100ABCDEF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A75000122E00400100ABCDEF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -416,17 +445,17 @@
 				A50BB7192D886B6B00D61162 /* manifest.json */,
 				A55B3A812DE651420095EA51 /* icon.js */,
 				A56625972CD9248300FC29A8 /* LogGPT-conv-export.js */,
-				A73000032E10000100ABCDEF /* conversation-sources.js */,
+				A73000032E10000100ABCDEF /* ../conversation-sources.js */,
 				A56625982CD9248300FC29A8 /* manifest-v3.json */,
 				A56625992CD9248300FC29A8 /* manifest-v2.json */,
 				A60A00022E00100100ABCDEF /* manifest-v3-plus.json */,
 				A60A00042E00100100ABCDEF /* manifest-v2-plus.json */,
 				A60A00062E00100100ABCDEF /* options.html */,
-				A99000012E17000100ABCDEF /* localization.js */,
-				A99000022E17000100ABCDEF /* _locales */,
-				A99000032E17000100ABCDEF /* Localizable.xcstrings */,
-				A99000042E17000100ABCDEF /* MacInterface.xcstrings */,
-				A99000052E17000100ABCDEF /* InfoPlist.xcstrings */,
+				A99000012E17000100ABCDEF /* ../localization.js */,
+				A99000022E17000100ABCDEF /* ../_locales */,
+				A99000032E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings */,
+				A99000042E17000100ABCDEF /* LogGPT/Resources/MacInterface.xcstrings */,
+				A99000052E17000100ABCDEF /* Mobile/InfoPlist.xcstrings */,
 				A60A00082E00100100ABCDEF /* options.js */,
 				A62000122E00400100ABCDEF /* background.js */,
 				A61000202E00200100ABCDEF /* LogGPT Plus Extension/Resources/manifest.json */,
@@ -444,7 +473,6 @@
 			name = "Recovered References";
 			sourceTree = "<group>";
 		};
-
 		A72000232E00400100ABCDEF /* Mobile */ = {
 			isa = PBXGroup;
 			children = (
@@ -452,11 +480,11 @@
 				A72000142E00400100ABCDEF /* MobileArchiveWriter.swift */,
 				A72000152E00400100ABCDEF /* ExportStore.swift */,
 				A72000162E00400100ABCDEF /* Mobile.entitlements */,
-				A72000172E00400100ABCDEF /* Mobile Assets.xcassets */,
+				A72000172E00400100ABCDEF /* Assets.xcassets */,
 				A72000182E00400100ABCDEF /* PrivacyInfo.xcprivacy */,
-				A72000192E00400100ABCDEF /* Mobile manifest.json */,
-				A720001A2E00400100ABCDEF /* Mobile extension icons */,
-				A720001B2E00400100ABCDEF /* mobile-export.js */,
+				A72000192E00400100ABCDEF /* Resources/manifest.json */,
+				A720001A2E00400100ABCDEF /* ../LogGPT Extension/icons */,
+				A720001B2E00400100ABCDEF /* ../../mobile-export.js */,
 				A720001F2E00400100ABCDEF /* AppInfo.plist */,
 				A750001C2E00400100ABCDEF /* MobileExportDestination.swift */,
 				A75000062E00400100ABCDEF /* SaveExportViewController.swift */,
@@ -466,10 +494,11 @@
 			path = Mobile;
 			sourceTree = "<group>";
 		};
-
 		A74000042E00400100ABCDEF /* MobileUITests */ = {
 			isa = PBXGroup;
-			children = (A74000022E00400100ABCDEF /* MobileUITests.swift */, );
+			children = (
+				A74000022E00400100ABCDEF /* MobileUITests.swift */,
+			);
 			path = MobileUITests;
 			sourceTree = "<group>";
 		};
@@ -596,68 +625,73 @@
 			productReference = A61000222E00200100ABCDEF /* LogGPT Plus Extension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-
+		A720002B2E00400100ABCDEF /* LogGPT iOS Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A72000332E00400100ABCDEF /* Build configuration list for PBXNativeTarget "LogGPT iOS Extension" */;
+			buildPhases = (
+				A72000282E00400100ABCDEF /* Sources */,
+				A720002F2E00400100ABCDEF /* Frameworks */,
+				A72000262E00400100ABCDEF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "LogGPT iOS Extension";
+			productName = "LogGPT iOS Extension";
+			productReference = A72000212E00400100ABCDEF /* LogGPT iOS Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		A720002C2E00400100ABCDEF /* LogGPT iOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A72000322E00400100ABCDEF /* iOS app configs */;
+			buildConfigurationList = A72000322E00400100ABCDEF /* Build configuration list for PBXNativeTarget "LogGPT iOS" */;
 			buildPhases = (
-				A72000272E00400100ABCDEF /* iOS app sources */,
-				A720002D2E00400100ABCDEF /* iOS app frameworks */,
-				A72000252E00400100ABCDEF /* iOS app resources */,
+				A72000272E00400100ABCDEF /* Sources */,
+				A720002D2E00400100ABCDEF /* Frameworks */,
+				A72000252E00400100ABCDEF /* Resources */,
 				A72000242E00400100ABCDEF /* Embed iOS Extensions */,
 			);
-			buildRules = ();
+			buildRules = (
+			);
 			dependencies = (
-				A75000142E00400100ABCDEF /* Save action dependency */,
-				A720002A2E00400100ABCDEF /* iOS Extension dependency */,
+				A75000142E00400100ABCDEF /* PBXTargetDependency */,
+				A720002A2E00400100ABCDEF /* PBXTargetDependency */,
 			);
 			name = "LogGPT iOS";
 			productName = "LogGPT iOS";
 			productReference = A72000222E00400100ABCDEF /* LogGPT iOS.app */;
 			productType = "com.apple.product-type.application";
 		};
-		A720002B2E00400100ABCDEF /* LogGPT iOS Extension */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = A72000332E00400100ABCDEF /* iOS extension configs */;
-			buildPhases = (
-				A72000282E00400100ABCDEF /* iOS extension sources */,
-				A720002F2E00400100ABCDEF /* iOS extension frameworks */,
-				A72000262E00400100ABCDEF /* iOS extension resources */,
-			);
-			buildRules = ();
-			dependencies = ();
-			name = "LogGPT iOS Extension";
-			productName = "LogGPT iOS Extension";
-			productReference = A72000212E00400100ABCDEF /* LogGPT iOS Extension.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
-
 		A740000A2E00400100ABCDEF /* LogGPT iOS UI Tests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A740000B2E00400100ABCDEF /* iOS UI test configs */;
+			buildConfigurationList = A740000B2E00400100ABCDEF /* Build configuration list for PBXNativeTarget "LogGPT iOS UI Tests" */;
 			buildPhases = (
-				A74000052E00400100ABCDEF /* Mobile UI test sources */,
-				A74000062E00400100ABCDEF /* Mobile UI test frameworks */,
-				A74000072E00400100ABCDEF /* Mobile UI test resources */,
+				A74000052E00400100ABCDEF /* Sources */,
+				A74000062E00400100ABCDEF /* Frameworks */,
+				A74000072E00400100ABCDEF /* Resources */,
 			);
-			buildRules = ();
-			dependencies = (A74000092E00400100ABCDEF /* iOS app test dependency */, );
+			buildRules = (
+			);
+			dependencies = (
+				A74000092E00400100ABCDEF /* PBXTargetDependency */,
+			);
 			name = "LogGPT iOS UI Tests";
 			productName = "LogGPT iOS UI Tests";
 			productReference = A74000032E00400100ABCDEF /* LogGPTMobileUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
-
 		A75000102E00400100ABCDEF /* Save LogGPT Export */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A75000162E00400100ABCDEF /* Save action configs */;
+			buildConfigurationList = A75000162E00400100ABCDEF /* Build configuration list for PBXNativeTarget "Save LogGPT Export" */;
 			buildPhases = (
-				A75000112E00400100ABCDEF /* Save action sources */,
-				A75000122E00400100ABCDEF /* Save action frameworks */,
-				A75000132E00400100ABCDEF /* Save action resources */,
+				A75000112E00400100ABCDEF /* Sources */,
+				A75000122E00400100ABCDEF /* Frameworks */,
+				A75000132E00400100ABCDEF /* Resources */,
 			);
-			buildRules = ();
-			dependencies = ();
+			buildRules = (
+			);
+			dependencies = (
+			);
 			name = "Save LogGPT Export";
 			productName = "Save LogGPT Export";
 			productReference = A75000082E00400100ABCDEF /* Save LogGPT Export.appex */;
@@ -665,31 +699,13 @@
 		};
 /* End PBXNativeTarget section */
 
-
-/* Begin PBXContainerItemProxy section (iOS targets) */
-		A72000292E00400100ABCDEF /* Extension target proxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A566253A2CD9248200FC29A8 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = A720002B2E00400100ABCDEF;
-			remoteInfo = "LogGPT iOS Extension";
-		};
-
-		A75000152E00400100ABCDEF /* Save action proxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A566253A2CD9248200FC29A8 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = A75000102E00400100ABCDEF;
-			remoteInfo = "Save LogGPT Export";
-		};
-/* End PBXContainerItemProxy section */
 /* Begin PBXProject section */
 		A566253A2CD9248200FC29A8 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1610;
-				LastUpgradeCheck = 2700;
+				LastUpgradeCheck = 2730;
 				TargetAttributes = {
 					A56625412CD9248200FC29A8 = {
 						CreatedOnToolsVersion = 16.1;
@@ -711,10 +727,19 @@
 					A61000422E00200100ABCDEF = {
 						CreatedOnToolsVersion = 16.1;
 					};
-					A720002C2E00400100ABCDEF = { CreatedOnToolsVersion = 27.2; };
-					A720002B2E00400100ABCDEF = { CreatedOnToolsVersion = 27.2; };
-					A75000102E00400100ABCDEF = { CreatedOnToolsVersion = 27.2; };
-					A740000A2E00400100ABCDEF = { CreatedOnToolsVersion = 27.2; TestTargetID = A720002C2E00400100ABCDEF; };
+					A720002B2E00400100ABCDEF = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					A720002C2E00400100ABCDEF = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					A740000A2E00400100ABCDEF = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = A720002C2E00400100ABCDEF;
+					};
+					A75000102E00400100ABCDEF = {
+						CreatedOnToolsVersion = 27.2;
+					};
 				};
 			};
 			buildConfigurationList = A566253D2CD9248200FC29A8 /* Build configuration list for PBXProject "LogGPT" */;
@@ -756,8 +781,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A990002B2E17000100ABCDEF /* Localizable.xcstrings in Resources */,
-				A990002C2E17000100ABCDEF /* MacInterface.xcstrings in Resources */,
+				A990002B2E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings in Resources */,
+				A990002C2E17000100ABCDEF /* LogGPT/Resources/MacInterface.xcstrings in Resources */,
 				A56625552CD9248200FC29A8 /* Main.storyboard in Resources */,
 				A56625502CD9248200FC29A8 /* Script.js in Resources */,
 				A566254A2CD9248200FC29A8 /* Main.html in Resources */,
@@ -786,10 +811,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A99000392E17000100ABCDEF /* localization.js in Resources */,
-				A990003A2E17000100ABCDEF /* _locales in Resources */,
+				A99000392E17000100ABCDEF /* ../localization.js in Resources */,
+				A990003A2E17000100ABCDEF /* ../_locales in Resources */,
 				A56625A32CD9248300FC29A8 /* LogGPT-conv-export.js in Resources */,
-				A73000012E10000100ABCDEF /* conversation-sources.js in Resources */,
+				A73000012E10000100ABCDEF /* ../conversation-sources.js in Resources */,
 				A50BB71A2D886B6B00D61162 /* manifest.json in Resources */,
 				A5395FD02DD53F67006FB261 /* icons in Resources */,
 				A55B3A822DE651420095EA51 /* icon.js in Resources */,
@@ -804,8 +829,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A99000332E17000100ABCDEF /* Localizable.xcstrings in Resources */,
-				A99000342E17000100ABCDEF /* MacInterface.xcstrings in Resources */,
+				A99000332E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings in Resources */,
+				A99000342E17000100ABCDEF /* LogGPT/Resources/MacInterface.xcstrings in Resources */,
 				A61000032E00200100ABCDEF /* Main.storyboard in Resources */,
 				A61000042E00200100ABCDEF /* Assets.xcassets in Resources */,
 				A61000052E00200100ABCDEF /* Main.html in Resources */,
@@ -819,10 +844,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A99000412E17000100ABCDEF /* localization.js in Resources */,
-				A99000422E17000100ABCDEF /* _locales in Resources */,
+				A99000412E17000100ABCDEF /* ../localization.js in Resources */,
+				A99000422E17000100ABCDEF /* ../_locales in Resources */,
 				A610000A2E00200100ABCDEF /* LogGPT-conv-export.js in Resources */,
-				A73000022E10000100ABCDEF /* conversation-sources.js in Resources */,
+				A73000022E10000100ABCDEF /* ../conversation-sources.js in Resources */,
 				A610000B2E00200100ABCDEF /* LogGPT Plus Extension/Resources/manifest.json in Resources */,
 				A610000C2E00200100ABCDEF /* LogGPT Plus Extension/Resources/icons in Resources */,
 				A610000D2E00200100ABCDEF /* icon.js in Resources */,
@@ -833,39 +858,54 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-
-		A72000252E00400100ABCDEF /* iOS app resources */ = {
+		A72000252E00400100ABCDEF /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A990004B2E17000100ABCDEF /* Localizable.xcstrings in Resources */,
-				A72000092E00400100ABCDEF /* MobileApp assets in Resources */,
-				A720000A2E00400100ABCDEF /* App PrivacyInfo.xcprivacy in Resources */,
+				A990004B2E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings in Resources */,
+				A72000092E00400100ABCDEF /* Assets.xcassets in Resources */,
+				A720000A2E00400100ABCDEF /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A72000262E00400100ABCDEF /* iOS extension resources */ = {
+		A72000262E00400100ABCDEF /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A99000512E17000100ABCDEF /* localization.js in Resources */,
-				A99000522E17000100ABCDEF /* _locales in Resources */,
-				A99000532E17000100ABCDEF /* Localizable.xcstrings in Resources */,
-				A720000B2E00400100ABCDEF /* Extension manifest.json in Resources */,
-				A720000C2E00400100ABCDEF /* Extension icons in Resources */,
-				A720000D2E00400100ABCDEF /* Extension icon.js in Resources */,
-				A720000E2E00400100ABCDEF /* Extension conversation-sources.js in Resources */,
-				A720000F2E00400100ABCDEF /* Extension mobile-export.js in Resources */,
-				A72000102E00400100ABCDEF /* Extension LogGPT-conv-export.js in Resources */,
-				A72000112E00400100ABCDEF /* Extension background.js in Resources */,
-				A72000122E00400100ABCDEF /* Extension options.html in Resources */,
-				A720001C2E00400100ABCDEF /* Extension options.js in Resources */,
-				A720001D2E00400100ABCDEF /* Extension privacy manifest in Resources */,
+				A99000512E17000100ABCDEF /* ../localization.js in Resources */,
+				A99000522E17000100ABCDEF /* ../_locales in Resources */,
+				A99000532E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings in Resources */,
+				A720000B2E00400100ABCDEF /* Resources/manifest.json in Resources */,
+				A720000C2E00400100ABCDEF /* ../LogGPT Extension/icons in Resources */,
+				A720000D2E00400100ABCDEF /* icon.js in Resources */,
+				A720000E2E00400100ABCDEF /* ../conversation-sources.js in Resources */,
+				A720000F2E00400100ABCDEF /* ../../mobile-export.js in Resources */,
+				A72000102E00400100ABCDEF /* LogGPT-conv-export.js in Resources */,
+				A72000112E00400100ABCDEF /* background.js in Resources */,
+				A72000122E00400100ABCDEF /* options.html in Resources */,
+				A720001C2E00400100ABCDEF /* options.js in Resources */,
+				A720001D2E00400100ABCDEF /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-
-		A75000132E00400100ABCDEF /* Save action resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ( A990005B2E17000100ABCDEF /* Localizable.xcstrings in Resources */, A990005D2E17000100ABCDEF /* InfoPlist.xcstrings in Resources */,A75000052E00400100ABCDEF /* Save action privacy manifest in Resources */, ); runOnlyForDeploymentPostprocessing = 0; };
+		A74000072E00400100ABCDEF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A74000102E00400100ABCDEF /* Configuration.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A75000132E00400100ABCDEF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A990005B2E17000100ABCDEF /* LogGPT/Resources/Localizable.xcstrings in Resources */,
+				A990005D2E17000100ABCDEF /* Mobile/InfoPlist.xcstrings in Resources */,
+				A75000052E00400100ABCDEF /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -926,8 +966,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-
-		A72000272E00400100ABCDEF /* iOS app sources */ = {
+		A72000272E00400100ABCDEF /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -939,37 +978,35 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A72000282E00400100ABCDEF /* iOS extension sources */ = {
+		A72000282E00400100ABCDEF /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A750001A2E00400100ABCDEF /* Web extension MobileExportDestination.swift in Sources */,
-				A750001B2E00400100ABCDEF /* Web extension MobileArchiveWriter.swift in Sources */,
+				A750001A2E00400100ABCDEF /* MobileExportDestination.swift in Sources */,
+				A750001B2E00400100ABCDEF /* MobileArchiveWriter.swift in Sources */,
 				A72000062E00400100ABCDEF /* SafariWebExtensionHandler.swift in Sources */,
-				A72000072E00400100ABCDEF /* Extension ExportStore.swift in Sources */,
-				A72000082E00400100ABCDEF /* Extension PlusEntitlement.swift in Sources */,
+				A72000072E00400100ABCDEF /* ExportStore.swift in Sources */,
+				A72000082E00400100ABCDEF /* PlusEntitlement.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-
-		A74000052E00400100ABCDEF /* Mobile UI test sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (A74000012E00400100ABCDEF /* MobileUITests.swift in Sources */, );
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		A74000062E00400100ABCDEF /* Mobile UI test frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		A74000072E00400100ABCDEF /* Mobile UI test resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A74000102E00400100ABCDEF /* Local StoreKit configuration in Resources */, ); runOnlyForDeploymentPostprocessing = 0; };
-
-		A75000112E00400100ABCDEF /* Save action sources */ = {
+		A74000052E00400100ABCDEF /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A75000192E00400100ABCDEF /* Save action MobileExportDestination.swift in Sources */,
+				A74000012E00400100ABCDEF /* MobileUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A75000112E00400100ABCDEF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A75000192E00400100ABCDEF /* MobileExportDestination.swift in Sources */,
 				A75000012E00400100ABCDEF /* SaveExportViewController.swift in Sources */,
-				A75000022E00400100ABCDEF /* Save action ExportStore.swift in Sources */,
-				A75000032E00400100ABCDEF /* Save action MobileArchiveWriter.swift in Sources */,
-				A75000042E00400100ABCDEF /* Save action PlusEntitlement.swift in Sources */,
+				A75000022E00400100ABCDEF /* ExportStore.swift in Sources */,
+				A75000032E00400100ABCDEF /* MobileArchiveWriter.swift in Sources */,
+				A75000042E00400100ABCDEF /* PlusEntitlement.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -996,23 +1033,20 @@
 			target = A61000422E00200100ABCDEF /* LogGPT Plus Extension */;
 			targetProxy = A61000232E00200100ABCDEF /* PBXContainerItemProxy */;
 		};
-
-		A720002A2E00400100ABCDEF /* iOS Extension dependency */ = {
+		A720002A2E00400100ABCDEF /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = A720002B2E00400100ABCDEF /* LogGPT iOS Extension */;
-			targetProxy = A72000292E00400100ABCDEF /* Extension target proxy */;
+			targetProxy = A72000292E00400100ABCDEF /* PBXContainerItemProxy */;
 		};
-
-		A74000092E00400100ABCDEF /* iOS app test dependency */ = {
+		A74000092E00400100ABCDEF /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = A720002C2E00400100ABCDEF /* LogGPT iOS */;
-			targetProxy = A74000082E00400100ABCDEF /* iOS app test proxy */;
+			targetProxy = A74000082E00400100ABCDEF /* PBXContainerItemProxy */;
 		};
-
-		A75000142E00400100ABCDEF /* Save action dependency */ = {
+		A75000142E00400100ABCDEF /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = A75000102E00400100ABCDEF /* Save LogGPT Export */;
-			targetProxy = A75000152E00400100ABCDEF /* Save action proxy */;
+			targetProxy = A75000152E00400100ABCDEF /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1041,10 +1075,6 @@
 		};
 /* End PBXVariantGroup section */
 
-
-/* Begin XCConfigurationList section (iOS targets) */
-		A72000322E00400100ABCDEF /* iOS app configs */ = {isa = XCConfigurationList; buildConfigurations = (A72000342E00400100ABCDEF, A72000352E00400100ABCDEF, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-		A72000332E00400100ABCDEF /* iOS extension configs */ = {isa = XCConfigurationList; buildConfigurations = (A72000362E00400100ABCDEF, A72000372E00400100ABCDEF, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 /* Begin XCBuildConfiguration section */
 		A566257E2CD9248300FC29A8 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -1519,146 +1549,174 @@
 			};
 			name = Release;
 		};
-
-		A72000342E00400100ABCDEF /* iOS app Debug */ = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
-			ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconPlus;
-			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-			CODE_SIGN_ENTITLEMENTS = Mobile/Mobile.entitlements;
-			CODE_SIGN_STYLE = Automatic;
-			DEVELOPMENT_TEAM = 69H57JTW3S;
-			GENERATE_INFOPLIST_FILE = YES;
-			INFOPLIST_FILE = Mobile/AppInfo.plist;
-			IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-			PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT;
-			PRODUCT_NAME = "$(TARGET_NAME)";
-			SDKROOT = iphoneos;
-			SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-			SWIFT_VERSION = 5.0;
-			TARGETED_DEVICE_FAMILY = "1,2";
-			SUPPORTS_MACCATALYST = NO;
-			REGISTER_APP_GROUPS = YES;
-			CODE_SIGN_IDENTITY = "Apple Development";
-		}; };
-		A72000352E00400100ABCDEF /* iOS app Release */ = {isa = XCBuildConfiguration; name = Release; buildSettings = {
-			ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconPlus;
-			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-			CODE_SIGN_ENTITLEMENTS = Mobile/Mobile.entitlements;
-			CODE_SIGN_STYLE = Automatic;
-			DEVELOPMENT_TEAM = 69H57JTW3S;
-			GENERATE_INFOPLIST_FILE = YES;
-			INFOPLIST_FILE = Mobile/AppInfo.plist;
-			IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-			PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT;
-			PRODUCT_NAME = "$(TARGET_NAME)";
-			SDKROOT = iphoneos;
-			SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-			SWIFT_VERSION = 5.0;
-			TARGETED_DEVICE_FAMILY = "1,2";
-			SUPPORTS_MACCATALYST = NO;
-			REGISTER_APP_GROUPS = YES;
-			CODE_SIGN_IDENTITY = "Apple Development";
-		}; };
-		A72000362E00400100ABCDEF /* iOS extension Debug */ = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
-			CODE_SIGN_ENTITLEMENTS = Mobile/Mobile.entitlements;
-			CODE_SIGN_STYLE = Automatic;
-			DEVELOPMENT_TEAM = 69H57JTW3S;
-			GENERATE_INFOPLIST_FILE = YES;
-			INFOPLIST_FILE = Mobile/ExtensionInfo.plist;
-			IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-			PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.Extension;
-			PRODUCT_NAME = "$(TARGET_NAME)";
-			SDKROOT = iphoneos;
-			SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-			SWIFT_VERSION = 5.0;
-			TARGETED_DEVICE_FAMILY = "1,2";
-			APPLICATION_EXTENSION_API_ONLY = YES;
-			SKIP_INSTALL = YES;
-			REGISTER_APP_GROUPS = YES;
-			CODE_SIGN_IDENTITY = "Apple Development";
-		}; };
-		A72000372E00400100ABCDEF /* iOS extension Release */ = {isa = XCBuildConfiguration; name = Release; buildSettings = {
-			CODE_SIGN_ENTITLEMENTS = Mobile/Mobile.entitlements;
-			CODE_SIGN_STYLE = Automatic;
-			DEVELOPMENT_TEAM = 69H57JTW3S;
-			GENERATE_INFOPLIST_FILE = YES;
-			INFOPLIST_FILE = Mobile/ExtensionInfo.plist;
-			IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-			PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.Extension;
-			PRODUCT_NAME = "$(TARGET_NAME)";
-			SDKROOT = iphoneos;
-			SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-			SWIFT_VERSION = 5.0;
-			TARGETED_DEVICE_FAMILY = "1,2";
-			APPLICATION_EXTENSION_API_ONLY = YES;
-			SKIP_INSTALL = YES;
-			REGISTER_APP_GROUPS = YES;
-			CODE_SIGN_IDENTITY = "Apple Development";
-		}; };
-
-		A740000C2E00400100ABCDEF /* iOS UI test Debug */ = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
-			CODE_SIGN_STYLE = Automatic;
-			DEVELOPMENT_TEAM = 69H57JTW3S;
-			GENERATE_INFOPLIST_FILE = YES;
-			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-			PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.MobileUITests;
-			PRODUCT_NAME = "$(TARGET_NAME)";
-			SDKROOT = iphoneos;
-			SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-			SWIFT_VERSION = 5.0;
-			TARGETED_DEVICE_FAMILY = "1,2";
-			TEST_TARGET_NAME = "LogGPT iOS";
-		}; };
-		A740000D2E00400100ABCDEF /* iOS UI test Release */ = {isa = XCBuildConfiguration; name = Release; buildSettings = {
-			CODE_SIGN_STYLE = Automatic;
-			DEVELOPMENT_TEAM = 69H57JTW3S;
-			GENERATE_INFOPLIST_FILE = YES;
-			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-			PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.MobileUITests;
-			PRODUCT_NAME = "$(TARGET_NAME)";
-			SDKROOT = iphoneos;
-			SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-			SWIFT_VERSION = 5.0;
-			TARGETED_DEVICE_FAMILY = "1,2";
-			TEST_TARGET_NAME = "LogGPT iOS";
-		}; };
-
-		A75000172E00400100ABCDEF /* Save action Debug */ = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
-			CODE_SIGN_ENTITLEMENTS = Mobile/Mobile.entitlements;
-			CODE_SIGN_STYLE = Automatic;
-			DEVELOPMENT_TEAM = 69H57JTW3S;
-			GENERATE_INFOPLIST_FILE = YES;
-			INFOPLIST_FILE = Mobile/SaveExportInfo.plist;
-			IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-			PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.SaveExport;
-			PRODUCT_NAME = "$(TARGET_NAME)";
-			SDKROOT = iphoneos;
-			SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-			SWIFT_VERSION = 5.0;
-			TARGETED_DEVICE_FAMILY = "1,2";
-			APPLICATION_EXTENSION_API_ONLY = YES;
-			SKIP_INSTALL = YES;
-			REGISTER_APP_GROUPS = YES;
-			CODE_SIGN_IDENTITY = "Apple Development";
-		}; };
-
-		A75000182E00400100ABCDEF /* Save action Release */ = {isa = XCBuildConfiguration; name = Release; buildSettings = {
-			CODE_SIGN_ENTITLEMENTS = Mobile/Mobile.entitlements;
-			CODE_SIGN_STYLE = Automatic;
-			DEVELOPMENT_TEAM = 69H57JTW3S;
-			GENERATE_INFOPLIST_FILE = YES;
-			INFOPLIST_FILE = Mobile/SaveExportInfo.plist;
-			IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-			PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.SaveExport;
-			PRODUCT_NAME = "$(TARGET_NAME)";
-			SDKROOT = iphoneos;
-			SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-			SWIFT_VERSION = 5.0;
-			TARGETED_DEVICE_FAMILY = "1,2";
-			APPLICATION_EXTENSION_API_ONLY = YES;
-			SKIP_INSTALL = YES;
-			REGISTER_APP_GROUPS = YES;
-			CODE_SIGN_IDENTITY = "Apple Development";
-		}; };
+		A72000342E00400100ABCDEF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconPlus;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Mobile/Mobile.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 69H57JTW3S;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Mobile/AppInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A72000352E00400100ABCDEF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconPlus;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Mobile/Mobile.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 69H57JTW3S;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Mobile/AppInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A72000362E00400100ABCDEF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Mobile/Mobile.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 69H57JTW3S;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Mobile/ExtensionInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A72000372E00400100ABCDEF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Mobile/Mobile.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 69H57JTW3S;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Mobile/ExtensionInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A740000C2E00400100ABCDEF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 69H57JTW3S;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.MobileUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "LogGPT iOS";
+			};
+			name = Debug;
+		};
+		A740000D2E00400100ABCDEF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 69H57JTW3S;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.MobileUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "LogGPT iOS";
+			};
+			name = Release;
+		};
+		A75000172E00400100ABCDEF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Mobile/Mobile.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 69H57JTW3S;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Mobile/SaveExportInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.SaveExport;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A75000182E00400100ABCDEF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Mobile/Mobile.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 69H57JTW3S;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Mobile/SaveExportInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				PRODUCT_BUNDLE_IDENTIFIER = ai.unixwzrd.LogGPT.SaveExport;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1725,10 +1783,42 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-
-		A740000B2E00400100ABCDEF /* iOS UI test configs */ = {isa = XCConfigurationList; buildConfigurations = (A740000C2E00400100ABCDEF, A740000D2E00400100ABCDEF, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-
-		A75000162E00400100ABCDEF /* Save action configs */ = {isa = XCConfigurationList; buildConfigurations = (A75000172E00400100ABCDEF, A75000182E00400100ABCDEF, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A72000322E00400100ABCDEF /* Build configuration list for PBXNativeTarget "LogGPT iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A72000342E00400100ABCDEF /* Debug */,
+				A72000352E00400100ABCDEF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A72000332E00400100ABCDEF /* Build configuration list for PBXNativeTarget "LogGPT iOS Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A72000362E00400100ABCDEF /* Debug */,
+				A72000372E00400100ABCDEF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A740000B2E00400100ABCDEF /* Build configuration list for PBXNativeTarget "LogGPT iOS UI Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A740000C2E00400100ABCDEF /* Debug */,
+				A740000D2E00400100ABCDEF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A75000162E00400100ABCDEF /* Build configuration list for PBXNativeTarget "Save LogGPT Export" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A75000172E00400100ABCDEF /* Debug */,
+				A75000182E00400100ABCDEF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 	};
 	rootObject = A566253A2CD9248200FC29A8 /* Project object */;
