@@ -45,6 +45,12 @@
             "state": "translated",
             "value": "Ajuda e privacidade"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帮助与隐私"
+          }
         }
       }
     },
@@ -91,6 +97,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Manual do usuário para iPhone e iPad"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 和 iPad 使用指南"
           }
         }
       }
@@ -139,6 +151,12 @@
             "state": "translated",
             "value": "Política de privacidade"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐私政策"
+          }
         }
       }
     },
@@ -185,6 +203,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inclua imagens, gráficos e arquivos enviados em um único ZIP portátil da conversa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将生成的图片、图表和上传的文件与对话一起打包成一个便于携带的 ZIP 文件。"
           }
         }
       }
@@ -233,6 +257,12 @@
             "state": "translated",
             "value": "Verificando sua compra do Plus…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查 Plus 升级状态…"
+          }
         }
       }
     },
@@ -279,6 +309,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Forçar modo Básico (depuração)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "强制使用基础模式（调试）"
           }
         }
       }
@@ -327,6 +363,12 @@
             "state": "translated",
             "value": "Apenas para testar o modo Básico. Ele fica forçado até você comprar ou restaurar."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅供测试基础模式。选择升级或恢复购买前，将一直使用基础模式。"
+          }
         }
       }
     },
@@ -373,6 +415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Status: $1"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "状态：$1"
           }
         }
       }
@@ -421,6 +469,12 @@
             "state": "translated",
             "value": "Ative o LogGPT em Extensões do Safari para começar a baixar conversas."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Safari 浏览器的“扩展”中启用 LogGPT 即可开始下载对话。"
+          }
         }
       }
     },
@@ -467,6 +521,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Obter o LogGPT Plus"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取 LogGPT Plus"
           }
         }
       }
@@ -515,6 +575,12 @@
             "state": "translated",
             "value": "Ícone do LogGPT"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT 图标"
+          }
         }
       }
     },
@@ -561,6 +627,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "COMPRA ÚNICA"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次性升级"
           }
         }
       }
@@ -609,6 +681,12 @@
             "state": "translated",
             "value": "Encerrar e ativar nas preferências de Extensões do Safari…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出并前往 Safari 浏览器扩展偏好设置启用…"
+          }
         }
       }
     },
@@ -655,6 +733,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Encerrar e abrir os Ajustes do Safari…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出并打开 Safari 浏览器设置…"
           }
         }
       }
@@ -703,6 +787,12 @@
             "state": "translated",
             "value": "O LogGPT Plus está ativo"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT Plus 已启用"
+          }
         }
       }
     },
@@ -749,6 +839,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "PLUS ATIVO"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解锁 Plus"
           }
         }
       }
@@ -797,6 +893,12 @@
             "state": "translated",
             "value": "A extensão do LogGPT está ativa. Se o ícone não aparecer, permita chatgpt.com e claude.ai nas preferências de Extensões do Safari e recarregue a página da conversa."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT 扩展已启用。如果未显示下载图标，请在 Safari 浏览器扩展偏好设置中允许访问 chatgpt.com 和 claude.ai，然后刷新对话页面。"
+          }
         }
       }
     },
@@ -843,6 +945,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ative o LogGPT nas preferências de Extensões do Safari para baixar conversas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Safari 浏览器扩展偏好设置中启用 LogGPT 即可开始下载对话。"
           }
         }
       }
@@ -891,6 +999,12 @@
             "state": "translated",
             "value": "Privacidade desde o início · Compra via StoreKit · Sem rastreamento"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "注重隐私 · 通过 StoreKit 购买 · 不跟踪"
+          }
         }
       }
     },
@@ -937,6 +1051,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restaurar compras"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复购买项目"
           }
         }
       }
@@ -985,6 +1105,12 @@
             "state": "translated",
             "value": "A extensão do LogGPT está ativa. Se o ícone não aparecer, permita chatgpt.com e claude.ai nos ajustes de Extensões do Safari e recarregue a página da conversa."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT 扩展已启用。如果未显示下载图标，请在 Safari 浏览器扩展设置中允许访问 chatgpt.com 和 claude.ai，然后刷新对话页面。"
+          }
         }
       }
     },
@@ -1031,6 +1157,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Você pode ativar o LogGPT em Extensões nos Ajustes do Safari."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你可以在 Safari 浏览器设置的“扩展”中启用 LogGPT 扩展。"
           }
         }
       }
@@ -1079,6 +1211,12 @@
             "state": "translated",
             "value": "A extensão do LogGPT está desativada. Você pode ativá-la em Extensões nos Ajustes do Safari."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT 扩展目前已关闭。你可以在 Safari 浏览器设置的“扩展”中将其启用。"
+          }
         }
       }
     },
@@ -1126,6 +1264,12 @@
             "state": "translated",
             "value": "Obter o Plus"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "升级至 Plus"
+          }
         }
       }
     },
@@ -1172,6 +1316,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Obter o Plus por $1"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "升级至 Plus — $1"
           }
         }
       }

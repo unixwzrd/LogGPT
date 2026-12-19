@@ -151,7 +151,7 @@ Select the **LogGPT** scheme for Mac, or **LogGPT iOS** for an iPhone or iPad si
 
 ### Localization
 
-The app and Safari extension support English, French, Spanish, German, Italian, Japanese, and Portuguese. The native apps follow their selected app or system language. Safari’s toolbar and export dialogs follow Safari’s language.
+The app and Safari extension support English, French, Spanish, German, Italian, Japanese, Portuguese, and Simplified Chinese. The native apps follow their selected app or system language. Safari’s toolbar and export dialogs follow Safari’s language.
 
 To add a language, update the WebExtension message catalogs in `_locales` and the Xcode string catalogs for the native UI, Mac window, and Files Share action. Run `node --test tests/*.test.js` to check message coverage and substitutions. For manual testing, set **App Language** in the Xcode scheme’s Run options and use a simulator with the requested system language to check the Safari workflow.
 

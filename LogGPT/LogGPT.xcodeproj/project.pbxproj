@@ -269,6 +269,7 @@
 		A99000132E17000100ABCDEF /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Main.strings; sourceTree = "<group>"; };
 		A99000142E17000100ABCDEF /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Main.strings; sourceTree = "<group>"; };
 		A99000152E17000100ABCDEF /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/Main.strings; sourceTree = "<group>"; };
+		A99000162E17000100ABCDEF /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Main.strings"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -753,6 +754,7 @@
 				it,
 				ja,
 				pt,
+				"zh-Hans",
 				Base,
 			);
 			mainGroup = A56625392CD9248200FC29A8;
@@ -1069,6 +1071,7 @@
 				A99000132E17000100ABCDEF /* it */,
 				A99000142E17000100ABCDEF /* ja */,
 				A99000152E17000100ABCDEF /* pt */,
+				A99000162E17000100ABCDEF /* zh-Hans */,
 			);
 			name = Main.storyboard;
 			sourceTree = "<group>";

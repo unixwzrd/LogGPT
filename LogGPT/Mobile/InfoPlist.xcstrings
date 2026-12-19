@@ -45,6 +45,12 @@
             "state" : "translated",
             "value" : "Salvar LogGPT em Arquivos"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 LogGPT 存储到“文件”"
+          }
         }
       }
     },

@@ -6,16 +6,17 @@ const test = require("node:test");
 const vm = require("node:vm");
 
 const readJSON = path => JSON.parse(fs.readFileSync(path, "utf8"));
-const locales = ["de", "en", "es", "fr", "it", "ja", "pt"];
+const locales = ["de", "en", "es", "fr", "it", "ja", "pt", "zh-Hans"];
 const placeholders = message => (message.match(/\{\d+\}|\$\d+|%@/g) || []).sort();
-const catalog = locale => readJSON(`_locales/${locale}/messages.json`);
+const catalog = locale => readJSON(`_locales/${locale === "zh-Hans" ? "zh_CN" : locale}/messages.json`);
 
 test("all translated extension catalogs cover the English messages and their substitutions", () => {
   const catalogs = Object.fromEntries(locales.map(locale => [locale, catalog(locale)]));
   const english = catalogs.en;
   for (const [locale, messages] of Object.entries(catalogs)) {
     assert.deepEqual(Object.keys(messages).sort(), Object.keys(english).sort(), locale);
-    assert.equal(messages.locale_identifier.message, locale);
+    assert.equal(messages.locale_identifier.message, locale === "zh-Hans" ? "zh-CN" : locale);
+    assert.doesNotThrow(() => new Intl.NumberFormat(messages.locale_identifier.message));
     for (const [key, { message }] of Object.entries(messages)) {
       assert(message.trim(), `${locale}: ${key}`);
       assert.deepEqual(placeholders(message), placeholders(english[key].message), `${locale}: ${key}`);

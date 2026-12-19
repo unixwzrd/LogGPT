@@ -39,6 +39,12 @@
             "state": "translated",
             "value": "Ajuda e privacidade"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帮助与隐私"
+          }
         }
       }
     },
@@ -79,6 +85,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Manual do usuário para iPhone e iPad"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 和 iPad 使用指南"
           }
         }
       }
@@ -121,6 +133,12 @@
             "state": "translated",
             "value": "Política de privacidade"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐私政策"
+          }
         }
       }
     },
@@ -161,6 +179,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sobre o LogGPT Básico"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于 LogGPT 基础版"
           }
         }
       }
@@ -203,6 +227,12 @@
             "state": "translated",
             "value": "Sobre o LogGPT Plus"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于 LogGPT Plus"
+          }
         }
       }
     },
@@ -243,6 +273,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Permita o LogGPT no ChatGPT ou no Claude e recarregue a conversa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请允许 LogGPT 访问 ChatGPT 或 Claude，然后重新载入对话。"
           }
         }
       }
@@ -285,6 +321,12 @@
             "state": "translated",
             "value": "Já existe uma exportação pendente."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已有一项导出任务待处理。"
+          }
         }
       }
     },
@@ -325,6 +367,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Básico"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基础版"
           }
         }
       }
@@ -367,6 +415,12 @@
             "state": "translated",
             "value": "Exportação básica em JSON. Obtenha o Plus para arquivar anexos gerados e enviados."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基础版可导出 JSON。升级至 Plus 即可将生成和上传的文件一起归档。"
+          }
         }
       }
     },
@@ -407,6 +461,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esta compilação de depuração força o modo Básico. Comprar ou restaurar reativa os testes do StoreKit."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此调试版本强制使用基础模式。选择升级或恢复购买后可重新启用 StoreKit 测试。"
           }
         }
       }
@@ -449,6 +509,12 @@
             "state": "translated",
             "value": "Em cache, aguardando verificação"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已缓存，待验证"
+          }
         }
       }
     },
@@ -489,6 +555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Coleta em andamento"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在采集"
           }
         }
       }
@@ -531,6 +603,12 @@
             "state": "translated",
             "value": "Verificando sua compra do Plus…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查 Plus 升级状态…"
+          }
         }
       }
     },
@@ -571,6 +649,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escolher pasta padrão…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选取默认文件夹…"
           }
         }
       }
@@ -613,6 +697,12 @@
             "state": "translated",
             "value": "Escolha uma pasta em Arquivos, inclusive no iCloud Drive. Se cancelar, o arquivo continuará disponível aqui."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在“文件”中选取文件夹，也可以选择 iCloud 云盘中的文件夹。即使取消，文件仍会保留在这里。"
+          }
         }
       }
     },
@@ -653,6 +743,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escolha um local com a ação Salvar LogGPT em Arquivos no Safari. Defina uma pasta padrão para salvar com um toque."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Safari 浏览器的“将 LogGPT 存储到‘文件’”操作选取位置。设置默认文件夹后，今后即可一键存储。"
           }
         }
       }
@@ -695,6 +791,12 @@
             "state": "translated",
             "value": "Não foi possível acessar a App Store. A exportação básica em JSON continua disponível."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法连接到 App Store。仍可使用基础版导出 JSON。"
+          }
         }
       }
     },
@@ -735,6 +837,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Não foi possível alterar o ícone da Tela de Início"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法更改主屏幕图标"
           }
         }
       }
@@ -777,6 +885,12 @@
             "state": "translated",
             "value": "Modo Básico forçado para testes"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开发模式强制使用基础版"
+          }
         }
       }
     },
@@ -817,6 +931,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descartar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "丢弃"
           }
         }
       }
@@ -859,6 +979,12 @@
             "state": "translated",
             "value": "Descartar exportação"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "丢弃导出内容"
+          }
         }
       }
     },
@@ -899,6 +1025,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descartar esta exportação do LogGPT?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要丢弃此次 LogGPT 导出的内容吗？"
           }
         }
       }
@@ -941,6 +1073,12 @@
             "state": "translated",
             "value": "Descartar esta exportação?"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要丢弃此次导出的内容吗？"
+          }
         }
       }
     },
@@ -981,6 +1119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descartar coleta incompleta"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "丢弃未完成的采集"
           }
         }
       }
@@ -1023,6 +1167,12 @@
             "state": "translated",
             "value": "Concluído"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
         }
       }
     },
@@ -1063,6 +1213,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exporte anexos em um único arquivo .lgpt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将附件导出到一个 .lgpt 归档文件"
           }
         }
       }
@@ -1105,6 +1261,12 @@
             "state": "translated",
             "value": "Arquivo"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件"
+          }
         }
       }
     },
@@ -1145,6 +1307,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arquivos › %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件 › %@"
           }
         }
       }
@@ -1187,6 +1355,12 @@
             "state": "translated",
             "value": "Os downloads de anexos gerados e enviados estão ativos. Não é necessário configurar mais nada no Safari."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已启用生成和上传文件的下载功能，无需额外配置 Safari 浏览器。"
+          }
         }
       }
     },
@@ -1227,6 +1401,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Obter o LogGPT Plus…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取 LogGPT Plus…"
           }
         }
       }
@@ -1269,6 +1449,12 @@
             "state": "translated",
             "value": "Ocultar %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏 %@"
+          }
         }
       }
     },
@@ -1309,6 +1495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Manter exportação"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保留导出内容"
           }
         }
       }
@@ -1351,6 +1543,12 @@
             "state": "translated",
             "value": "Ajustes do LogGPT Plus…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT Plus 设置…"
+          }
         }
       }
     },
@@ -1391,6 +1589,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O LogGPT Plus foi restaurado."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已恢复 LogGPT Plus。"
           }
         }
       }
@@ -1433,6 +1637,12 @@
             "state": "translated",
             "value": "O LogGPT Plus está pronto"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT Plus 已就绪"
+          }
         }
       }
     },
@@ -1473,6 +1683,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O LogGPT Plus está ativo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解锁 LogGPT Plus。"
           }
         }
       }
@@ -1515,6 +1731,12 @@
             "state": "translated",
             "value": "O LogGPT não pôde acessar essa pasta. Escolha o local novamente."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT 无法访问此文件夹。请重新选择位置。"
+          }
         }
       }
     },
@@ -1555,6 +1777,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O LogGPT não pôde limpar a cópia de trabalho."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT 无法清除工作副本。"
           }
         }
       }
@@ -1597,6 +1825,12 @@
             "state": "translated",
             "value": "O LogGPT não pôde memorizar esta pasta. %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT 无法记住此文件夹。%@"
+          }
         }
       }
     },
@@ -1637,6 +1871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O LogGPT ainda está coletando dados da exportação. Se a coleta foi interrompida, você pode descartá-la aqui."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT 仍在收集导出内容。如果采集中断，可在此丢弃。"
           }
         }
       }
@@ -1679,6 +1919,12 @@
             "state": "translated",
             "value": "O LogGPT recebeu uma solicitação de exportação inválida."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT 收到了无效的导出请求。"
+          }
         }
       }
     },
@@ -1719,6 +1965,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O armazenamento de exportações do LogGPT está ocupado. Volte ao Safari e tente novamente."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT 的导出存储空间正忙。请返回 Safari 浏览器重试。"
           }
         }
       }
@@ -1761,6 +2013,12 @@
             "state": "translated",
             "value": "O armazenamento compartilhado do LogGPT não está disponível. Abra o LogGPT e tente novamente."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT 的共享存储空间不可用。请打开 LogGPT 后重试。"
+          }
         }
       }
     },
@@ -1801,6 +2059,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nenhuma compra do LogGPT Plus foi encontrada para esta Conta Apple."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到此 Apple 账户购买 LogGPT Plus 的记录。"
           }
         }
       }
@@ -1843,6 +2107,12 @@
             "state": "translated",
             "value": "Nenhuma exportação está pronta. Baixe a conversa com o LogGPT primeiro."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚无可存储的导出内容。请先使用 LogGPT 下载对话。"
+          }
         }
       }
     },
@@ -1883,6 +2153,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
           }
         }
       }
@@ -1925,6 +2201,12 @@
             "state": "translated",
             "value": "Em uma conversa, abra Extensões e selecione Baixar conversa atual."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开对话，进入“扩展”，然后选择“下载当前对话”。"
+          }
         }
       }
     },
@@ -1965,6 +2247,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abra o LogGPT para comprar ou restaurar o LogGPT Plus."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请打开 LogGPT 以购买或恢复 LogGPT Plus。"
           }
         }
       }
@@ -2007,6 +2295,12 @@
             "state": "translated",
             "value": "Abra o Safari, toque no menu da página, selecione Extensões e ative o LogGPT."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Safari 浏览器，轻点页面菜单，再轻点“扩展”并启用 LogGPT。"
+          }
         }
       }
     },
@@ -2047,6 +2341,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abra uma conversa do ChatGPT ou Claude no Safari para salvar uma exportação do LogGPT."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在 Safari 浏览器中打开 ChatGPT 或 Claude 对话，以存储 LogGPT 导出的内容。"
           }
         }
       }
@@ -2089,6 +2389,12 @@
             "state": "translated",
             "value": "Abra o app LogGPT para gerenciar sua compra."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请打开 LogGPT App 管理购买项目。"
+          }
         }
       }
     },
@@ -2129,6 +2435,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O arquivamento de anexos com o Plus está ativo. Nenhum dado de análise ou informação pessoal é coletado."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解锁 Plus 文件归档功能。不会收集分析数据或个人信息。"
           }
         }
       }
@@ -2171,6 +2483,12 @@
             "state": "translated",
             "value": "Esta compilação inclui os recursos do Plus."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此版本已包含 Plus 功能。"
+          }
         }
       }
     },
@@ -2211,6 +2529,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O Plus está ativo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解锁 Plus"
           }
         }
       }
@@ -2253,6 +2577,12 @@
             "state": "translated",
             "value": "Preparando %@…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在准备%@…"
+          }
         }
       }
     },
@@ -2293,6 +2623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preparando arquivo…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在准备存储到“文件”…"
           }
         }
       }
@@ -2335,6 +2671,12 @@
             "state": "translated",
             "value": "Não foi possível restaurar as compras: %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法恢复购买项目：%@"
+          }
         }
       }
     },
@@ -2375,6 +2717,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Encerrar %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出 %@"
           }
         }
       }
@@ -2417,6 +2765,12 @@
             "state": "translated",
             "value": "Pronto para salvar"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以存储"
+          }
         }
       }
     },
@@ -2457,6 +2811,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Atualizar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷新"
           }
         }
       }
@@ -2499,6 +2859,12 @@
             "state": "translated",
             "value": "Restaurar compras"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复购买项目"
+          }
         }
       }
     },
@@ -2539,6 +2905,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restaurando compras da App Store…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在恢复 App Store 购买项目…"
           }
         }
       }
@@ -2581,6 +2953,12 @@
             "state": "translated",
             "value": "Volte ao Safari enquanto a exportação estiver ativa. Se o Safari fechou ou a coleta travou, descarte-a para recomeçar."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出仍在进行，请返回 Safari 浏览器。如果浏览器已关闭或采集卡住，请丢弃此次导出并重新开始。"
+          }
         }
       }
     },
@@ -2621,6 +2999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salvar em Arquivos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储到“文件”"
           }
         }
       }
@@ -2663,6 +3047,12 @@
             "state": "translated",
             "value": "Compilação independente do Plus"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "独立 Plus 版本"
+          }
         }
       }
     },
@@ -2703,6 +3093,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Obrigado. O LogGPT Plus está ativo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "感谢购买，已解锁 LogGPT Plus。"
           }
         }
       }
@@ -2745,6 +3141,12 @@
             "state": "translated",
             "value": "A App Store retornou um resultado de compra desconhecido."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store 返回了未知的购买结果。"
+          }
         }
       }
     },
@@ -2785,6 +3187,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Não foi possível verificar a transação da App Store."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法验证 App Store 交易。"
           }
         }
       }
@@ -2827,6 +3235,12 @@
             "state": "translated",
             "value": "O esquema LogGPT Plus está sempre ativo. Selecione o esquema LogGPT para testar o modo Básico."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LogGPT Plus 方案始终处于解锁状态。要测试基础模式，请选择 LogGPT 方案。"
+          }
         }
       }
     },
@@ -2867,6 +3281,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O acesso ao Plus não está mais ativo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus 使用权限已失效。"
           }
         }
       }
@@ -2909,6 +3329,12 @@
             "state": "translated",
             "value": "A compra do Plus está indisponível no momento. Tente novamente mais tarde."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂时无法升级至 Plus。请稍后再试。"
+          }
         }
       }
     },
@@ -2949,6 +3375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A compra do Plus não está disponível no ambiente atual da App Store."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前 App Store 环境不支持升级至 Plus。"
           }
         }
       }
@@ -2991,6 +3423,12 @@
             "state": "translated",
             "value": "A exportação continua pronta para salvar."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出内容仍可存储。"
+          }
         }
       }
     },
@@ -3031,6 +3469,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A exportação foi interrompida. Inicie-a de novo no Safari."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出中断。请在 Safari 浏览器中重新导出。"
           }
         }
       }
@@ -3073,6 +3517,12 @@
             "state": "translated",
             "value": "O arquivo foi salvo. O LogGPT não pôde limpar a cópia de trabalho. %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件已存储，但 LogGPT 无法清除工作副本。%@"
+          }
         }
       }
     },
@@ -3113,6 +3563,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A compra foi concluída, mas não foi possível verificar o acesso ao Plus."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "购买已完成，但无法验证使用权限。"
           }
         }
       }
@@ -3155,6 +3611,12 @@
             "state": "translated",
             "value": "Não foi possível concluir a compra: %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法完成购买：%@"
+          }
         }
       }
     },
@@ -3195,6 +3657,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A compra aguarda aprovação ou confirmação do pagamento."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "购买正在等待批准或付款确认。"
           }
         }
       }
@@ -3237,6 +3705,12 @@
             "state": "translated",
             "value": "A compra foi cancelada."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "购买已取消。"
+          }
         }
       }
     },
@@ -3277,6 +3751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "O manifesto do arquivo preparado está incompleto ou é inválido."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待导出的归档清单不完整或无效。"
           }
         }
       }
@@ -3319,6 +3799,12 @@
             "state": "translated",
             "value": "Não há espaço livre suficiente para criar este arquivo."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可用存储空间不足，无法创建归档。"
+          }
         }
       }
     },
@@ -3359,6 +3845,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Não há espaço livre suficiente. Libere espaço ou exporte menos anexos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可用空间不足。请释放部分空间或减少导出的附件。"
           }
         }
       }
@@ -3401,6 +3893,12 @@
             "state": "translated",
             "value": "Este arquivo excede o limite do formato ZIP em dispositivos móveis."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此归档超出了移动端 ZIP 格式的限制。"
+          }
         }
       }
     },
@@ -3441,6 +3939,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A exportação excede o limite para dispositivos móveis. Selecione menos anexos ou exporte apenas o JSON."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此次导出超出了移动端大小限制。请选择更少的附件或仅导出 JSON。"
           }
         }
       }
@@ -3483,6 +3987,12 @@
             "state": "translated",
             "value": "Obter o LogGPT Plus"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解锁 LogGPT Plus"
+          }
         }
       }
     },
@@ -3523,6 +4033,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Obter o LogGPT Plus · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解锁 LogGPT Plus · %@"
           }
         }
       }
@@ -3565,6 +4081,12 @@
             "state": "translated",
             "value": "Uma compra única permite arquivar anexos gerados e enviados."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次性升级，即可归档生成和上传的文件。"
+          }
         }
       }
     },
@@ -3605,6 +4127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Usar ícone do Plus na Tela de Início"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Plus 主屏幕图标"
           }
         }
       }
@@ -3647,6 +4175,12 @@
             "state": "translated",
             "value": "Usar ícone padrão na Tela de Início"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用标准主屏幕图标"
+          }
         }
       }
     },
@@ -3688,6 +4222,12 @@
             "state": "translated",
             "value": "Compra da App Store verificada"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已验证 App Store 购买项目"
+          }
         }
       }
     },
@@ -3728,6 +4268,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aguardando a App Store…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待 App Store…"
           }
         }
       }
@@ -3776,6 +4322,12 @@
             "state": "translated",
             "value": "Manter exportação"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保留导出内容"
+          }
         }
       }
     },
@@ -3823,6 +4375,12 @@
             "state": "translated",
             "value": "Salvar em Arquivos…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储到“文件”…"
+          }
         }
       }
     },
@@ -3863,6 +4421,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "iCloud Drive › %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 云盘 › %@"
           }
         }
       }
