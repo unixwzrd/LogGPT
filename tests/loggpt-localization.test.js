@@ -42,6 +42,33 @@ test("all translated extension catalogs cover the English messages and their sub
   }
 });
 
+test("Claude capture guidance and errors are localized across all extension locales", () => {
+  for (const locale of locales) {
+    const messages = catalog(locale);
+    for (const key of ["allow_reload", "allow_claude_reload", "download_help", "open_conversation"]) {
+      assert.match(messages[key].message, /Claude/i, `${locale}: ${key}`);
+    }
+    for (const key of [
+      "claude_responding", "claude_incomplete", "claude_reload_request",
+      "claude_read_failed", "claude_chat_changed", "reading_claude_chat",
+    ]) {
+      assert.match(messages[key].message, /Claude/i, `${locale}: ${key}`);
+    }
+    assert(messages.chat_stalled.message.trim(), `${locale}: chat_stalled`);
+  }
+});
+
+test("Mac extension troubleshooting copy covers both supported sites in every language", () => {
+  const { strings } = readJSON("LogGPT/LogGPT/Resources/MacInterface.xcstrings");
+  for (const key of ["preferences_active", "settings_active"]) {
+    for (const locale of locales) {
+      const value = strings[key].localizations[locale]?.stringUnit?.value;
+      assert.match(value, /chatgpt\.com/i, `${locale}: ${key} ChatGPT site`);
+      assert.match(value, /claude\.ai/i, `${locale}: ${key} Claude site`);
+    }
+  }
+});
+
 test("native app, Mac window, and Files action catalogs include all supported languages", () => {
   for (const path of [
     "LogGPT/LogGPT/Resources/Localizable.xcstrings",

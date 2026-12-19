@@ -148,7 +148,7 @@
         }
         const [tab] = await tabs.query({ active: true, currentWindow: true });
         if (tab?.id == null) {
-          downloadStatus.textContent = t("open_conversation", "Open a ChatGPT conversation or Dot first.");
+          downloadStatus.textContent = t("open_conversation", "Open a ChatGPT or Claude conversation first.");
           return;
         }
         fallbackFiles = claudeToolbarScripts(tab.url);
@@ -161,7 +161,7 @@
       } catch (error) {
         downloadStatus.textContent = fallbackFiles
           ? t("allow_claude_reload", "Allow LogGPT on claude.ai in Safari, then reload this conversation and try again.")
-          : t("allow_reload", "Open a ChatGPT conversation or Dot, allow LogGPT on chatgpt.com, and reload the page after updating the extension.");
+          : t("allow_reload", "Open a ChatGPT or Claude conversation, allow LogGPT on that site, and reload the page after updating the extension.");
       } finally {
         downloadButton.disabled = false;
       }

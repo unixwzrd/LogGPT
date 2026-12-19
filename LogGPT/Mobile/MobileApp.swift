@@ -133,7 +133,7 @@ private struct MobileAppView: View {
             List {
                 Section("Safari") {
                     Label(String(localized: "Open Safari, tap the page menu, then Extensions and enable LogGPT."), systemImage: "safari")
-                    Label(String(localized: "Allow LogGPT on chatgpt.com, then reload the conversation."), systemImage: "checkmark.shield")
+                    Label(String(localized: "Allow LogGPT on ChatGPT or Claude, then reload the conversation."), systemImage: "checkmark.shield")
                     Label(String(localized: "On a conversation, open Extensions and choose Download current conversation."), systemImage: "arrow.down.doc")
                     Label(String(localized: "Choose a location with Safari’s Save LogGPT to Files action. Set a default folder for future one-tap saves."), systemImage: "folder")
                 }

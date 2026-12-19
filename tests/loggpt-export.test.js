@@ -104,7 +104,7 @@ let toolbarReply;
 assert.equal(api.handleToolbarDownload({ type: "unrelated" }, {}, () => { throw new Error("Do not answer unrelated messages"); }), undefined);
 assert.equal(api.handleToolbarDownload({ type: "loggpt.downloadCurrentConversation" }, {}, response => { toolbarReply = response; }), false);
 assert.equal(toolbarReply.started, false);
-assert.match(toolbarReply.error, /Open a ChatGPT conversation or Dot/);
+assert.equal(toolbarReply.error, "Open a ChatGPT or Claude conversation first.");
 context.location.pathname = "/c/thread";
 
 // A different LogGPT variant may already own the shared page button.

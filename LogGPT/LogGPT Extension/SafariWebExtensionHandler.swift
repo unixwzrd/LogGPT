@@ -206,18 +206,18 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
     }
 
     func handleExtensionDeactivation() {
-        os_log("Extension is being deactivated. Reloading all ChatGPT tabs.")
-        reloadAllChatGPTTabs()
+        os_log("Extension is being deactivated. reloading supported conversation tabs.")
+        reloadConversationTabs()
     }
 
-    func reloadAllChatGPTTabs() {
+    func reloadConversationTabs() {
         SFSafariApplication.getAllWindows { windows in
             for window in windows {
                 window.getAllTabs { tabs in
                     for tab in tabs {
                         tab.getActivePage { page in
                             page?.getPropertiesWithCompletionHandler { properties in
-                                if let url = properties?.url, url.host?.contains("chatgpt.com") == true {
+                                if let url = properties?.url, url.scheme == "https", let host = url.host, ["chatgpt.com", "claude.ai"].contains(host) {
                                     page?.reload()
                                     os_log("Reloaded tab with URL: %@", url.absoluteString)
                                 }

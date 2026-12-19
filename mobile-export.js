@@ -69,7 +69,7 @@
             while (true) {
                 checkAbort(signal);
                 const { value, done } = await waitFor(() => reader.read(), signal,
-                    ATTACHMENT_IDLE_TIMEOUT, t("chat_stalled", "ChatGPT stopped sending the conversation. Try the export again."));
+                    ATTACHMENT_IDLE_TIMEOUT, t("chat_stalled", "The conversation stopped loading. Try the export again."));
                 if (done) break;
                 budget.bytes += value.byteLength;
                 if (budget.bytes > CONVERSATION_LIMIT) throw tooLarge();

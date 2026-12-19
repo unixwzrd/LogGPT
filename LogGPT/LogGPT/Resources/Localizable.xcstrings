@@ -206,43 +206,43 @@
         }
       }
     },
-    "Allow LogGPT on chatgpt.com, then reload the conversation.": {
+    "Allow LogGPT on ChatGPT or Claude, then reload the conversation.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permite el acceso de LogGPT a chatgpt.com y vuelve a cargar la conversación."
+            "value": "Permite LogGPT en ChatGPT o Claude y vuelve a cargar la conversación."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Autorisez LogGPT sur chatgpt.com, puis rechargez la conversation."
+            "value": "Autorisez LogGPT sur ChatGPT ou Claude, puis rechargez la conversation."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erlauben Sie LogGPT den Zugriff auf chatgpt.com und laden Sie die Unterhaltung neu."
+            "value": "Erlauben Sie LogGPT in ChatGPT oder Claude und laden Sie die Unterhaltung neu."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consenti LogGPT su chatgpt.com, poi ricarica la conversazione."
+            "value": "Consenti LogGPT in ChatGPT o Claude, poi ricarica la conversazione."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "chatgpt.comでLogGPTを許可し、会話を再読み込みしてください。"
+            "value": "ChatGPTまたはClaudeでLogGPTを許可し、会話を再読み込みしてください。"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permita o LogGPT em chatgpt.com e recarregue a conversa."
+            "value": "Permita o LogGPT no ChatGPT ou no Claude e recarregue a conversa."
           }
         }
       }
@@ -2010,43 +2010,43 @@
         }
       }
     },
-    "Open a ChatGPT conversation in Safari to save a LogGPT export.": {
+    "Open a ChatGPT or Claude conversation in Safari to save a LogGPT export.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre una conversación de ChatGPT en Safari para guardar una exportación de LogGPT."
+            "value": "Abre una conversación de ChatGPT o Claude en Safari para guardar una exportación de LogGPT."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez une conversation ChatGPT dans Safari pour enregistrer un export LogGPT."
+            "value": "Ouvrez une conversation ChatGPT ou Claude dans Safari pour enregistrer un export LogGPT."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffnen Sie in Safari eine ChatGPT-Unterhaltung, um einen LogGPT-Export zu speichern."
+            "value": "Öffnen Sie in Safari eine ChatGPT- oder Claude-Unterhaltung, um einen LogGPT-Export zu speichern."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri una conversazione ChatGPT in Safari per salvare un’esportazione di LogGPT."
+            "value": "Apri una conversazione ChatGPT o Claude in Safari per salvare un’esportazione di LogGPT."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "LogGPTのエクスポートを保存するには、SafariでChatGPTの会話を開いてください。"
+            "value": "LogGPTのエクスポートを保存するには、SafariでChatGPTまたはClaudeの会話を開いてください。"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abra uma conversa do ChatGPT no Safari para salvar uma exportação do LogGPT."
+            "value": "Abra uma conversa do ChatGPT ou Claude no Safari para salvar uma exportação do LogGPT."
           }
         }
       }

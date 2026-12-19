@@ -54,8 +54,8 @@ final class SaveExportViewController: UIViewController, UIDocumentPickerDelegate
         guard !started else { return }
         started = true
         Task {
-            guard let url = await chatGPTLink() else {
-                status.text = String(localized: "Open a ChatGPT conversation in Safari to save a LogGPT export.")
+            guard let url = await conversationLink() else {
+                status.text = String(localized: "Open a ChatGPT or Claude conversation in Safari to save a LogGPT export.")
                 return
             }
             do {
@@ -81,14 +81,15 @@ final class SaveExportViewController: UIViewController, UIDocumentPickerDelegate
         }
     }
 
-    private func chatGPTLink() async -> URL? {
+    private func conversationLink() async -> URL? {
         let items = extensionContext?.inputItems.compactMap { $0 as? NSExtensionItem } ?? []
         let urlType = UTType.url.identifier
         guard let provider = items.flatMap({ $0.attachments ?? [] })
             .first(where: { $0.hasItemConformingToTypeIdentifier(urlType) }) else { return nil }
         let item = try? await provider.loadItem(forTypeIdentifier: urlType)
         guard let url = item as? URL,
-              url.scheme == "https", url.host == "chatgpt.com", url.user == nil, url.password == nil else { return nil }
+              url.scheme == "https", let host = url.host, ["chatgpt.com", "claude.ai"].contains(host),
+              url.port == nil || url.port == 443, url.user == nil, url.password == nil else { return nil }
         return url
     }
 

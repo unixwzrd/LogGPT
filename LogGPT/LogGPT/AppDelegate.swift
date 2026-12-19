@@ -33,8 +33,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             }
 
             if !state.isEnabled {
-                os_log("Extension is disabled; reloading all ChatGPT tabs.")
-                self.reloadAllChatGPTTabs()
+                os_log("Extension is disabled; reloading supported conversation tabs.")
+                self.reloadConversationTabs()
             }
         }
         #endif
@@ -133,20 +133,20 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             }
 
             if !state.isEnabled {
-                os_log("Extension was disabled; reloading all ChatGPT tabs.")
-                self.reloadAllChatGPTTabs()
+                os_log("Extension was disabled; reloading supported conversation tabs.")
+                self.reloadConversationTabs()
             }
         }
     }
 
-    func reloadAllChatGPTTabs() {
+    func reloadConversationTabs() {
         SFSafariApplication.getAllWindows { windows in
             for window in windows {
                 window.getAllTabs { tabs in
                     for tab in tabs {
                         tab.getActivePage { page in
                             page?.getPropertiesWithCompletionHandler { properties in
-                                if let url = properties?.url, url.host?.contains("chatgpt.com") == true {
+                                if let url = properties?.url, url.scheme == "https", let host = url.host, ["chatgpt.com", "claude.ai"].contains(host) {
                                     page?.reload()
                                     os_log("Reloaded tab with URL: %@", url.absoluteString)
                                 }

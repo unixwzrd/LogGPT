@@ -44,8 +44,8 @@
     }
 
     if (message?.type === "loggpt.mobileExport") {
-      if ((sender?.frameId ?? 0) !== 0 || !/^https:\/\/chatgpt\.com\//.test(sender?.url || sender?.tab?.url || "")) {
-        return Promise.resolve({ ok: false, code: "invalid", message: "Open a conversation on chatgpt.com first." });
+      if ((sender?.frameId ?? 0) !== 0 || !/^https:\/\/(?:chatgpt\.com|claude\.ai)\//.test(sender?.url || sender?.tab?.url || "")) {
+        return Promise.resolve({ ok: false, code: "invalid", message: extensionAPI.i18n?.getMessage?.("no_conversation") || "No conversation detected." });
       }
       const { type, ...fields } = message;
       return sendNative({ ...fields, command: "mobileExport" });

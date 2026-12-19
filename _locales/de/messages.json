@@ -3,7 +3,10 @@
     "message": "Datei {1} von {2} wird hinzugefügt."
   },
   "allow_reload": {
-    "message": "Öffnen Sie eine ChatGPT-Unterhaltung oder einen Dot, erlauben Sie LogGPT auf chatgpt.com und laden Sie die Seite nach einem Update neu."
+    "message": "Öffnen Sie eine ChatGPT- oder Claude-Unterhaltung, erlauben Sie LogGPT auf dieser Website und laden Sie die Seite nach einem Update der Erweiterung neu."
+  },
+  "allow_claude_reload": {
+    "message": "Erlauben Sie LogGPT auf claude.ai in Safari, laden Sie diese Unterhaltung neu und versuchen Sie es erneut."
   },
   "archive_benefit": {
     "message": "JSON und ein Dateiverzeichnis in einer portablen LogGPT-Plus-Datei (.lgpt)"
@@ -39,7 +42,25 @@
     "message": "Speicherort ändern"
   },
   "chat_stalled": {
-    "message": "ChatGPT hat die Übertragung der Unterhaltung unterbrochen. Starten Sie den Export erneut."
+    "message": "Das Laden der Unterhaltung wurde unterbrochen. Versuchen Sie den Export erneut."
+  },
+  "claude_incomplete": {
+    "message": "LogGPT konnte nicht überprüfen, ob die Claude-Unterhaltung vollständig ist. Es wurde kein Teildownload gespeichert. Laden Sie den Chat neu und versuchen Sie es erneut."
+  },
+  "claude_reload_request": {
+    "message": "LogGPT konnte die vollständige Gesprächsanfrage von Claude nicht finden. Laden Sie diesen Chat neu, warten Sie, bis er vollständig geladen ist, und versuchen Sie es erneut."
+  },
+  "claude_responding": {
+    "message": "Claude antwortet noch. Versuchen Sie es erneut, wenn die Antwort abgeschlossen ist."
+  },
+  "claude_chat_changed": {
+    "message": "Die Claude-Unterhaltung wurde während der Erfassung geändert. Starten Sie den Export erneut."
+  },
+  "claude_read_failed": {
+    "message": "LogGPT konnte die Claude-Unterhaltung nicht lesen. Vergewissern Sie sich, dass Sie angemeldet sind, und versuchen Sie es erneut."
+  },
+  "reading_claude_chat": {
+    "message": "Vollständige Claude-Unterhaltung wird gelesen …"
   },
   "check_again": {
     "message": "Erneut prüfen"
@@ -117,7 +138,7 @@
     "message": "Aktuelle Unterhaltung herunterladen"
   },
   "download_help": {
-    "message": "Exportieren Sie die ChatGPT-Unterhaltung oder den Dot des aktuellen Tabs auch ohne Download-Schaltfläche auf der Seite."
+    "message": "Exportieren Sie eine ChatGPT- oder Claude-Unterhaltung im aktuellen Tab, auch wenn auf der Seite die Download-Schaltfläche fehlt."
   },
   "download_json": {
     "message": "JSON herunterladen"
@@ -152,8 +173,11 @@
   "export_saved": {
     "message": "Export gespeichert"
   },
-  "extension_description": {
+  "chatgpt_extension_description": {
     "message": "ChatGPT-Chats als JSON exportieren. Mit Plus auch generierte und hochgeladene Dateien archivieren."
+  },
+  "extension_description": {
+    "message": "ChatGPT- und Claude-Chats als JSON exportieren. Plus archiviert generierte und hochgeladene Dateien."
   },
   "generated_benefit": {
     "message": "Generierte Bilder, Diagramme und Dateien"
@@ -225,7 +249,7 @@
     "message": "OK"
   },
   "open_conversation": {
-    "message": "Öffnen Sie zuerst eine ChatGPT-Unterhaltung oder einen Dot."
+    "message": "Öffnen Sie zuerst eine ChatGPT- oder Claude-Unterhaltung."
   },
   "open_loggpt": {
     "message": "LogGPT öffnen"
@@ -242,8 +266,11 @@
   "plus_export_help": {
     "message": "Laden Sie nur die JSON-Datei herunter oder erstellen Sie eine ZIP-basierte LogGPT-Plus-Datei (.lgpt) mit JSON und ausgewählten Dateien."
   },
-  "plus_extension_description": {
+  "chatgpt_plus_extension_description": {
     "message": "ChatGPT-Unterhaltungen mit generierten und hochgeladenen Dateien archivieren."
+  },
+  "plus_extension_description": {
+    "message": "ChatGPT- und Claude-Chats exportieren und mit Plus generierte und hochgeladene Dateien archivieren."
   },
   "plus_headline": {
     "message": "Die ganze Unterhaltung mit LogGPT Plus speichern"

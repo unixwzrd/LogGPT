@@ -759,43 +759,43 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "LogGPT’s extension is on. If the download icon is missing, allow chatgpt.com in Safari Extensions Preferences, then refresh ChatGPT."
+            "value": "LogGPT’s extension is on. If the download icon is missing, allow chatgpt.com and claude.ai in Safari Extensions Preferences, then refresh the conversation page."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La extensión de LogGPT está activa. Si falta el icono de descarga, permite chatgpt.com en las preferencias de Extensiones de Safari y recarga ChatGPT."
+            "value": "La extensión de LogGPT está activa. Si falta el icono de descarga, permite chatgpt.com y claude.ai en las preferencias de Extensiones de Safari y recarga la página de la conversación."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’extension LogGPT est active. Si l’icône manque, autorisez chatgpt.com dans les préférences Extensions de Safari, puis rechargez ChatGPT."
+            "value": "L’extension LogGPT est active. Si l’icône manque, autorisez chatgpt.com et claude.ai dans les préférences Extensions de Safari, puis rechargez la page de la conversation."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die LogGPT-Erweiterung ist aktiv. Fehlt das Symbol, erlauben Sie chatgpt.com in den Safari-Erweiterungseinstellungen und laden Sie ChatGPT neu."
+            "value": "Die LogGPT-Erweiterung ist aktiv. Fehlt das Symbol, erlauben Sie chatgpt.com und claude.ai in den Safari-Erweiterungseinstellungen und laden Sie die Unterhaltungsseite neu."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’estensione LogGPT è attiva. Se manca l’icona, consenti chatgpt.com nelle preferenze Estensioni di Safari e ricarica ChatGPT."
+            "value": "L’estensione LogGPT è attiva. Se manca l’icona, consenti chatgpt.com e claude.ai nelle preferenze Estensioni di Safari e ricarica la pagina della conversazione."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "LogGPTの機能拡張は有効です。アイコンがない場合は、Safariの機能拡張環境設定でchatgpt.comを許可し、ChatGPTを再読み込みしてください。"
+            "value": "LogGPTの機能拡張は有効です。アイコンがない場合は、Safariの機能拡張環境設定でchatgpt.comとclaude.aiを許可し、会話ページを再読み込みしてください。"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "A extensão do LogGPT está ativa. Se o ícone não aparecer, permita chatgpt.com nas preferências de Extensões do Safari e recarregue o ChatGPT."
+            "value": "A extensão do LogGPT está ativa. Se o ícone não aparecer, permita chatgpt.com e claude.ai nas preferências de Extensões do Safari e recarregue a página da conversa."
           }
         }
       }
@@ -947,43 +947,43 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "LogGPT’s extension is on. If the download icon is missing, allow chatgpt.com in Safari Extensions Settings, then refresh ChatGPT."
+            "value": "LogGPT’s extension is on. If the download icon is missing, allow chatgpt.com and claude.ai in Safari Extensions Settings, then refresh the conversation page."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La extensión de LogGPT está activa. Si falta el icono de descarga, permite chatgpt.com en los ajustes de Extensiones de Safari y recarga ChatGPT."
+            "value": "La extensión de LogGPT está activa. Si falta el icono de descarga, permite chatgpt.com y claude.ai en los ajustes de Extensiones de Safari y recarga la página de la conversación."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’extension LogGPT est active. Si l’icône manque, autorisez chatgpt.com dans les réglages Extensions de Safari, puis rechargez ChatGPT."
+            "value": "L’extension LogGPT est active. Si l’icône manque, autorisez chatgpt.com et claude.ai dans les réglages Extensions de Safari, puis rechargez la page de la conversation."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die LogGPT-Erweiterung ist aktiv. Fehlt das Downloadsymbol, erlauben Sie chatgpt.com unter Safari → Einstellungen → Erweiterungen und laden Sie ChatGPT neu."
+            "value": "Die LogGPT-Erweiterung ist aktiv. Fehlt das Downloadsymbol, erlauben Sie chatgpt.com und claude.ai unter Safari → Einstellungen → Erweiterungen und laden Sie die Unterhaltungsseite neu."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’estensione LogGPT è attiva. Se manca l’icona, consenti chatgpt.com nelle impostazioni Estensioni di Safari e ricarica ChatGPT."
+            "value": "L’estensione LogGPT è attiva. Se manca l’icona, consenti chatgpt.com e claude.ai nelle impostazioni Estensioni di Safari e ricarica la pagina della conversazione."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "LogGPTの機能拡張は有効です。アイコンがない場合は、Safariの機能拡張設定でchatgpt.comを許可し、ChatGPTを再読み込みしてください。"
+            "value": "LogGPTの機能拡張は有効です。アイコンがない場合は、Safariの機能拡張設定でchatgpt.comとclaude.aiを許可し、会話ページを再読み込みしてください。"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "A extensão do LogGPT está ativa. Se o ícone não aparecer, permita chatgpt.com nos ajustes de Extensões do Safari e recarregue o ChatGPT."
+            "value": "A extensão do LogGPT está ativa. Se o ícone não aparecer, permita chatgpt.com e claude.ai nos ajustes de Extensões do Safari e recarregue a página da conversa."
           }
         }
       }

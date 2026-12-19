@@ -3,9 +3,10 @@
     "use strict";
 
     const DOT_FORMAT = "loggpt.dots";
+    const t = globalThis.LogGPTText?.text || ((_, fallback) => fallback);
     const DOT_ID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:~[a-f0-9]{32})?$/i;
-    const CLAUDE_FORMAT = "loggpt.claude-visible";
-    const CLAUDE_TURN = '[data-testid="user-message"], [data-testid="assistant-message"]';
+    const CLAUDE_UUID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+    const CLAUDE_CHAT_REQUEST = /^\/api\/organizations\/([a-f0-9-]+)\/chat_conversations\/([a-f0-9-]+)$/i;
 
     function checkAbort(signal) {
         if (signal?.aborted) {
@@ -149,127 +150,191 @@
         return Number.isSafeInteger(value) ? value : null;
     }
 
-    function summarizeClaude(conversation, messages, reportedCount) {
-        const counts = { generated_references: 0, uploaded_references: 0, files_saved: 0 };
-        for (const message of messages) {
-            for (const file of message.files ?? []) counts[`${file.kind}_references`] += 1;
+    function observedClaudeRequest(id, resources) {
+        // Use only a full-tree read already made by this page, for this chat.
+        // Never derive an organization from a cookie or follow redirects.
+        for (let index = resources.length - 1; index >= 0; index--) {
+            const resource = resources[index];
+            if (!["fetch", "xmlhttprequest"].includes(resource.initiatorType)) continue;
+            let url;
+            try { url = new URL(resource.name); } catch (_error) { continue; }
+            if (url.origin !== "https://claude.ai" || url.username || url.password) continue;
+            const match = url.pathname.match(CLAUDE_CHAT_REQUEST);
+            if (!match || !CLAUDE_UUID.test(match[1]) || match[2] !== id) continue;
+            if (url.searchParams.get("tree")?.toLowerCase() !== "true" ||
+                url.searchParams.get("rendering_mode") !== "messages" ||
+                url.searchParams.get("render_all_tools")?.toLowerCase() !== "true") continue;
+            // A full tree can still request only the latest message bodies.
+            // Keep Claude's other rendering options, but not its viewport limits.
+            url.searchParams.delete("bodies");
+            url.searchParams.delete("bodies_limit");
+            url.hash = "";
+            return url.href;
         }
-        return {
-            ...conversation,
-            source: {
-                provider: "claude", capture: "rendered-page", history_complete: null,
-                reported_message_count: reportedCount,
-                captured_message_count: messages.length,
-                rendered_history_complete: reportedCount === null ? null
-                    : messages.length === reportedCount && messages.every((message, index) => message.position === index + 1),
-            },
-            artifact_counts: counts,
-            messages,
-        };
+        return null;
     }
 
-    function loadVisibleClaude(source, { document, signal, allowPending = false }) {
-        checkAbort(signal);
+    function claudeView(document) {
         const column = document?.querySelector('main[data-testid="chat-column"]');
-        if (!column) {
-            if (allowPending) return null;
-            throw new Error("The Claude conversation isn't visible yet.");
-        }
-
-        const messages = [];
-        const positions = new Set();
-        const reportedCounts = new Set();
-        for (const turn of column.querySelectorAll(CLAUDE_TURN)) {
-            checkAbort(signal);
-            if (!rendered(turn) || turn.parentElement?.closest(CLAUDE_TURN)) continue;
-            const row = turn.closest("article[data-transcript-row]");
-            if (row?.getAttribute("data-perf-row-streaming") === "true") {
-                throw new Error("Claude is still responding. Try again after the response finishes.");
+        const rows = Array.from(column?.querySelectorAll("article[data-transcript-row]") || []).filter(rendered);
+        const turns = new Set();
+        const totals = new Set();
+        for (const row of rows) {
+            if (row.getAttribute("data-perf-row-streaming") === "true") {
+                throw new Error(t("claude_responding", "Claude is still responding. Try again after it finishes."));
             }
-            const role = turn.getAttribute("data-testid") === "user-message" ? "user" : "assistant";
-            // The assistant container also includes UI labels and tool controls.
-            const blocks = role === "user" ? [turn] : Array.from(turn.querySelectorAll(".standard-markdown"))
-                .filter(block => rendered(block) && !block.parentElement?.closest(".standard-markdown"));
-            const text = blocks.map(block => block.innerText.trim()).filter(Boolean).join("\n\n");
-            const code_blocks = blocks.flatMap(block => Array.from(block.querySelectorAll("pre")))
-                .filter(rendered)
-                .map(pre => ({ text: (pre.querySelector("code") || pre).textContent }));
-            const kind = role === "user" ? "uploaded" : "generated";
-            const labels = kind === "uploaded"
-                // Claude puts input attachment cards before the user message body.
-                ? Array.from(turn.closest("article")?.querySelectorAll(
-                    '[data-cds-card-body] [data-cds="CardLink"][role="button"], ' +
-                    '[data-cds-tile-content] [data-cds="CardLink"][role="button"]'
-                ) || []).filter(card => rendered(card) && (card.compareDocumentPosition(turn) & 4))
-                    .map(card => card.innerText.trim() || card.querySelector("img[alt]")?.alt.trim())
-                : Array.from(turn.querySelectorAll('[data-testid="file-card-block"]')).filter(rendered)
-                    .map(card => card.querySelector('[data-testid="file-card-open"]')?.innerText.trim());
-            const files = labels.filter(Boolean).map(visible_label => ({ visible_label, kind, status: "reference-only" }));
-            if (!text && !files.length) continue;
-            const position = positiveInteger(row?.getAttribute("data-message-position"));
-            const count = positiveInteger(row?.getAttribute("data-message-count"));
-            const id = row?.getAttribute("data-of");
-            if (position && count && position <= count && id) {
-                positions.add(position);
-                reportedCounts.add(count);
-            }
-            messages.push({
-                role, text, ...(position && id ? { position, id } : {}),
-                ...(code_blocks.length ? { code_blocks } : {}), ...(files.length ? { files } : {}),
-            });
+            const count = positiveInteger(row.getAttribute("data-message-count"));
+            if (count) totals.add(count);
+            const id = row.getAttribute("data-of");
+            if (CLAUDE_UUID.test(id || "")) turns.add(id);
         }
-        if (!messages.length) {
-            if (allowPending) return null;
-            throw new Error("No visible Claude messages were found.");
-        }
-        const reportedCount = positions.size === messages.length && reportedCounts.size === 1 ? [...reportedCounts][0] : null;
-        if (reportedCount !== null) messages.sort((a, b) => a.position - b.position);
-        return summarizeClaude({
-            format: CLAUDE_FORMAT,
-            format_version: 1,
-            conversation_id: source.id,
-            title: column.querySelector('header[data-testid="chat-header"] h2')?.innerText.trim() || "Claude conversation",
-        }, messages, reportedCount);
+        return { turns, total: totals.size === 1 ? totals.values().next().value : null };
     }
 
-    function mergeClaudeSnapshots(previous, current) {
-        const total = previous.source.reported_message_count;
-        if (current.conversation_id !== previous.conversation_id ||
-            (current.source.reported_message_count !== null && total !== current.source.reported_message_count)) {
-            throw new Error("The Claude conversation changed during capture. Start the export again.");
+    function validateClaudeTree(data, id, view) {
+        const incomplete = () => new Error(t("claude_incomplete", "LogGPT couldn’t verify the full Claude conversation. No partial export was saved. Reload the chat and try again."));
+        if (data?.uuid !== id || !Array.isArray(data.chat_messages) || !data.chat_messages.length ||
+            data.has_more || data.next_cursor || data.pagination?.has_more || data.pagination?.next_cursor) throw incomplete();
+        const bodies = data.body_load;
+        if (bodies?.has_older || bodies?.has_newer || bodies?.omitted_message_uuids?.length) throw incomplete();
+
+        const nodes = new Map();
+        for (const message of data.chat_messages) {
+            if (!CLAUDE_UUID.test(message?.uuid || "") || nodes.has(message.uuid) ||
+                message.parent_message_uuid !== null && !CLAUDE_UUID.test(message.parent_message_uuid || "")) throw incomplete();
+            // Missing replies can have valid IDs and truncated:false. Tool-only
+            // responses and file-only prompts, on the other hand, are valid.
+            if (!message.text?.trim() && !message.content?.length &&
+                !message.files?.length && !message.attachments?.length && !message.sync_sources?.length) throw incomplete();
+            nodes.set(message.uuid, message);
         }
-        if (total === null || current.source.reported_message_count === null) return previous;
-        const messages = new Map(previous.messages.map(message => [message.position, message]));
-        const overlap = current.messages.filter(message => messages.has(message.position));
-        if (!overlap.length) return previous;
-        for (const message of current.messages) {
-            const old = messages.get(message.position);
-            if (old && (old.id !== message.id || old.role !== message.role)) {
-                throw new Error("The Claude conversation branch changed during capture. Start the export again.");
-            }
-            if (!old) {
-                messages.set(message.position, message);
+
+        // Claude's root can point to a UUID not included in the response. A root
+        // starting at index zero is required; accepting a dangling mid-chat node
+        // as the root would pass off a truncated response as the whole transcript.
+        const roots = [];
+        const children = new Map();
+        for (const message of nodes.values()) {
+            const parent = message.parent_message_uuid;
+            if (!nodes.has(parent)) roots.push(message);
+            else if (children.has(parent)) children.get(parent).push(message.uuid);
+            else children.set(parent, [message.uuid]);
+        }
+        if (roots.length !== 1 || roots[0].index !== 0 || !nodes.has(data.current_leaf_message_uuid)) throw incomplete();
+
+        // Validate the entire tree, including retained alternate branches.
+        const connected = [roots[0].uuid];
+        for (let index = 0; index < connected.length; index++) {
+            for (const child of children.get(connected[index]) || []) connected.push(child);
+        }
+        if (connected.length !== nodes.size) throw incomplete();
+
+        const active = new Set();
+        let current = data.current_leaf_message_uuid;
+        while (nodes.has(current)) {
+            active.add(current);
+            current = nodes.get(current).parent_message_uuid;
+        }
+        if ((view.total !== null && active.size < view.total) ||
+            [...view.turns].some(turn => !active.has(turn))) throw incomplete();
+        return data;
+    }
+
+    // Keep the observed organization out of the native JSON and the archive.
+    const claudeFileEndpoints = new WeakMap();
+
+    async function loadClaude(source, { document, resources, requestJSON, signal }) {
+        checkAbort(signal);
+        claudeView(document);
+        const url = observedClaudeRequest(source.id, resources || []);
+        if (!url) {
+            throw new Error(t("claude_reload_request", "LogGPT couldn’t find Claude’s full conversation request. Reload this chat, wait for it to finish loading, then try again."));
+        }
+        const data = await requestJSON(url);
+        checkAbort(signal);
+        validateClaudeTree(data, source.id, claudeView(document));
+        const endpoint = new URL(url);
+        const org = endpoint.pathname.match(CLAUDE_CHAT_REQUEST)[1];
+        endpoint.search = "";
+        endpoint.pathname = endpoint.pathname.replace("/chat_conversations/", "/conversations/") + "/wiggle/download-file";
+        claudeFileEndpoints.set(data, { endpoint: endpoint.href, org });
+        return data;
+    }
+
+    function claudeArtifacts(conversation) {
+        const { endpoint, org } = claudeFileEndpoints.get(conversation) || {};
+        const entries = new Map();
+        for (const message of conversation.chat_messages) {
+            const uploaded = message.sender === "human";
+            const add = (id, originalFilename, contentType, mimeType, extra) => {
+                if (entries.has(id)) return;
+                entries.set(id, {
+                    provider: "claude", canonicalId: id, originalFilename, contentType,
+                    mimeType, declaredMimeType: mimeType, turnId: message.uuid, messageId: message.uuid,
+                    role: uploaded ? "user" : "assistant", origin: uploaded ? "uploaded" : "generated",
+                    ...extra,
+                });
+            };
+            // Only file records from this conversation, never paths from prose or tool commands.
+            const file = (path, mimeType, size) => {
+                const prefix = uploaded ? "/mnt/user-data/uploads/" : "/mnt/user-data/outputs/";
+                if (typeof path !== "string" || !path.startsWith(prefix)) return;
+                const name = path.slice(prefix.length);
+                if (!name || /[\\/\x00-\x1f]|%[0-9a-f]{2}/i.test(name) || /^\.+$/.test(name)) return;
+                const url = endpoint && new URL(endpoint);
+                url?.searchParams.set("path", path);
+                add("claude:" + path, name, "file", mimeType, {
+                    assetPointer: path, claudeURL: url?.href, expectedSize: size,
+                });
+            };
+            if (uploaded) {
+                for (const item of message.files || []) {
+                    if (item.path) {
+                        file(item.path, item.mime_type || item.file_type, item.size_bytes);
+                        continue;
+                    }
+                    // Native image/document uploads have no sandbox path. Only accept
+                    // the original belonging to this file and the observed chat's org.
+                    const id = item.file_uuid || item.uuid;
+                    if (!CLAUDE_UUID.test(id || "") || (item.uuid && item.uuid !== id)) continue;
+                    const image = item.file_kind === "image";
+                    if (!image && item.file_kind !== "document") continue;
+                    const asset = image ? item.original_asset : item.document_asset;
+                    const expected = image ? "/api/organizations/" + org + "/files/" + id + "/contents"
+                        : "/api/" + org + "/files/" + id + "/document_pdf";
+                    const original = org && asset?.file_variant === "original" && asset.url === expected;
+                    const name = typeof item.file_name === "string" && item.file_name || id;
+                    const pdf = !image && /\.pdf$/i.test(name);
+                    add("claude:file:" + id, name, "file", image ? item.media_type : "application/pdf", {
+                        claudeURL: original && (image || pdf) ? new URL(expected, endpoint).href : undefined,
+                        expectedSize: item.size_bytes,
+                    });
+                }
+                for (const [index, item] of (message.attachments || []).entries()) {
+                    const id = item.id || message.uuid + ":" + index;
+                    const name = item.file_name || "attachment.txt";
+                    const plain = typeof item.extracted_content === "string" && /^text\//i.test(item.file_type);
+                    add("claude:attachment:" + id, plain ? name : name + ".txt", "extracted_text",
+                        plain ? item.file_type : "text/plain", { inlineText: item.extracted_content });
+                }
                 continue;
             }
-            // A folded prompt can expose less text and fewer cards than an earlier view.
-            const files = [...(old.files || [])];
-            const key = file => JSON.stringify([file.kind, file.visible_label]);
-            const unmatched = new Map();
-            for (const file of files) unmatched.set(key(file), (unmatched.get(key(file)) || 0) + 1);
-            for (const file of message.files || []) {
-                const remaining = unmatched.get(key(file)) || 0;
-                if (remaining) unmatched.set(key(file), remaining - 1);
-                else files.push(file);
+            if (message.sender !== "assistant") continue;
+            for (const [index, block] of (message.content || []).entries()) {
+                if (block.type === "tool_result" && block.name === "present_files" && Array.isArray(block.content)) {
+                    for (const item of block.content) {
+                        if (item.type === "local_resource") file(item.file_path, item.mime_type);
+                    }
+                } else if (block.type === "tool_use" && block.name === "visualize:show_widget" &&
+                    typeof block.input?.widget_code === "string" && block.input.widget_code) {
+                    // Preserve source as inert text; no widget code or dependencies run during export.
+                    add("claude:widget:" + message.uuid + ":" + index,
+                        String(block.input.title || "widget").slice(0, 150) + ".html.txt", "widget_code", "text/plain",
+                        { inlineText: block.input.widget_code });
+                }
             }
-            const text = old.text.length >= message.text.length ? old.text : message.text;
-            const code_blocks = (old.code_blocks?.length || 0) >= (message.code_blocks?.length || 0)
-                ? old.code_blocks : message.code_blocks;
-            messages.set(message.position, {
-                ...old, text, ...(code_blocks?.length ? { code_blocks } : {}),
-                ...(files.length ? { files } : {}),
-            });
         }
-        return summarizeClaude(previous, [...messages.values()].sort((a, b) => a.position - b.position), total);
+        return Array.from(entries.values());
     }
 
     function findClaudeButtonHost(root) {
@@ -282,7 +347,11 @@
             ':scope > button[data-testid="wiggle-controls-actions-share"], ' +
             ':scope > button[data-testid="side-panel-toggle"]'
         )).find(rendered);
-        return firstAction ? { container: header, before: firstAction } : null;
+        // The canvas can hide every action. Keep the button in the chat
+        // header's flex layout so it follows the divider without covering tabs.
+        return firstAction
+            ? { container: header, before: firstAction }
+            : { container: header, before: null, alignEnd: true };
     }
 
     const adapters = [
@@ -303,7 +372,8 @@
 
     globalThis.LogGPTSources = Object.freeze({
         origin(conversation) {
-            if (conversation?.format === CLAUDE_FORMAT) return "claude";
+            if (conversation?.format === "loggpt.claude-visible" ||
+                Array.isArray(conversation?.chat_messages) && CLAUDE_UUID.test(conversation.uuid || "")) return "claude";
             if (conversation?.format === DOT_FORMAT) return "dot";
             if (!conversation?.mapping || typeof conversation.mapping !== "object" || conversation.format) return null;
             // Native markers observed in the paired ChatGPT/Work exports. Do not
@@ -325,13 +395,13 @@
             return null;
         },
         async load(source, options) {
-            if (source.kind === "claude") return loadVisibleClaude(source, options);
+            if (source.kind === "claude") return loadClaude(source, options);
             const adapter = adapters.find(item => item.kind === source.kind);
             if (!adapter) throw new Error("Unsupported conversation source.");
             return adapter.load(source, options);
         },
         findClaudeButtonHost,
-        mergeClaudeSnapshots,
+        claudeArtifacts,
         mediaConversation: conversation => conversation.format === DOT_FORMAT ? dotMediaConversation(conversation) : conversation,
     });
 })();

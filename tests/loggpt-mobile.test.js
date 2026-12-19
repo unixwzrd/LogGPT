@@ -255,6 +255,15 @@ test("the Safari relay accepts ChatGPT tab messages only", async () => {
     assert.equal((await onMessage({ type: "loggpt.cancelThumbnail", id: "thumbnail" }, chat)).ok, true);
     assert.deepEqual(calls.map(call => call.command), ["getPlusEntitlement", "mobileExport", "fetchThumbnail", "cancelThumbnail"]);
     assert.deepEqual(Object.keys(calls[2]).sort(), ["command", "id", "url"]);
+    const claude = { url: "https://claude.ai/chat/thread", frameId: 0 };
+    assert.equal((await onMessage(message, claude)).ok, true);
+    assert.equal((await onMessage(thumbnail, claude)).ok, false);
+    assert.equal((await onMessage(message, { ...claude, frameId: 1 })).ok, false);
+    for (const url of ["http://claude.ai/", "https://claude.ai.example.com/", "https://files.claude.ai/"]) {
+        assert.equal((await onMessage(message, { url, tab: claude })).ok, false);
+    }
+    assert.equal(calls.length, 5);
+    assert.equal(calls.at(-1).command, "mobileExport");
 });
 
 test("repeated downloads reuse a pending export and its save dialog", async () => {
