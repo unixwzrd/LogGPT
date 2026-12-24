@@ -1,6 +1,6 @@
 # LogGPT and LogGPT Plus
 
-LogGPT is a Safari extension that saves conversations as JSON. The optional LogGPT Plus upgrade can also archive available attachments in a single `.lgpt` file.
+LogGPT saves ChatGPT and Claude conversations as JSON from Safari on Mac, iPhone and iPad. The optional LogGPT Plus upgrade can also archive available attachments in a single `.lgpt` file.
 
 <p align="center">
   <img src="./LogGPT/LogGPT%20Extension/icons/Icon-512.png" alt="LogGPT Icon" />
@@ -22,6 +22,7 @@ LogGPT is a Safari extension that saves conversations as JSON. The optional LogG
     - [Localization](#localization)
   - [Support](#support)
   - [Changelog](#changelog)
+    - [2026-12-23 v1.5.0](#2026-12-23-v150)
     - [2026-11-30 v1.4.0](#2026-11-30-v140)
     - [2026-11-18  v1.3.5](#2026-11-18--v135)
     - [2026-11-17  v1.3.4](#2026-11-17--v134)
@@ -36,7 +37,9 @@ LogGPT is a Safari extension that saves conversations as JSON. The optional LogG
   
 ## Project Update
 
-LogGPT 1.4.0 (build 17) has been approved for Mac, iPhone and iPad. Claude support is part of the upcoming 1.5.0 release, not 1.4.0. [Mac App Store listing](https://apps.apple.com/us/app/loggpt/id6743342693?mt=12) · [Release history](CHANGELOG.md) · [iPhone and iPad user guide](docs/user-guide/LogGPT-User-Guide.md)
+**LogGPT 1.5.0 (build 18)** adds Claude support to both Basic and Plus. The Mac and iOS builds have been submitted to Apple. Check the version in the [App Store](https://apps.apple.com/us/app/loggpt/id6743342693) before installing: version 1.4.0 does not include Claude.
+
+[Release history](CHANGELOG.md) · [iPhone and iPad user guide](docs/user-guide/LogGPT-User-Guide.md)
 
 **Recent UI Update:**
 
@@ -99,13 +102,13 @@ Current status:
 
 ## Safari Extension
 
-Install the [Mac app from the App Store](https://apps.apple.com/us/app/loggpt/id6743342693?mt=12) or [build from source](#build-it-yourself). Open the containing app once, then enable LogGPT in Safari and allow access to `chatgpt.com` or `claude.ai` for the sites you use.
+Install [LogGPT from the App Store](https://apps.apple.com/us/app/loggpt/id6743342693) or [build from source](#build-it-yourself). Open the containing app once, then enable LogGPT in Safari and allow access separately on `chatgpt.com` and `claude.ai` for the sites you use.
 
 ### Why Use It?
 
 - Summarize and analyze past chat sessions
-- Archive and convert conversations into formats like Markdown and HTML
-- Easily transfer conversations to a new ChatGPT instance for continuity
+- Convert saved conversations to Markdown, HTML or PDF with the separate [Extract Chat](https://github.com/unixwzrd/extract-chat) Mac app
+- Use Extract Chat’s numbered Markdown files and generated instructions to continue the discussion in a fresh ChatGPT or Claude conversation
 
 ### Using the Extension
 
@@ -167,9 +170,15 @@ Visit [Distributed Thinking Systems LLC](https://unixwzrd.ai/) for information a
 
 See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
+### 2026-12-23 v1.5.0
+
+- Save a signed-in Claude conversation from Safari on Mac, iPhone or iPad without manually scrolling through its history.
+- Choose available Claude uploads and generated files in Plus, including captured widget source. Check the archive manifest for files that could not be saved.
+- Added Simplified Chinese and updated localized setup and export messages for both services.
+
 ### 2026-11-30 v1.4.0
 
-- Added the iPhone and iPad app with Safari exports, Files saving, and the optional LogGPT Plus upgrade. The mobile App Store submission is awaiting approval.
+- Added the iPhone and iPad app with Safari exports, Files saving, and the optional LogGPT Plus upgrade.
 - Localized Basic and Plus in English, French, Spanish, German, Italian, Japanese, and Portuguese across the native apps and Safari extension.
 - Added offline web thumbnails to Plus archives and improved cancellation and recovery when an artifact is unavailable.
 - Added Help & Privacy links in the app, an illustrated mobile guide, and GitHub issue forms for feedback and support.

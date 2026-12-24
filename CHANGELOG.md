@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased — v1.5.0 (18)
+## 2026/12/23 v1.5.0 (build 18)
+
+GitHub source tag: `v1.5.0`. The macOS and iOS builds were submitted to Apple. App Store availability is separate from this tag.
 
 - Add Claude conversation JSON export to Safari on Mac, iPhone and iPad. Verify the loaded conversation before saving, without asking the user to scroll through history.
 - In Plus, show counts and separate choices for uploaded and generated files. Preserve available files and widget source with the conversation and mark unavailable items in the manifest.
 - Stream Claude attachments into mobile staging with size checks and use the existing Files save action. Keep ChatGPT thumbnail requests restricted to ChatGPT.
-- Update localized setup and export messages for both providers.
+- Add Simplified Chinese and update localized setup and export messages for both providers.
 
 ## 2026/11/30 v1.4.0
 
