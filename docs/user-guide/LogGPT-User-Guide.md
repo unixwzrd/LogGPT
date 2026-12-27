@@ -4,7 +4,7 @@ LogGPT 1.5 saves the ChatGPT or Claude conversation you have open in Safari. **L
 
 The guide applies to iOS and iPadOS 16 or later. The walkthrough shows a sample conversation on iOS and iPadOS 27.2. Safari and Files controls may look different on other versions.
 
-[Privacy Policy](https://unixwzrd.ai/Policies/Privacy_LogGPT_for_Safari/) · [Send feedback or get support on GitHub](https://github.com/unixwzrd/LogGPT/issues/new/choose)
+[Get LogGPT on the App Store](https://apps.apple.com/us/app/loggpt/id6743342693) · [Privacy Policy](https://unixwzrd.ai/Policies/Privacy_LogGPT_for_Safari/) · [Send feedback or get support on GitHub](https://github.com/unixwzrd/LogGPT/issues/new/choose)
 
 - [Enable LogGPT in Safari](#enable-loggpt-in-safari)
 - [Export a conversation](#export-a-conversation)

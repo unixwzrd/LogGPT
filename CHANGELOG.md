@@ -2,7 +2,7 @@
 
 ## 2026/12/23 v1.5.0 (build 18)
 
-GitHub source tag: `v1.5.0`. The macOS and iOS builds were submitted to Apple. App Store availability is separate from this tag.
+[Get LogGPT for Mac, iPhone, and iPad on the App Store](https://apps.apple.com/us/app/loggpt/id6743342693) · [Source tag: v1.5.0](https://github.com/unixwzrd/LogGPT/tree/v1.5.0)
 
 - Add Claude conversation JSON export to Safari on Mac, iPhone and iPad. Verify the loaded conversation before saving, without asking the user to scroll through history.
 - In Plus, show counts and separate choices for uploaded and generated files. Preserve available files and widget source with the conversation and mark unavailable items in the manifest.
@@ -10,8 +10,6 @@ GitHub source tag: `v1.5.0`. The macOS and iOS builds were submitted to Apple. A
 - Add Simplified Chinese and update localized setup and export messages for both providers.
 
 ## 2026/11/30 v1.4.0
-
-Apple approved the macOS build. The iPhone and iPad build is awaiting App Store approval as of November 30, 2026.
 
 - Add LogGPT for iPhone and iPad on iOS and iPadOS 16 or later, with Basic JSON exports and the same optional StoreKit Plus upgrade as the Mac app.
 - Localize LogGPT Basic and Plus in French, Spanish, German, Italian, Japanese, and Portuguese across the Mac, iPhone, and iPad apps and their Safari interfaces.
